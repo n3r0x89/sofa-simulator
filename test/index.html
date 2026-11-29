@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 176</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 177</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=176;
+const APPVER=177;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -1636,7 +1636,7 @@ async function rankLoadNtfy(){const r=await fetch(RANK_URL+'/json?poll=1&since=1
   const A=rankArchSave(P);return Object.values(A).sort((a,b)=>b.l-a.l||b.x-a.x||b.d-a.d)}
 
 // ---- Eigene Rangliste (Cloudflare Worker). Leer = alte ntfy-Rangliste ----
-const RANK_API='';
+const RANK_API='https://assi-rangliste.wtgames89.workers.dev';
 function playerKey(){let k='';try{k=localStorage.getItem('sofatest_pkey')||''}catch(e){}if(k.length<16){k='';const a=new Uint8Array(18);try{crypto.getRandomValues(a)}catch(e){for(let i=0;i<18;i++)a[i]=Math.random()*256}for(const b of a)k+=b.toString(36);k=k.slice(0,32);try{localStorage.setItem('sofatest_pkey',k)}catch(e){}}return k}
 async function rankSend(force){if(!RANK_API)return rankSendNtfy(force);try{if(!S.started||!assiName())return;const now=Date.now();if(!force&&now-rankLastSend<180000)return;rankLastSend=now;
   await fetch(RANK_API+'/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:playerId(),k:playerKey(),n:assiName().slice(0,20),l:S.lvl,x:Math.floor(S.xp),d:S.day})})}catch(e){}}
@@ -2526,6 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
+ {v:177,t:['🏆 Neue Rangliste: Alle Assis werden dauerhaft gespeichert, keiner fliegt mehr raus']},
  {v:175,t:['🔧 Fehler aus dem Testdurchlauf behoben: Armdrücken und Automat nach dem Quatschen, Besuch über Nacht, Anzeige auf kleinen Handys']},
  {v:173,t:['🛋️ Massagesessel und Goldthron stehen jetzt passend klein rechts in der Ecke']},
  {v:172,t:['🐱 Nach Weihnachten zieht Fettsack vorne an den Tisch – Pfützen und Kotze landen nicht mehr bei ihm']},
