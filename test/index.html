@@ -3203,7 +3203,7 @@ function knDrawScene(t){if(!KN)return;
  const g=hc.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);const RH=r.height,H2=RH*.62,W2=r.width;
  const gl=KN.glass&&KN.glass.at==='hand'?KN.glass:null;const want=gl&&(KN.drinkT>t||(KPD&&KPD.w==='L'&&KPD.acted&&gl.fill>0))?1:0;const dtl=Math.min(.05,Math.max(0,(t-(KN.lt||t))/1000));KN.lt=t;KN.lift=(KN.lift||0)+(want-(KN.lift||0))*Math.min(1,dtl*(want?14:9));const dr=KN.lift>.45,lf=KN.lift;
  // linke Hand
- const lkBase=gl?(dr?(gl.fill===0?'kg_bottom':'kg_drink'):(gl.fill>=3?'kg_hold':gl.fill>0?'kg_half':'kg_open')):'lh_none';let lk=bareKey('l',lkBase);let li=SP[lk];const own=!!(li&&li.naturalWidth)&&lkBase!=='lh_none';
+ const lkBase=gl?(lf>.8?'kg_bottom':lf>.25?'kg_drink':(gl.fill>=3?'kg_hold':gl.fill>0?'kg_half':'kg_open')):'lh_none';let lk=bareKey('l',lkBase);let li=SP[lk];const own=!!(li&&li.naturalWidth)&&lkBase!=='lh_none';
  if(!own){lk=bareKey('l','lh_none');li=SP[lk]}
  let lb=null;if(li&&li.naturalWidth){const hh=H2*(own?(lkBase==='kg_bottom'?1.15:1.25):1)*(dr&&!own?1.08:1),ww=hh*li.naturalWidth/li.naturalHeight;lb={x:-ww*.12+lf*W2*.02,y:RH-hh-H2*.12*lf+(1-lf)*0,w:ww,h:hh};g.drawImage(li,lb.x,lb.y,lb.w,lb.h)}
  if(gl&&!own&&lb){drawPint(g,lb.x+lb.w*.52,lb.y+lb.h*(dr?.38:.5),H2*.46,gl.fill,dr?-.9:-.08)}
