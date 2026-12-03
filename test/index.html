@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 177</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 178</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=177;
+const APPVER=178;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -474,8 +474,8 @@ function drawRoom(t){const wall=L.wall;
   if(S.furn.lamp&&!xTreeUp()){const l=L.lamp,on=S.lampOn&&!powerOut();const lk=lampKey();if(SP[lk]&&SP[lk].naturalWidth){const im=SP[lk],h=l.h,w=h*im.naturalWidth/im.naturalHeight;cx.save();if(!on)cx.filter='brightness(.62) saturate(.8)';cx.drawImage(im,l.x+l.w*.45-w*.45,l.y,w,h);cx.restore()}else if(spr('lamp_off',l)){}else{cx.fillStyle='#222';cx.fillRect(l.x+21,l.y+30,4,l.h-36);ell(l.x+23,l.y+l.h-4,18,5,'#222');cx.beginPath();cx.moveTo(l.x+6,l.y+34);cx.lineTo(l.x+40,l.y+34);cx.lineTo(l.x+30,l.y);cx.lineTo(l.x+16,l.y);cx.closePath();cx.fillStyle='#2b2b2b';cx.fill()}}
   drawXmasBack(t);
   // fridge
-  if(S.furn.fridge){const f=L.fridge;if(!spr(FX.fridgeOpen>S.tot?'fridge_open':'fridge',f)){rr(f.x,f.y,f.w,f.h,8,'#e9e9e4','#bbb');cx.fillStyle='#999';cx.fillRect(f.x+f.w-12,f.y+20,4,30);ell(f.x+24,f.y+26,8,8,'#e44');ell(f.x+40,f.y+50,6,6,'#4ae')}
-    cx.fillStyle='#fff';cx.font='800 13px Nunito,sans-serif';cx.textAlign='center';cx.fillText('❄ '+S.fridge,f.x+f.w/2,f.y+f.h-10)}
+  if(S.furn.fridge){const f=L.fridge;const fOpen=FX.fridgeOpen>S.tot,fr0=fOpen?sprRect('fridge',f):null,fo=SP.fridge_open;if(!(fOpen&&fr0&&fo&&fo.naturalWidth?spr('fridge_open',{x:fr0.x,y:fr0.y,w:fr0.h*fo.naturalWidth/fo.naturalHeight,h:fr0.h}):spr(fOpen?'fridge_open':'fridge',f))){rr(f.x,f.y,f.w,f.h,8,'#e9e9e4','#bbb');cx.fillStyle='#999';cx.fillRect(f.x+f.w-12,f.y+20,4,30);ell(f.x+24,f.y+26,8,8,'#e44');ell(f.x+40,f.y+50,6,6,'#4ae')}
+    cx.fillStyle='#fff';cx.font='800 13px Nunito,sans-serif';cx.textAlign='center';cx.fillText('❄ '+(typeof fridgeTotal==='function'?fridgeTotal():S.fridge),f.x+f.w/2,f.y+f.h-10)}
   // cabinet contents
   if(S.furn.vcr){const v=L.vcr;if(!spr('vcr',v)){rr(v.x,v.y,v.w,v.h,3,'#2b2b2e');cx.fillStyle='#111';cx.fillRect(v.x+8,v.y+9,40,6);cx.fillStyle='#4f4';cx.font='700 9px monospace';cx.textAlign='left';cx.fillText(hourStr(),v.x+54,v.y+18)}}
   if(S.furn.console){const k=L.console;if(!spr('console',k)){rr(k.x,k.y,k.w,k.h,5,'#151515');ell(k.x+k.w-12,k.y+k.h/2,3,3,'#4af')}}
@@ -746,7 +746,7 @@ let smokeLevel=0;const FX={pigeon:0,ufo:0,roach:0,fridgeOpen:0};
 let busyUI=false; // modal/minigame open
 function needRightFree(want){if(S.right!=='empty'&&S.right!==want){toast(T('busy'));snd('bad');return false}return true}
 function takeBeer(cold){if(S.bottle&&S.bottle.sips>0){toast(pick(['Du hast doch noch Bier in der Hand, du gieriger Saufschlauch.','Erst austrinken, du Pisser. Eine zweite Hand für Bier hat dir Gott nicht gegeben, nur ein Spatzenhirn.']));return}
-  if(S.bottle){S.empties++;S.pfandStock++;S.bottle=null}
+  if(S.bottle){epPush(S.bottle);S.empties++;S.pfandStock++;S.bottle=null}
   if(cold){if(S.fridge<=0){return fridgeTap(true)}if(S.tot<S.fridgeColdAt){toast('Noch warm, du ungeduldiger Lappen. Wie deine Leistung im Bett: lauwarm und zu früh.');return}S.fridge--;S.bottle={sips:3,cold:true,opened:false};addXP(2)}
   else{if(S.beer<=0){toast(T('noBeer'));snd('bad');return}S.beer--;S.bottle={sips:3,cold:false,opened:false};addXP(1)}
   snd('pop');doneHint('beer');checkAch()}
@@ -758,7 +758,7 @@ function openBottle(){const b=S.bottle;if(!b||b.opened!==false)return;b.opened=t
 function sip(){const b=S.bottle;if(!b)return;if(b.opened===false){toast('Erst aufmachen, du hirnloser Nuckelbubi. Flasche antippen.');snd('bad');return}if(b.sips<=0){toast(pick(['Die Flasche ist leer, du Flaschenlutscher. Saugen bringt nix.','Da ist nix mehr drin. Wie in deinem Kopf und deiner Hose.']));return}
   b.sips--;S.lastBeer=S.tot;const pl=S.tot<S.plasmaUntil?1.5:1;S.th-=b.cold?18:12;S.prom+=(b.sekt?.15:.19)*pl;if(b.sekt)S.bo=Math.max(0,S.bo-4);S.chaos+=1.5;addXP(1);handAnim.drink=1.2;snd('gulp');vib(20);
   if(b.sips===2){S.st.beers++;}
-  if(b.sips<=0){setTimeout(()=>{if(S.bottle===b&&b.sips<=0&&!busyUI){S.bottle=null;if(b.sekt){toast(pick(['Piccolo leer. Klein, aber gemein.','Leer. Die Flasche fliegt hinters Sofa. Da liegen schon sieben.']));return}S.empties++;S.pfandStock++;snd('clink');checkAch()}},1600)}
+  if(b.sips<=0){setTimeout(()=>{if(S.bottle===b&&b.sips<=0&&!busyUI){S.bottle=null;if(b.sekt){toast(pick(['Piccolo leer. Klein, aber gemein.','Leer. Die Flasche fliegt hinters Sofa. Da liegen schon sieben.']));return}epPush(b);S.empties++;S.pfandStock++;snd('clink');checkAch()}},1600)}
   clampAll();doneHint('drink');checkAch();promCheck()}
 function throwBottle(){if(!S.bottle)return;if(S.prom<.8){toast('Nüchtern traust du dich nicht mal, ’ne Flasche zu schmeißen. Eierlose Lusche.');return}
   handAnim.throwT=1;snd('whoosh');setTimeout(()=>{snd('smash');vib(80);{const z=L.stainZone||{x:150,y:H*.15,w:270,h:L.wall-60-H*.15};S.stains.push({x:R(z.x,z.x+z.w),y:R(z.y,z.y+z.h)})};if(S.stains.length>14)S.stains.shift()},420);
@@ -781,12 +781,12 @@ function promCheck(){
 function puke(){if(S.guest&&GUESTS[S.guest.who]){const gn=GUESTS[S.guest.who].n;if(Math.random()<.5||S.guest.who==='jessica'){S.guest=null;guestDraw();setTimeout(()=>toast(gn+' springt angewidert auf und haut ab.','',3500),3800)}else setTimeout(()=>toast(gn+': „Boah, du Sau! … Gib mal ’n Bier, ich hab jetzt Platz.“','',3500),3800)}snd('retch');vib([100,60,200,80,300]);const z=L.puddleZone;const pd={x:R(z.x,z.x+z.w),y:R(z.y,z.y+z.h),taps:0,g:0};S.puddles.push(pd);PUKE={t:0,pd,parts:[],splat:[]};S.dirt=Math.min(100,S.dirt+12);setTimeout(()=>say('afterPuke',true),3200);if(S.right==='cig'){S.right='empty';S.butts++;S.ash++}S.prom=Math.max(0,S.prom-.9);S.hu+=40;S.st.puke++;S.pukeAt=R(3.3,3.7);S.sickSaid=false;clampAll();
   toast(T('puke'),'Promille −0,90 · Hunger +40');S.lastPuke=S.tot;checkAch()}
 function filmriss(){if(busyUI)return;busyUI=true;const gWas=S.guest&&GUESTS[S.guest.who]?GUESTS[S.guest.who].n:'';if(S.guest){S.guest=null;guestDraw()}PUKE=null;S.st.filmriss++;stopFilm(true);S.right='empty';
-  if(S.bottle&&S.bottle.sips<=0){S.bottle=null;S.empties++;S.pfandStock++}
+  if(S.bottle&&S.bottle.sips<=0){epPush(S.bottle);S.bottle=null;S.empties++;S.pfandStock++}
   snd('groan');vib([200,100,400]);const f=document.createElement('div');f.className='fade';f.innerHTML='<div style="text-align:center">FILMRISS<br><small style="font:600 16px Nunito,sans-serif;opacity:.8">Sechs Stunden später …</small></div>';document.getElementById('stage').appendChild(f);requestAnimationFrame(()=>f.classList.add('on'));
   setTimeout(()=>{const tot0=S.tot;for(let i=0;i<60;i++)advance(1,.75);const slept=S.tot-tot0;S.lastBeer=(S.lastBeer||0)+slept;S.lastCig=(S.lastCig||0)+slept;S.prom=Math.min(S.prom,.6);S.pukeAt=R(2.1,2.5);S.hang=Math.max(S.hang,2);clampAll();
     setTimeout(()=>{f.classList.remove('on');setTimeout(()=>f.remove(),600);busyUI=false;snd('wake');toast(T('filmriss')+(gWas?' '+gWas+' ist natürlich längst weg.':''),'Kater · 6 Stunden weg',5000);checkAch();showDay()},1800)},900)}
 function putDown(){if(S.right!=='empty'){if(S.right==='phone'&&CALL){missCall();}S.right='empty';snd('pop');toast(pick(['Abgelegt. Wahnsinn, du Genie. Nobelpreis kommt per Post.','Weggelegt. Das ist mehr Arbeit, als du letzte Woche gemacht hast.']));doneHint('put');return}
-  if(S.bottle&&S.bottle.sips<=0){S.bottle=null;S.empties++;S.pfandStock++;snd('clink');checkAch()}}
+  if(S.bottle&&S.bottle.sips<=0){epPush(S.bottle);S.bottle=null;S.empties++;S.pfandStock++;snd('clink');checkAch()}}
 function massage(){if(S.tot<S.massageAt){toast('Der Sessel muss sich von deinem Fettarsch erholen. Noch '+Math.ceil((S.massageAt-S.tot)/10)+' Std.');return}
   S.massageAt=S.tot+40;advance(10);S.hang=Math.max(0,S.hang-1);snd('buzz');toast('Brrrrr. Das Einzige, was dich je so lange angefasst hat.',fx({bo:-40,prom:-.15,xp:3}))}
 function sleep(){if(!canSleep()){toast('Schlafen erst ab 19 Uhr, du stinkfaule Matratzenleiche.');return}
@@ -1081,7 +1081,7 @@ const SHOP=[
  {n:'Sixpack',p:4,d:'+6 Bier',f:()=>fx({beer:6})},
  {n:'Schmuddelheft „Busen-Express“',p:6,d:'Gegen Langeweile. Bleibt auf dem Tisch liegen',f:()=>{if(S.mag){S.money+=6;return 'Du hast doch schon eins, du Sammler. Geld zurück.'}S.mag=true;return 'Liegt jetzt auf dem Tisch. Antippen, wenn dir langweilig ist.'}},
  {n:'Zigaretten „Gelbe Lunge“',p:5,d:'+20 Kippen',f:()=>{S.packClosed=true;return fx({cigs:20})}}];
-const SHOP_CATS=[['🍺 Saufen',/Sixpack|Keilerkotze|BilloPisse|Glühkotze|Sekt/],['🍕 Fressen',/Chips|Döner|Pommes|Pizza|Fleischwurst|Ravioli|Mett|Fressen/],['🚬 Kippen & Rauchen',/Zigaretten|Shisha|Kippen/],['🎰 Zocken',/Rubbellos|Lotto/],['🛍️ Sonstiges',/./]];
+const SHOP_CATS=[['🍺 Saufen',/Sixpack|Keilerkotze|BilloPisse|Glühkotze|Sekt/],['🍕 Fressen',/Chips|Döner|Pommes|Pizza|Fleischwurst|Ravioli|Mett|Fressen|Leberkäs|Currywurst|Fischstäbchen|Pudding|Kartoffelsalat/],['🚬 Kippen & Rauchen',/Zigaretten|Shisha|Kippen/],['🎰 Zocken',/Rubbellos|Lotto/],['🛍️ Sonstiges',/./]];
 function shopRows(){const used=new Set();return SHOP_CATS.map(([h,re])=>{const rows=SHOP.map((it,i)=>[it,i]).filter(([it,i])=>!used.has(i)&&re.test(it.n)&&!((it.w&&!isW())||(it.c&&!it.c())));rows.forEach(([it,i])=>used.add(i));if(!rows.length)return'';
  return`<h4 style="margin:12px 0 4px;text-align:left">${h}</h4>`+rows.map(([it,i])=>`<div class="row${S.money<it.p?' off':''}"><div class="t"><b>${esc(it.n)}</b><span>${esc(it.d)}</span></div><button class="btn pri" data-b="${i}" ${S.money<it.p?'disabled':''}>${eur(it.p)}</button></div>`).join('')}).join('')}
 function shopMenu(){const pf=S.basket;openModal(`<h2>Späti-Shop</h2><p>Kasse: <b>${eur(S.money)}</b> · Bier ${S.beer} · Snacks ${S.snacks} · Kippen ${S.cigs}</p><div class="list">
@@ -1100,10 +1100,10 @@ const CAT=[
  {k:'fridge',n:'Mini-Kühlschrank „Eiszeit 46“',p:35,d:'Kaltes Bier, Durst steigt langsamer'},
  {k:'massage',n:'Massagesessel „Relax-O-Mat 3000“',p:60,d:'Langeweile steigt langsamer, Massage'},
  {k:'vcr',n:'Videorekorder „Retro-Max“',p:90,d:'Videothek',u:()=>S.lvl>=8,ul:'ab Level 8'},
- {k:'tv43',n:'Flachbild „Plattmacher 43“',p:150,d:'Ersetzt den Röhrenfernseher',u:()=>S.h.niceDeeds>=10||S.lvl>=15,ul:'10 freundliche Taten oder Level 15'},
- {k:'tv55',n:'Flachbild „Glotzmax 55“',p:500,d:'Ersetzt jeden Fernseher',u:()=>S.h.crimesOk>=10,ul:'10 erfolgreiche Straftaten'}];
+ {k:'tv43',n:'Flachbild „Plattmacher 43“',p:150,d:'Ersetzt den Röhrenfernseher',u:()=>S.h.niceDeeds>=10||S.lvl>=15,ul:()=>{const n=S.h.niceDeeds||0;return`noch ${Math.max(0,10-n)} freundliche Taten (${n}/10) oder Level 15 (du: Level ${S.lvl})`}},
+ {k:'tv55',n:'Flachbild „Glotzmax 55“',p:500,d:'Ersetzt jeden Fernseher',u:()=>S.h.crimesOk>=10,ul:()=>{const n=S.h.crimesOk||0;return`noch ${Math.max(0,10-n)} erfolgreiche Straftaten (${n}/10)`}}];
 function openCatalog(){openModal(`<h2>Möbel-Katalog</h2><p>Kasse: <b>${eur(S.money)}</b></p><div class="list">
- ${CAT.map((it,i)=>{const own=S.furn[it.k],lock=it.u&&!it.u();return`<div class="row${own||lock?' off':''}"><div class="t"><b>${esc(it.n)}</b><span>${esc(it.d)}${lock?' · gesperrt: '+it.ul:''}</span></div>${own?'<span class="ok">✓</span>':`<button class="btn pri" data-b="${i}" ${lock||S.money<it.p?'disabled':''}>${eur(it.p)}</button>`}</div>`}).join('')}
+ ${CAT.map((it,i)=>{const own=S.furn[it.k],lock=it.u&&!it.u();return`<div class="row${own||lock?' off':''}"><div class="t"><b>${esc(it.n)}</b><span>${esc(it.d)}${lock?' · gesperrt: '+(typeof it.ul==='function'?it.ul():it.ul):''}</span></div>${own?'<span class="ok">✓</span>':`<button class="btn pri" data-b="${i}" ${lock||S.money<it.p?'disabled':''}>${eur(it.p)}</button>`}</div>`}).join('')}
  <div class="row off"><div class="t"><b>Lavalampe</b><span>Geschenk ab Level 20</span></div>${S.furn.lava?'<span class="ok">✓</span>':''}</div>
  <div class="row off"><div class="t"><b>Goldener Fernsehsessel</b><span>Geschenk ab Level 50</span></div>${S.furn.gold?'<span class="ok">✓</span>':''}</div></div>${closeBtn}`,()=>bindAll({
   '[data-b]':el=>{const it=CAT[+el.dataset.b];if(S.money<it.p)return;S.money-=it.p;S.furn[it.k]=true;if(it.k==='lamp')S.lampOn=true;snd('cash');addXP(5);layout();if(it.k==='stash'&&!S.stashGuide){closeModal();setTimeout(guideStash,400);return}toast('Geliefert: '+it.n,'Der Paketbote hat gelacht.');openCatalog()},'[data-x]':closeModal}))}
@@ -1706,18 +1706,18 @@ const GUESTS={
  landlord:{n:'Vermieter',img:'landlord_0',arrive:()=>{if(S.beer>0)S.beer--;return{t:'Der Vermieter kommt rein, schnappt sich sein Gratis-Bier und setzt sich in deinen Sessel.',fx:'Bier −1'}},
   talk:['Ich sag’s ehrlich: Ich vermiete nur an Leute wie Sie, weil keiner sonst einzieht.','Wenn Sie wüssten, was ich in anderen Wohnungen gesehen habe. Ach, Sie wissen es.','Der Schimmel ist eigentlich denkmalgeschützt.'],
   own:[{t:'🍄 Schimmel ansprechen',c:()=>S.mold>0,f:()=>Math.random()<.6?(S.mold=Math.max(0,S.mold-1),{say:'Mit Bier im Bauch ist er großzügig: Er schickt morgen den Hausmeister.',fx:{xp:3}}):{say:'Schimmel? Das ist Patina.',fx:{bo:3}}},
-       {t:'💶 Strafen erlassen (1 Bier)',c:()=>S.beer>0,f:()=>{S.beer--;S.empties++;return{say:'Na gut. Mit noch ’nem Bier überhör ich die nächste Beschwerde. Vielleicht.',fx:{lf:-1,neighbor:-1,xp:3}}}}]},
+       {t:'💶 Strafen erlassen (1 Bier)',c:()=>S.beer>0,f:()=>{S.beer--;S.empties++;S.epend=(S.epend||[]).concat('b');return{say:'Na gut. Mit noch ’nem Bier überhör ich die nächste Beschwerde. Vielleicht.',fx:{lf:-1,neighbor:-1,xp:3}}}}]},
  jessica:{n:'Jessica',img:'jessica_0',arrive:()=>(S.bo=Math.max(0,S.bo-10),{t:'Jessica stöckelt rein, rümpft die Nase und setzt sich ganz vorne auf die Kante.',fx:'Langeweile −10'}),
   talk:['Mein Neuer hat ’nen Thermomix.','Hast du die Tapete immer noch nicht gewechselt? Ich hab sie 2019 schon gehasst.','Ich bin nur hier, weil mein Neuer beim Fußball ist.'],
   own:[{t:'🗯️ Über ihren Neuen lästern',f:()=>({say:'Ihr lästert eine halbe Stunde. Es fühlt sich fast an wie früher. Fast.',fx:{bo:-20,xp:4}})},
        {t:'💋 Alte Zeiten?',f:()=>Math.random()<.15?{say:'Sie zögert … dann lacht sie dir ins Gesicht. Aber sie bleibt noch.',fx:{bo:-10}}:{say:'Sie kippt dir dein Bier über die Hose und geht.',fx:{bo:5},leave:true}}]}};
 const GUEST_COMMON=[
- {t:'🍺 Zusammen ein Bier',c:()=>S.beer>=2,f:g=>{S.beer-=2;S.empties+=2;S.pfandStock=(S.pfandStock||0)+2;S.st.beers++;S.lastBeer=S.tot;g.mood++;return{say:pick(['Prost! Auf nix!','Endlich jemand mit Manieren.','Ex und hopp.']),fx:{bo:-10,th:-20,prom:.19,chaos:2,xp:3,nice:1}}}},
- {t:'🍺 Ihm ein Bier geben',c:()=>S.beer>0,f:g=>{S.beer--;S.empties++;S.pfandStock=(S.pfandStock||0)+1;g.mood++;return{say:pick(['Danke, Kollege. Du bist ein Guter.','Kalt wär besser gewesen. Egal.']),fx:{bo:-6,xp:2,nice:1}}}},
+ {t:'🍺 Zusammen ein Bier',c:()=>S.beer>=2,f:g=>{S.beer-=2;S.empties+=2;S.epend=(S.epend||[]).concat(['b','b']);S.pfandStock=(S.pfandStock||0)+2;S.st.beers++;S.lastBeer=S.tot;g.mood++;return{say:pick(['Prost! Auf nix!','Endlich jemand mit Manieren.','Ex und hopp.']),fx:{bo:-10,th:-20,prom:.19,chaos:2,xp:3,nice:1}}}},
+ {t:'🍺 Ihm ein Bier geben',c:()=>S.beer>0,f:g=>{S.beer--;S.empties++;S.epend=(S.epend||[]).concat('b');S.pfandStock=(S.pfandStock||0)+1;g.mood++;return{say:pick(['Danke, Kollege. Du bist ein Guter.','Kalt wär besser gewesen. Egal.']),fx:{bo:-6,xp:2,nice:1}}}},
  {t:'🚬 Zusammen eine rauchen',c:()=>S.cigs>=2,f:g=>{S.cigs-=2;S.butts+=2;S.ash+=2;S.lastCig=S.tot;smokeLevel=Math.min(2,smokeLevel+.8);g.mood++;if(Math.random()<.35)setTimeout(()=>snd('cough'),600);return{say:pick(['Gelbe Lunge? Edel.','Danke. Meine Lunge sagt nein, ich sag ja.','Die Bude wird zur Räucherkammer. Gemütlich.']),fx:{bo:-8,xp:2,chaos:1}}}},
  {t:'💬 Quatschen',f:g=>{advance(4);return{say:pick(GUESTS[g.who].talk),fx:{bo:-12,xp:1}}}},
  {t:'📺 Zusammen glotzen',c:()=>S.tvOn&&!powerOut(),f:g=>{advance(10);S.st.tvH+=1;return{say:'Ihr glotzt eine Stunde zusammen Fernsehen und lästert über alle. Durst und Hunger steigen trotzdem.',fx:{bo:-18,xp:2}}}},
- {t:'🍻 Wettsaufen (4 Bier)',c:()=>S.beer>=4,f:g=>{S.beer-=4;S.empties+=4;S.pfandStock=(S.pfandStock||0)+4;S.st.beers+=2;S.lastBeer=S.tot;setTimeout(()=>snd('burp'),500);const win=Math.random()<Math.max(.15,.6-S.prom*.15);return win?{say:'Du kippst zwei Flaschen auf Ex und gewinnst! Er rülpst, gibt auf und zahlt die Wettschulden.',fx:{prom:.45,th:-40,chaos:4,money:3,xp:8,bo:-15}}:{say:'Du verschluckst dich, verlierst und musst eine Runde schmeißen. Dir ist leicht schlecht.',fx:{prom:.45,th:-40,chaos:4,money:-2,bo:-8,xp:2}}}},
+ {t:'🍻 Wettsaufen (4 Bier)',c:()=>S.beer>=4,f:g=>{S.beer-=4;S.empties+=4;S.epend=(S.epend||[]).concat(['b','b','b','b']);S.pfandStock=(S.pfandStock||0)+4;S.st.beers+=2;S.lastBeer=S.tot;setTimeout(()=>snd('burp'),500);const win=Math.random()<Math.max(.15,.6-S.prom*.15);return win?{say:'Du kippst zwei Flaschen auf Ex und gewinnst! Er rülpst, gibt auf und zahlt die Wettschulden.',fx:{prom:.45,th:-40,chaos:4,money:3,xp:8,bo:-15}}:{say:'Du verschluckst dich, verlierst und musst eine Runde schmeißen. Dir ist leicht schlecht.',fx:{prom:.45,th:-40,chaos:4,money:-2,bo:-8,xp:2}}}},
  {t:'🚪 Rausschmeißen',f:g=>GUESTS[g.who].sticky&&Math.random()<.5?{say:'„Ach Schätzchen, ich bleib noch ein bisschen.“ Sie bleibt einfach sitzen.',fx:{}}:{say:'Raus mit dir! Tür zu.',fx:{},leave:true}}];
 const gEl=document.createElement('div');gEl.id='guestB';document.getElementById('stage').appendChild(gEl);
 function startGuest(who){const G=GUESTS[who];if(!G)return;snd(Math.random()<.5?'knock':'bell');S.guest={who,until:S.tot+45,mood:0,talkAt:S.tot+R(6,10)};const r=G.arrive();clampAll();toast(r.t,r.fx||'',5000);addXP(2);guestDraw();setTimeout(()=>{try{promCheck()}catch(e){}},2500)}
@@ -2131,7 +2131,7 @@ SHOP.push(
 // ---- Sekt auf dem Tisch ----
 function drawSekt(){if(!isW()||!L.roomMode||!(S.sekt>0))return;const p=L.mm(575,1050),w=L.bottleH*1.05,k=S.sekt>=3?'sekt_full':'sekt_low';const im=SP[k];if(!(im&&im.naturalWidth))return;const h=w*im.naturalHeight/im.naturalWidth;cx.drawImage(im,p.x-w/2,p.y-h,w,h);hit('sekt',{x:p.x-w/2,y:p.y-h,w,h})}
 function sektTap(){if(!(S.sekt>0))return;if(S.bottle&&S.bottle.sips>0){toast(pick(['Erst das andere austrinken, du Schluckspecht.','Zwei Flaschen gleichzeitig? Du hast nur eine Hand frei, du Saufnase.']));return}
- if(S.bottle){if(!S.bottle.sekt){S.empties++;S.pfandStock++}S.bottle=null}
+ if(S.bottle){if(!S.bottle.sekt){epPush(S.bottle);S.empties++;S.pfandStock++}S.bottle=null}
  S.sekt--;S.bottle={sips:3,cold:false,opened:false,sekt:1};snd('pop');addXP(1);if(!S.sekt)setTimeout(()=>toast('Das war der letzte Piccolo. Neue im Späti-Shop.'),1500)}
 const SEKT_K={lh_full:'sekt_hold_w',lh_open:'sekt_open_w',lh_empty:'sekt_open_w',drink_1:'sekt_drink_1_w',drink_2:'sekt_drink_2_w',drink_3:'sekt_drink_2_w'};
 const _bareKeyM=bareKey;bareKey=function(arm,key){if(arm==='l'&&S.bottle&&S.bottle.sekt&&SEKT_K[key]){const k=SEKT_K[key];if(SP[k]&&SP[k].naturalWidth)return k}return _bareKeyM(arm,key)};
@@ -2526,6 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
+ {v:178,t:['🧊 Kühlschrank: Keilerkotze, BilloPisse und Glühkotze kaltstellen, 6 neue Fressalien im Späti','🍺 Leergut auf dem Tisch passt jetzt zu dem, was du gesoffen hast','📺 Katalog zeigt, wie viele Taten bis zum neuen Fernseher fehlen']},
  {v:177,t:['🏆 Neue Rangliste: Alle Assis werden dauerhaft gespeichert, keiner fliegt mehr raus']},
  {v:175,t:['🔧 Fehler aus dem Testdurchlauf behoben: Armdrücken und Automat nach dem Quatschen, Besuch über Nacht, Anzeige auf kleinen Handys']},
  {v:173,t:['🛋️ Massagesessel und Goldthron stehen jetzt passend klein rechts in der Ecke']},
@@ -2610,7 +2611,7 @@ SHOP.splice(SHOP.findIndex(x=>x.n==='Sixpack')+1,0,
  {n:'Keilerkotze 6er „Der Keiler schielt zurück“',p:6,d:'+6 Kräuterschnaps. Haut doppelt rein',f:()=>{S.kk=(S.kk||0)+6;S.dsel='k';return'Sechs Mal Keilerkotze. Der Name ist Programm.'}},
  {n:'BilloPisse 6er Dosen',p:2.5,d:'+6 Dosen. Billig, warm, ehrlich',f:()=>{S.bp=(S.bp||0)+6;S.dsel='d';return'Sechs Dosen BilloPisse für 2,50. Schmeckt nach Dosenpfand und Reue.'}});
 // Leergut-Sorte merken
-function epPush(b){if(!b||!b.t||b.ep)return;b.ep=1;S.epend=(S.epend||[]).concat(b.t).slice(-40)}
+function epPush(b){if(!b||b.ep||b.sekt)return;b.ep=1;S.epend=(S.epend||[]).concat(b.t||'b').slice(-40)}
 const _syncE=syncESlots;syncESlots=function(max,cnt){const before=new Set(S.eslots||[]);const a=_syncE(max,cnt);if(!S.etype)S.etype={};
  for(const i of a)if(!before.has(i)&&S.etype[i]==null)S.etype[i]=(S.epend&&S.epend.length)?S.epend.shift():'b';
  for(const k of Object.keys(S.etype))if(!a.includes(+k))delete S.etype[k];return a};
@@ -2717,7 +2718,7 @@ function muttiDuel(){if(busyUI){setTimeout(muttiDuel,1500);return}busyUI=true;co
   if(m==='k'){if(Math.random()<(st.drunk>=3?.8:late?.5:.58)){st.me++;st.peace-=12;msg='Du: „'+pick(DU_KONTER[g])+'“ – Mutti schnappt nach Luft. Punkt für dich.';pose=st.drunk>=3?2:1}else{st.ma++;st.peace-=8;msg='Du setzt an, aber Mutti ist schneller: „'+pick(MUTTI_KONTER)+'“';pose=1}}
   else if(m==='l'){if(Math.random()<.6){st.me++;st.peace+=10;msg='Du: „'+pick(DU_LUEGE)+'“ – Mutti glaubt es. Fast. Punkt für dich.'}else{st.ma++;st.peace-=15;msg='Du: „'+pick(DU_LUEGE)+'“ – Mutti: „Lüg mich nicht an! Ich hab dich geboren, ich seh das an deiner Nase! Die hast du vom Briefträger!“';pose=1}}
   else if(m==='b'){st.bomb=false;if(Math.random()<.7){st.me+=2;st.peace-=35;msg='Du: „'+pick(DU_BOMBE)+'“ – Totenstille. Muttis Gebiss fällt in den Kartoffelsalat. Doppelpunkt für dich.';pose=3}else{st.ma+=2;st.peace-=25;msg='Du: „'+pick(DU_BOMBE)+'“ – Mutti lacht eiskalt: „Und ich weiß, dass du bis heute mit Licht an schläfst. Ich sag’s gleich in der Familiengruppe.“ Doppelpunkt für Mutti.';pose=1}}
-  else if(m==='s'){const t=drinkT();if(t){if(t==='b')S.beer--;else S[DRK[t].st]--;S.empties++;S.pfandStock=(S.pfandStock||0)+1;if(t!=='b')S.epend=(S.epend||[]).concat(t);st.drunk++;st.peace+=8;msg=st.drunk>=3?'Mutti kippt die '+(t==='b'?'Flasche':DRK[t].n)+' auf ex. Ihre Brille rutscht. Sie fängt an zu singen.':st.drunk===2?'Mutti: „Noch einen. Aber nur, weil du so hässlich bist, dass ich’s nüchtern nicht aushalte.“':'Mutti nippt. „Na gut, einen. Aber nur für den Kreislauf.“';pose=st.drunk>=3?2:0}}
+  else if(m==='s'){const t=drinkT();if(t){if(t==='b')S.beer--;else S[DRK[t].st]--;S.empties++;S.pfandStock=(S.pfandStock||0)+1;S.epend=(S.epend||[]).concat(t);st.drunk++;st.peace+=8;msg=st.drunk>=3?'Mutti kippt die '+(t==='b'?'Flasche':DRK[t].n)+' auf ex. Ihre Brille rutscht. Sie fängt an zu singen.':st.drunk===2?'Mutti: „Noch einen. Aber nur, weil du so hässlich bist, dass ich’s nüchtern nicht aushalte.“':'Mutti nippt. „Na gut, einen. Aber nur für den Kreislauf.“';pose=st.drunk>=3?2:0}}
   else{st.ma++;st.peace-=10;msg='Du glotzt Fernsehen. Mutti stellt sich vor die Glotze und redet einfach lauter. Punkt für Mutti.';pose=1}
   st.r++;
   if(st.peace<=0&&!st.thrown){st.thrown=true;vib([120,60,200]);snd('smash');msg+=' – DAS REICHT! Mutti wirft die Plätzchendose nach dir. Volltreffer an die Stirn. Punkt für Mutti.';st.ma++;st.peace=15;pose=1}
@@ -2828,7 +2829,7 @@ const WOP_G=['muss Frau Kowalski einen Heiratsantrag machen','muss den Teppich a
 GUEST_COMMON.splice(Math.max(0,GUEST_COMMON.findIndex(o=>/Wettsaufen/.test(o.t))),0,
  {t:'🎲 Trinkspiel: „Ich hab noch nie …“',c:()=>S.beer+(S.kk||0)+(S.bp||0)+(S.gk||0)>=2,f:g=>{setTimeout(()=>gameNochNie(g),0);return{say:'Los geht’s!'}}},
  {t:'🍾 Flaschendrehen',f:g=>{setTimeout(()=>gameFlasche(g),0);return{say:'Los geht’s!'}}});
-function useDrink(){for(const t of['b','d','g','k']){if(dStock(t)>0){if(t==='b')S.beer--;else S[DRK[t].st]--;S.empties++;S.pfandStock=(S.pfandStock||0)+1;if(t!=='b')S.epend=(S.epend||[]).concat(t);return true}}return false}
+function useDrink(){for(const t of['b','d','g','k']){if(dStock(t)>0){if(t==='b')S.beer--;else S[DRK[t].st]--;S.empties++;S.pfandStock=(S.pfandStock||0)+1;S.epend=(S.epend||[]).concat(t);return true}}return false}
 function gWho(g){return GUESTS[g.who].n}
 function gameEnd(g,win,txt,f){if(win)S.st.dgame=(S.st.dgame||0)+1;g.mood=(g.mood||0)+1;stat('trinkspiel');
  openModal(`<div style="text-align:center"><img src="sprites/${sprKey(GUESTS[g.who].img)}.webp" alt="" style="height:120px;display:block;margin:4px auto"></div><h2>${win?'🏆 Gewonnen!':'💀 Verloren'}</h2><p>${esc(txt)}</p><div class="list"><button class="btn pri" data-ok>Weiter</button></div>`,()=>bindAll({'[data-ok]':()=>{closeModal();toast(win?'Trinkspiel gewonnen':'Trinkspiel verloren',fx(f||{}));setTimeout(()=>{try{promCheck()}catch(e){}},500)}}))}
@@ -2882,11 +2883,23 @@ const FOOD={
  pizza:{n:'Tiefkühlpizza „Salami-Pappe“',e:'🍕',hu:-45,fr:1,t:['Pizza in den Ofen, 12 Minuten. Du wartest 8. Innen noch gefroren. Egal.','Pizza. Der Rand ist so hart, damit könnte man Herrn Brandt erschlagen.']},
  wurst:{n:'Fleischwurst-Ring',e:'🌭',hu:-30,fr:1,t:['Du beißt in den Fleischwurst-Ring wie ein Wolf. Ohne Brot. Ohne Würde.','Fleischwurst. Die Haut hängt dir noch aus dem Mundwinkel.']},
  mett:{n:'Mettbrötchen',e:'🥖',hu:-25,fr:1,t:['Mettbrötchen mit Zwiebeln. Dein Atem ist jetzt eine Waffe.','Mett. Rohes Schwein am Morgen vertreibt Kummer und Sorgen.']},
+ leber:{n:'Leberkäs-Semmel',e:'🥪',hu:-30,fr:1,t:['Leberkäs-Semmel. Leber ist keine drin, Käse auch nicht. Wie dein Lebenslauf: alles gelogen.','Leberkäs mit süßem Senf. Der Senf landet auf der Jogginghose. Passt farblich zum Rest.']},
+ curry:{n:'Mikrowellen-Currywurst',e:'🌭',hu:-35,fr:1,t:['Currywurst aus der Mikrowelle. Außen Lava, innen Nordpol. Du frisst sie trotzdem.','Currywurst. Die Soße sieht aus wie nach dem letzten Kneipenabend. Schmeckt auch so.']},
+ fisch:{n:'Fischstäbchen „Käpt’n Kotze“',e:'🐟',hu:-30,fr:1,t:['Fischstäbchen halb roh. Riecht wie Frau Kowalski nach dem Treppenhaus-Putzen.','Fischstäbchen mit Ketchup. Zehn Stück, keine Gabel, keine Würde.']},
+ pudding:{n:'Schoko-Pudding',e:'🍮',hu:-15,fr:1,t:['Pudding mit dem Finger gelöffelt. Den Deckel leckst du ab wie ein Dackel.','Schoko-Pudding. Zwei Becher auf ex. Du stöhnst lauter als beim letzten Mal mit einer Frau.']},
+ salat:{n:'Kartoffelsalat aus dem Eimer',e:'🥔',hu:-25,fr:1,t:['Kartoffelsalat direkt aus dem Eimer. Mayo im Bart, Stolz im Keller.','Kartoffelsalat. Mehr Mayo als Kartoffel. Dein Arsch bedankt sich jetzt schon.']},
+ doener:{n:'Döner von gestern',e:'🥙',hu:-40,fr:1,t:['Döner von gestern. Kalt, schlapp und tropft. Wie du nach dem dritten Bier.','Kalter Döner zum Frühstück. Die Knoblauchsoße hält die Nachbarn auf Abstand. Win-win.']},
  ravioli:{n:'Dosenravioli',e:'🥫',hu:-35,fr:0,t:['Ravioli kalt aus der Dose. Mit dem Löffel. Wie ein Gentleman.','Dosenravioli. Die Soße läuft dir übers Kinn auf die Brust. Abendessen und Deko.']}};
 SHOP.push(
  {n:'Tiefkühlpizza 3er-Pack',p:6.5,d:'3 Pizzen für den Kühlschrank (Gefrierfach). Antippen: Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('pizza',3)},
  {n:'Fleischwurst-Ring 2er-Pack',p:4,d:'Hunger −30 pro Ring. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('wurst',2)},
  {n:'Mettbrötchen 3er „Zwiebel-Atem“',p:4.5,d:'Hunger −25 pro Brötchen. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('mett',3)},
+ {n:'Leberkäs-Semmeln 2er',p:4.5,d:'Hunger −30 pro Semmel. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('leber',2)},
+ {n:'Mikrowellen-Currywurst 2er',p:5,d:'Hunger −35 pro Wurst. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('curry',2)},
+ {n:'Fischstäbchen „Käpt’n Kotze“ 3 Portionen',p:4,d:'Hunger −30 pro Portion. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('fisch',3)},
+ {n:'Schoko-Pudding 4er',p:2.5,d:'Hunger −15 pro Becher. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('pudding',4)},
+ {n:'Kartoffelsalat-Eimer',p:3.5,d:'3 Portionen, Hunger −25. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('salat',3)},
+ {n:'Döner von gestern 2er (Restposten)',p:4,d:'Hunger −40 pro Döner. Kommt in den Kühlschrank',c:()=>!!S.furn.fridge,f:()=>foodAdd('doener',2)},
  {n:'Dosenravioli 4er-Pack',p:5,d:'Hunger −35 pro Dose. Braucht keinen Kühlschrank',f:()=>foodAdd('ravioli',4)});
 function foodAdd(k,n){if(!S.food)S.food={};S.food[k]=(S.food[k]||0)+n;return FOOD[k].fr?n+'× '+FOOD[k].n+' liegen jetzt im Kühlschrank.':n+'× '+FOOD[k].n+' stehen im Schrank.'}
 function foodCount(){return S.food?Object.values(S.food).reduce((a,b)=>a+b,0):0}
@@ -2903,6 +2916,30 @@ const _fridgeTapF=fridgeTap;fridgeTap=function(){const fk=Object.keys(FOOD).filt
   ${cold?'<button class="btn pri" data-c="b">🍺 Kaltes Bier nehmen</button>':''}${S.fridge<=0&&S.beer>0?'<button class="btn" data-c="fill">🍺 Bier reinstellen</button>':''}${warm?`<button class="btn" disabled>Bier wird noch kalt (${Math.ceil(S.fridgeColdAt-S.tot)} s)</button>`:''}
   ${fk.map(k=>`<button class="btn" data-f="${k}">${FOOD[k].e} ${esc(FOOD[k].n)} essen</button>`).join('')}<button class="btn" data-x>Tür zu</button></div>`,
   ()=>bindAll({'[data-c]':el=>{closeModal();if(el.dataset.c==='b')takeBeer(true);else _fridgeTapF()},'[data-f]':el=>{closeModal();foodEat(el.dataset.f)},'[data-x]':closeModal}))};
+// Kühlschrank für alle Getränke: Keilerkotze, BilloPisse, Glühkotze kaltstellen
+function fcOf(t){if(!S.fc)S.fc={};if(!S.fc[t])S.fc[t]={n:0,at:0};return S.fc[t]}
+function fridgeTotal(){let n=S.fridge||0;if(S.fc)for(const t in S.fc)n+=S.fc[t].n||0;return n}
+function takeColdDrink(t){if(S.bottle&&S.bottle.sips>0){toast('Erst austrinken, du gieriger Saufschlauch.');return}
+ const c=fcOf(t);if(c.n<=0)return;if(S.tot<c.at){toast('Noch warm. Geduld, du Schluckspecht.');return}
+ if(S.bottle){if(!S.bottle.sekt){epPush(S.bottle);S.empties++;S.pfandStock++}S.bottle=null}
+ c.n--;S.bottle={sips:DRK[t].sips,cold:true,opened:false,t};S.dsel=t;addXP(2);snd('pop');checkAch();
+ toast(t==='g'?pick(['Eiskalte Glühkotze. Perverser geht’s nicht. Du trinkst sie trotzdem.','Kalter Glühwein. Wie Weihnachten bei deiner Ex: alles falsch, aber du bleibst.']):pick(['Eiskalt aus dem Kühlschrank. Läuft runter wie nix.','Kalt wie das Herz deiner Ex. Schmeckt aber besser.']))}
+function fridgeMenu(){FX.fridgeOpen=S.tot+1.2;const fk=Object.keys(FOOD).filter(k=>FOOD[k].fr&&S.food&&S.food[k]>0);
+ const cold=S.fridge>0&&S.tot>=S.fridgeColdAt,warm=S.fridge>0&&!cold;let dr='';
+ if(cold)dr+='<button class="btn pri" data-c="b">🍺 Kaltes Bier nehmen ('+S.fridge+')</button>';
+ else if(warm)dr+=`<button class="btn" disabled>🍺 Bier wird noch kalt (${Math.ceil(S.fridgeColdAt-S.tot)} s)</button>`;
+ else if(S.beer>0)dr+='<button class="btn" data-c="fill">🍺 Bier reinstellen</button>';
+ for(const t of DTYPES){const c=fcOf(t),D=DRK[t];if(c.n>0){dr+=S.tot>=c.at?`<button class="btn pri" data-d="${t}">${D.e} Kalte ${esc(D.n)} nehmen (${c.n})</button>`:`<button class="btn" disabled>${D.e} ${esc(D.n)} wird noch kalt (${Math.ceil(c.at-S.tot)} s)</button>`}
+  else if(dStock(t)>0)dr+=`<button class="btn" data-p="${t}">${D.e} ${esc(D.n)} reinstellen</button>`}
+ const tot=fridgeTotal();
+ openModal(`<h2>🧊 Kühlschrank</h2><p style="font-size:13px;color:var(--dim)">${tot>0?tot+' Getränke drin':'Keine Getränke drin'}${fk.length?' · '+fk.map(k=>S.food[k]+'× '+esc(FOOD[k].n)).join(' · '):''}</p><div class="list">${dr||'<p style="color:var(--dim)">Nix zu saufen da. Nur ein Licht und eine Senftube.</p>'}
+  ${fk.map(k=>`<button class="btn" data-f="${k}">${FOOD[k].e} ${esc(FOOD[k].n)} essen</button>`).join('')}<button class="btn" data-x>Tür zu</button></div>`,
+  ()=>bindAll({'[data-c]':el=>{closeModal();if(el.dataset.c==='b')takeBeer(true);else _fridgeTapF()},
+   '[data-d]':el=>{closeModal();takeColdDrink(el.dataset.d)},
+   '[data-p]':el=>{const t=el.dataset.p,D=DRK[t],c=fcOf(t),n=Math.min(6,dStock(t));S[D.st]-=n;c.n+=n;c.at=S.tot+10;snd('clink');toast(n+'× '+D.n+' in den Kühlschrank gestellt.','In einer Stunde kalt');fridgeMenu()},
+   '[data-f]':el=>{closeModal();foodEat(el.dataset.f)},'[data-x]':closeModal}))}
+fridgeTap=function(){const fk=Object.keys(FOOD).some(k=>FOOD[k].fr&&S.food&&S.food[k]>0);const anyD=DTYPES.some(t=>fcOf(t).n>0||dStock(t)>0);
+ if(!fk&&!anyD)return _fridgeTapF.apply(this,arguments);fridgeMenu()};
 // ================= BUDE: Tapeten, Poster, Dartscheibe, Haustiere =================
 const WALLBOX=[4,4,937,847];
 const WALLS={0:'Originaltapete „Senfgelb 1983“',1:'70er-Kreise „Orangen-Rausch“',2:'Eiche rustikal „Jagdhütte“',3:'Schimmel-Deluxe',4:'Leopard mit Glitzer'};
