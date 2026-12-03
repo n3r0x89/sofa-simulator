@@ -631,7 +631,7 @@ function drawEmpties(t,pass){const n=S.empties;if(pass==='back')EH=[];if(n<=0)re
   const idx=syncESlots(sl.length,cnt).filter(i=>pass==='front'?sl[i].iy>=1000:sl[i].iy<1000).sort((a,b)=>sl[a].y-sl[b].y);
   for(const i of idx){const p=sl[i];const bh=(L.bottleH||40)*p.dep,bw=bh*.34;cx.save();cx.translate(p.x,p.y);
     if(typeof drawEmptyAlt==='function'&&drawEmptyAlt(p,i,bh)){cx.restore();continue}
-    if(p.lying&&SP.bottle_lying&&SP.bottle_lying.naturalWidth){const lw=bh*1.05,lh2=lw*.4;cx.rotate(p.r*.35);if(p.flip)cx.scale(-1,1);spr('bottle_lying',{x:-lw/2,y:-lh2,w:lw,h:lh2});cx.restore();EH.push({x:p.x-lw/2,y:p.y-lh2-6,w:lw,h:lh2+6,si:i});continue}
+    if(p.lying&&SP.bottle_lying&&SP.bottle_lying.naturalWidth){const lw=bh,lh2=lw*SP.bottle_lying.naturalHeight/SP.bottle_lying.naturalWidth;cx.rotate(p.r*.35);if(p.flip)cx.scale(-1,1);spr('bottle_lying',{x:-lw/2,y:-lh2,w:lw,h:lh2});cx.restore();EH.push({x:p.x-lw/2,y:p.y-lh2-6,w:lw,h:lh2+6,si:i});continue}
     cx.rotate(p.r);if(!spr('bottle_5',{x:-bw/2,y:-bh,w:bw,h:bh}))drawBottle(-bw/2,-bh,bw,bh,5);cx.restore();EH.push({x:p.x-bw/2,y:p.y-bh,w:bw,h:bh*.6,si:i})}
   if(n>sl.length){const extra=n-sl.length;cx.font='800 12px Nunito,sans-serif';cx.textAlign='center';cx.fillStyle='#000a';const tx='+'+extra+' Flaschen';const tw=cx.measureText(tx).width+10;const q=sl[0];if(pass==='front'){cx.fillRect(q.x-tw/2,q.y+4,tw,16);cx.fillStyle='#fff';cx.fillText(tx,q.x,q.y+16)}}}
 // Welche Tischplätze gerade eine leere Flasche haben (damit genau die angetippte verschwindet)
@@ -2600,7 +2600,7 @@ EVENTS.push({id:'ex2sms',c:()=>(S.h.exList||[]).length>0&&S.day-(S.h.ex2sms||-9)
  showCard('📱 Nachricht von '+p.n+' (Ex)','„'+pick(['Ich hab deine Socke noch. Ich benutz sie jetzt zum Klo putzen.','Mein neuer Fuggi-Match hat mehr Haare auf dem Kopf als du am Arsch.','Ich hab allen erzählt, wie du im Bett bist. Die lachen heute noch.','Vermisst du mich? Ich dich nicht. Nur dein Bier.'])+'“',[
   {t:'🔥 Zurück',f:()=>({say:'Du antwortest: „Und ich hab dein Profilbild als Zielscheibe beim Dartspielen.“ Blockiert. Gewonnen.',fx:fx({bo:-15,xp:2})})},{t:'Ignorieren',f:()=>({say:'Gelesen. Nicht geantwortet. Wie früher.',fx:fx({bo:3})})}])}});
 // ================= NEUE GETRÄNKE: KEILERKOTZE (k) + BILLOPISSE (d) =================
-const DRK={k:{st:'kk',n:'Keilerkotze',one:'Keilerkotze',e:'🐗',sips:2,bs:.62},d:{st:'bp',n:'BilloPisse',one:'Dose BilloPisse',e:'🥫',sips:3},g:{st:'gk',n:'Glühkotze',one:'Glühkotze',e:'🍷',sips:3,bs:1}};
+const DRK={k:{st:'kk',n:'Keilerkotze',one:'Keilerkotze',e:'🐗',sips:2,bs:.62},d:{st:'bp',n:'BilloPisse',one:'Dose BilloPisse',e:'🥫',sips:3},g:{st:'gk',n:'Glühkotze',one:'Glühkotze',e:'🍷',sips:3,bs:1.12}};
 const DTYPES=['k','d','g'];
 function dStock(t){return t==='b'?S.beer:(S[DRK[t].st]||0)}
 function curType(){const s=S.dsel||'b';if(dStock(s)>0)return s;for(const t of['b'].concat(DTYPES))if(dStock(t)>0)return t;return s}
@@ -2616,12 +2616,14 @@ const _syncE=syncESlots;syncESlots=function(max,cnt){const before=new Set(S.eslo
  for(const i of a)if(!before.has(i)&&S.etype[i]==null)S.etype[i]=(S.epend&&S.epend.length)?S.epend.shift():'b';
  for(const k of Object.keys(S.etype))if(!a.includes(+k))delete S.etype[k];return a};
 const _toBasketD=toBasket;toBasket=function(all,p){_toBasketD(all,p);if(all){S.etype={};S.epend=[]}};
+// Liegende Leergut-Bilder: Länge echt, Höhe aus dem Bild
+function lyH(k,len){const i=SP[k];return i&&i.naturalWidth?len*i.naturalHeight/i.naturalWidth:len*.45}
 function drawEmptyAlt(p,i,bh){const t=S.etype&&S.etype[i];if(!t||t==='b')return false;
- if(DRK[t]&&DRK[t].bs){if(!(SP[t+'_empty_0']&&SP[t+'_empty_0'].naturalWidth))return false;const bh2=bh*DRK[t].bs;if(p.lying){const k=t+'_empty_'+(p.flip?3:2),lw=bh2*1.15,lh2=lw*.5;cx.rotate(p.r*.35);spr(k,{x:-lw/2,y:-lh2,w:lw,h:lh2});EH.push({x:p.x-lw/2,y:p.y-lh2-8,w:lw,h:lh2+8,si:i})}
+ if(DRK[t]&&DRK[t].bs){if(!(SP[t+'_empty_0']&&SP[t+'_empty_0'].naturalWidth))return false;const bh2=bh*DRK[t].bs;if(p.lying){const k=t+'_empty_'+(p.flip?3:2),lw=bh2,lh2=lyH(k,lw);cx.rotate(p.r*.35);spr(k,{x:-lw/2,y:-lh2,w:lw,h:lh2});EH.push({x:p.x-lw/2,y:p.y-lh2-8,w:lw,h:lh2+8,si:i})}
   else{const k=t+'_empty_'+(i%2),bw=bh2*.48;cx.rotate(p.r);spr(k,{x:-bw/2,y:-bh2,w:bw,h:bh2});EH.push({x:p.x-bw/2,y:p.y-bh2,w:bw,h:bh2,si:i})}return true}
  // Dose
  const ch=bh*.62,cw=ch*.42;const v=p.lying?(p.flip?3:2):(i%3===2?4:i%2);const k='d_empty_'+v;
- if(p.lying||v===4){const lw=ch*1.05,lh2=lw*.48;cx.rotate(p.r*.35);if(!spr(k,{x:-lw/2,y:-lh2,w:lw,h:lh2}))canFb(-lw/2,-lh2,lw,lh2,true);EH.push({x:p.x-lw/2,y:p.y-lh2-8,w:lw,h:lh2+8,si:i})}
+ if(p.lying||v===4){const lw=bh*(v===4?.6:.68),lh2=lyH(k,lw);cx.rotate(p.r*.35);if(!spr(k,{x:-lw/2,y:-lh2,w:lw,h:lh2}))canFb(-lw/2,-lh2,lw,lh2,true);EH.push({x:p.x-lw/2,y:p.y-lh2-8,w:lw,h:lh2+8,si:i})}
  else{cx.rotate(p.r);if(!spr(k,{x:-cw/2,y:-ch,w:cw,h:ch}))canFb(-cw/2,-ch,cw,ch,false);EH.push({x:p.x-cw/2,y:p.y-ch,w:cw,h:ch,si:i})}return true}
 function canFb(x,y,w,h,ly){cx.fillStyle='#e8c62a';cx.fillRect(x,y,w,h);cx.fillStyle='#f4f0e4';if(ly)cx.fillRect(x+w*.3,y,w*.3,h);else cx.fillRect(x,y+h*.35,w,h*.3);cx.fillStyle='#b9bcbf';if(ly)cx.fillRect(x+w*.9,y,w*.1,h);else cx.fillRect(x,y,w,h*.08)}
 // Nehmen
