@@ -2526,7 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
- {v:178,t:['🧊 Kühlschrank: Keilerkotze, BilloPisse und Glühkotze kaltstellen, 6 neue Fressalien im Späti','🍺 Leergut auf dem Tisch passt jetzt zu dem, was du gesoffen hast','📺 Katalog zeigt, wie viele Taten bis zum neuen Fernseher fehlen']},
+ {v:178,t:['🧊 Kühlschrank: Keilerkotze, BilloPisse und Glühkotze kaltstellen, 6 neue Fressalien im Späti','🍺 Leergut auf dem Tisch passt jetzt zu dem, was du gesoffen hast','📺 Katalog zeigt, wie viele Taten bis zum neuen Fernseher fehlen','🍺 Kneipe: Trinken läuft jetzt flüssig wie zuhause']},
  {v:177,t:['🏆 Neue Rangliste: Alle Assis werden dauerhaft gespeichert, keiner fliegt mehr raus']},
  {v:175,t:['🔧 Fehler aus dem Testdurchlauf behoben: Armdrücken und Automat nach dem Quatschen, Besuch über Nacht, Anzeige auf kleinen Handys']},
  {v:173,t:['🛋️ Massagesessel und Goldthron stehen jetzt passend klein rechts in der Ecke']},
@@ -3201,11 +3201,11 @@ function knDrawScene(t){if(!KN)return;
  // Hände
  const hc=document.getElementById('knh');if(!hc)return;const r=hc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);if(hc.width!==Math.round(r.width*dpr)||hc.height!==Math.round(r.height*dpr)){hc.width=Math.round(r.width*dpr);hc.height=Math.round(r.height*dpr)}
  const g=hc.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,r.width,r.height);const RH=r.height,H2=RH*.62,W2=r.width;
- const gl=KN.glass&&KN.glass.at==='hand'?KN.glass:null,dr=KN.drinkT>t;
+ const gl=KN.glass&&KN.glass.at==='hand'?KN.glass:null;const want=gl&&(KN.drinkT>t||(KPD&&KPD.w==='L'&&KPD.acted&&gl.fill>0))?1:0;const dtl=Math.min(.05,Math.max(0,(t-(KN.lt||t))/1000));KN.lt=t;KN.lift=(KN.lift||0)+(want-(KN.lift||0))*Math.min(1,dtl*(want?14:9));const dr=KN.lift>.45,lf=KN.lift;
  // linke Hand
  const lkBase=gl?(dr?(gl.fill===0?'kg_bottom':'kg_drink'):(gl.fill>=3?'kg_hold':gl.fill>0?'kg_half':'kg_open')):'lh_none';let lk=bareKey('l',lkBase);let li=SP[lk];const own=!!(li&&li.naturalWidth)&&lkBase!=='lh_none';
  if(!own){lk=bareKey('l','lh_none');li=SP[lk]}
- let lb=null;if(li&&li.naturalWidth){const hh=H2*(own?(lkBase==='kg_bottom'?1.15:1.25):1)*(dr&&!own?1.08:1),ww=hh*li.naturalWidth/li.naturalHeight;lb={x:-ww*.12,y:RH-hh+(dr?-H2*.1:0),w:ww,h:hh};g.drawImage(li,lb.x,lb.y,lb.w,lb.h)}
+ let lb=null;if(li&&li.naturalWidth){const hh=H2*(own?(lkBase==='kg_bottom'?1.15:1.25):1)*(dr&&!own?1.08:1),ww=hh*li.naturalWidth/li.naturalHeight;lb={x:-ww*.12+lf*W2*.02,y:RH-hh-H2*.12*lf+(1-lf)*0,w:ww,h:hh};g.drawImage(li,lb.x,lb.y,lb.w,lb.h)}
  if(gl&&!own&&lb){drawPint(g,lb.x+lb.w*.52,lb.y+lb.h*(dr?.38:.5),H2*.46,gl.fill,dr?-.9:-.08)}
  // rechte Hand mit Kippe (wie zuhause, brennt ab)
  const rk0=S.right==='cig'?'rh_cig':'rh_empty',rk=bareKey('r',rk0),ri=SP[rk];
@@ -3223,7 +3223,7 @@ function knCig(g,b,t,kk){const CG=kk==='rh_cig_w'?CIG_W:kk==='rh_cig_bare'?CIG_B
  // Rauch vom Glimmende
  if(!KN.smk)KN.smk=[];if(Math.random()<.25)KN.smk.push({x:b.x+tx*s2,y:b.y+ty*s2,t});KN.smk=KN.smk.filter(p=>t-p.t<1600);
  for(const p of KN.smk){const a=(t-p.t)/1600;g.fillStyle='rgba(220,220,220,'+(.28*(1-a))+')';g.beginPath();g.arc(p.x+Math.sin(a*6+p.t)*8,p.y-a*70,4+a*14,0,7);g.fill()}}
-function knLoop(t){if(!KN)return;try{knDrawScene(t)}catch(e){}requestAnimationFrame(knLoop)}
+function knLoop(t){if(!KN)return;try{knHold()}catch(e){}try{knDrawScene(t)}catch(e){}requestAnimationFrame(knLoop)}
 // Antippen von Glas und Händen
 function knHandTap(e){if(!KN||!document.contains(e.target)||e.target.closest('#knui,#knmenu,#knbar'))return true;const t=performance.now(),cx2=e.clientX,cy2=e.clientY;
  const hc=document.getElementById('knh');if(hc){const r=hc.getBoundingClientRect();const lx=cx2-r.left,ly=cy2-r.top;
@@ -3292,12 +3292,12 @@ function knWhich(e){const hc=document.getElementById('knh');if(!hc||!KN)return n
  if(KN.rhb&&lx>KN.rhb.x&&lx<KN.rhb.x+KN.rhb.w&&ly>KN.rhb.y&&e.clientY>=r.top)return 'R';
  if(KN.glass&&KN.glass.at==='counter'){const gr=knGlassRect();if(gr&&e.clientX>gr.x-20&&e.clientX<gr.x+gr.w+20&&e.clientY>gr.y-20&&e.clientY<gr.y+gr.h+20)return 'G'}
  return null}
-function knSipHold(){const g=KN&&KN.glass;if(!g||g.at!=='hand'||g.fill<=0)return false;g.fill--;KN.drinkT=performance.now()+700;S.prom+=.075;S.th=Math.max(0,S.th-6);S.bo=Math.max(0,S.bo-4);S.lastBeer=S.tot;snd('gulp');vib(20);
+function knSipHold(){const g=KN&&KN.glass;if(!g||g.at!=='hand'||g.fill<=0)return false;g.fill--;KN.drinkT=performance.now()+950;S.prom+=.075;S.th=Math.max(0,S.th-6);S.bo=Math.max(0,S.bo-4);S.lastBeer=S.tot;snd('gulp');vib(20);
  if(g.fill===0){S.st.drinks=(S.st.drinks||0)+1;S.st.beers=(S.st.beers||0)+1;addXP(1);setTimeout(()=>{if(Math.random()<.4)snd('burp')},800);knSay('Glas leer.','Antippen = auf die Theke stellen · schnell nach oben wischen = an die Wand')}
  clampAll();knBar();if(S.prom>=2.6)setTimeout(()=>knAct('b'),900);return true}
 function knDown(e){const w=knWhich(e);if(!w)return;KN.swal=performance.now()+99999;e.stopPropagation();e.preventDefault();initAudio();KPD={w,x:e.clientX,y:e.clientY,t:performance.now(),last:0,acted:false};
  try{e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)}catch(_){}}
-function knHold(){if(!KPD||!KN)return;const now=performance.now();if(now-KPD.t<350)return;if(KPD.cx!=null&&Math.hypot(KPD.cx-KPD.x,KPD.cy-KPD.y)>30)return;if(KPD.acted&&now-KPD.last<650)return;
+function knHold(){if(!KPD||!KN)return;const now=performance.now();if(now-KPD.t<250)return;if(KPD.cx!=null&&Math.hypot(KPD.cx-KPD.x,KPD.cy-KPD.y)>30)return;if(KPD.acted&&now-KPD.last<800)return;
  if(KPD.w==='L'&&KN.glass&&KN.glass.at==='hand'&&KN.glass.fill>0){KPD.acted=true;KPD.last=now;knSipHold()}
  else if(KPD.w==='R'&&S.right==='cig'){KPD.acted=true;KPD.last=now;puff();setTimeout(knBar,50)}}
 setInterval(()=>{try{knHold()}catch(e){}},80);
