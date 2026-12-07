@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 178</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">TESTVERSION 179</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=178;
+const APPVER=179;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -2526,6 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
+ {v:179,t:['🔮 Neu: Das Assi-Horoskop mit Madame Kotzowa auf dem Sender „Astro-Assi“ – jeden Tag Glück, Pech oder Freibier','🏅 Neu: Wochen-Medaillen für die Top 10 der Rangliste – gammeliges Blech für deine Wand']},
  {v:178,t:['🧊 Kühlschrank: Keilerkotze, BilloPisse und Glühkotze kaltstellen, 6 neue Fressalien im Späti','🍺 Leergut auf dem Tisch passt jetzt zu dem, was du gesoffen hast','📺 Katalog zeigt, wie viele Taten bis zum neuen Fernseher fehlen','🍺 Kneipe: Trinken läuft jetzt flüssig wie zuhause']},
  {v:177,t:['🏆 Neue Rangliste: Alle Assis werden dauerhaft gespeichert, keiner fliegt mehr raus']},
  {v:175,t:['🔧 Fehler aus dem Testdurchlauf behoben: Armdrücken und Automat nach dem Quatschen, Besuch über Nacht, Anzeige auf kleinen Handys']},
@@ -3361,6 +3362,76 @@ function supUnderAch(){try{const sup=M.querySelector('[data-a="sup"]'),ach=M.que
 {const _om2=openModal;openModal=function(){const r=_om2.apply(this,arguments);supUnderAch();return r}}
 // Gäste gehen, wenn man pennen geht
 {const _sl=sleep;sleep=function(){const g=S.guest&&canSleep()?S.guest:null;const r=_sl.apply(this,arguments);if(g&&S.guest===g){const n=GUESTS[g.who]?GUESTS[g.who].n:'Dein Besuch';S.guest=null;try{guestDraw()}catch(e){}setTimeout(()=>toast(n+' hat sich verpisst, während du gepennt hast.','Dein letztes Bier ist auch weg.',3500),3800)}return r}}
+// ===== Assi-Horoskop + Ranglisten-Medaillen =====
+const SIGNS=['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische'];
+const SIGN_E=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const SIGN_INSULT=['Sturkopf','Fettsack','Zweigesicht','Heulsuse','Großmaul','Putzteufel ohne Putzmittel','Unentschlossener Sack','Giftzwerg','Rumtreiber','Geizhals','Spinner','Weichei'];
+const AHORO=[
+ {k:'geld',f:()=>{const n=RI(3,8);S.money+=n;return'+'+eur(n)},t:['Die Sterne sagen: Zwischen den Sofaritzen liegt Geld. Und ein Haarbüschel von 2014. Nimm nur das Geld.','Merkur steht im Arsch der Venus. Heißt: Heute findest du Kohle, die nicht dir gehört. Behalt sie.','Ein alter Bekannter schuldet dir Geld. Er weiß es nur noch nicht. Heute schon.']},
+ {k:'bier',f:()=>{S.beer+=2;return'+2 Bier'},t:['Jupiter steht im Bierkasten. Zwei Flaschen tauchen auf, die du gestern im Suff versteckt hast.','Heute ist ein guter Tag zum Saufen. Gestern auch. Morgen auch. Zwei Bier gehen aufs Universum.','Die Sterne schenken dir zwei Bier. Die Sterne sind betrunkener als du.']},
+ {k:'kippen',f:()=>{const n=Math.min(S.cigs,2);S.cigs-=n;return n?'−'+n+' Kippen':''},t:['Saturn klaut dir Kippen. Saturn heißt Kevin und war gestern da.','Ein dunkler Planet nähert sich deiner Kippenschachtel. Er hat eine Jogginghose an und schnorrt.','Heute verlierst du etwas. Nicht die Würde, die ist schon lange weg. Kippen.']},
+ {k:'xp',f:()=>{S.horoXP=S.day;return'XP ×1,25 heute'},t:['Mars gibt dir Kraft. Nicht genug zum Aufstehen, aber genug zum Rumprollen. Heute läuft alles besser.','Heute bist du ein Gewinner. Also für deine Verhältnisse. Mehr Erfahrung für jeden Scheiß.','Die Sterne glauben an dich. Sie sind die Einzigen. Nutz es.']},
+ {k:'pech',f:()=>{S.horoXP=-S.day;return'XP ×0,9 heute'},t:['Venus hat Migräne, und du bist schuld. Heute klappt nix. Wie sonst auch, nur offiziell.','Bleib heute im Bett. Ach, du bist eh nie woanders. Trotzdem: weniger Erfahrung, mehr Peinlichkeit.','Ein schwarzer Kater kreuzt deinen Weg. Er pisst dir dabei ans Bein.']},
+ {k:'glueck',f:()=>{S.horoLuck=S.day;return'Mehr Glück beim Rubbeln'},t:['Fortuna hat heute einen Schwips und mag dich. Kauf ein Rubbellos, bevor sie wieder nüchtern wird.','Glück im Spiel, Pech in der Liebe. Das mit der Liebe hat sich ja eh erledigt.','Die Sterne zwinkern dir zu. Oder es ist ein Satellit. Rubbel trotzdem.']},
+ {k:'nix',f:()=>'',t:['Heute passiert nix. Die Sterne haben dich vergessen. Willkommen im Club.','Neptun war beim Horoskop-Schreiben besoffen. Mach einfach dein Ding. Also nix.','Die Kristallkugel zeigt nur Fingerabdrücke und einen Krümel Leberkäs. Deutung: Hunger.']},
+ {k:'liebe',f:()=>{S.bo=Math.max(0,S.bo-15);return'Langeweile −15'},t:['Venus steht im Schlafzimmer. Das ist bei dir das Sofa. Heute flirtet dich jemand an. Wahrscheinlich Frau Kowalski.','Amor schießt heute auf dich. Er trifft daneben, aber der Gedanke heitert dich auf.','Ein heißer Flirt liegt in der Luft. Oder dein eigener Furz. Die Sterne sind sich nicht sicher.']}];
+function horoSeed(){return((S.day*2654435761)^((S.sign||0)*40503))>>>0}
+function horoToday(){if(S.sign==null)return null;if(!S.horo||S.horo.day!==S.day){const s=horoSeed();const h=AHORO[s%AHORO.length];S.horo={day:S.day,k:h.k,t:h.t[(s>>>4)%h.t.length],fx:'',applied:false}}return S.horo}
+function horoApply(){const h=horoToday();if(!h||h.applied)return null;const H=AHORO.find(x=>x.k===h.k);h.fx=H?H.f()||'':'';h.applied=true;clampAll();return h}
+// XP-Bonus/Malus und Glück beim Rubbellos
+{const _xf=xpFactor;xpFactor=function(){let f=_xf.apply(this,arguments);if(S.horoXP===S.day)f*=1.25;else if(S.horoXP===-S.day)f*=.9;return f}}
+{const _sg=scratchGame;scratchGame=function(){if(S.horoLuck!==S.day)return _sg.apply(this,arguments);const mr=Math.random;let first=true;Math.random=function(){if(first){first=false;return mr()*.5}return mr()};try{return _sg.apply(this,arguments)}finally{Math.random=mr}}}
+// Neuer Tag: Horoskop wirkt, Zeile in der Tagesübersicht
+{const _nd=newDay;newDay=function(){const r=_nd.apply(this,arguments);try{if(S.sign==null){if(!S.horoHint){S.horoHint=1;(S.pendingDay||[]).push('🔮 Neu: Das Assi-Horoskop! Zapp zum Sender „Astro-Assi“ und tipp auf den Fernseher.')}}else{const h=horoApply();if(h)(S.pendingDay||[]).push('🔮 Horoskop '+SIGNS[S.sign]+(h.fx?': '+h.fx:'')+' · Ganzer Text auf „Astro-Assi“')}}catch(e){}return r}}
+// Sternzeichen wählen / Horoskop lesen
+function horoMenu(){if(S.sign==null){openModal(`<h2>🔮 Madame Kotzowa</h2><p>„Sag mir dein Sternzeichen, Schätzchen. Ich sehe sowieso nur Elend, aber ich muss es wissen.“</p><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${SIGNS.map((n,i)=>`<button class="btn" data-sg="${i}" style="padding:8px 2px;font-size:13px">${SIGN_E[i]} ${n}</button>`).join('')}</div><button class="btn close" data-x>Später</button>`,()=>bindAll({'[data-sg]':el=>{S.sign=+el.dataset.sg;snd('pop');horoApply();horoMenu()},'[data-x]':closeModal}));return}
+ const h=horoToday();if(!h.applied)horoApply();
+ openModal(`<h2>${SIGN_E[S.sign]} ${SIGNS[S.sign]} – Tag ${S.day}</h2><p style="font-size:13px;color:var(--dim);margin-top:-6px">Madame Kotzowa sagt, du ${SIGN_INSULT[S.sign]}:</p><p style="font-size:17px;line-height:1.4">„${esc(h.t)}“</p>${h.fx?`<p style="color:#f2c14e;font-weight:800">Heute: ${esc(h.fx)}</p>`:''}<p style="font-size:12px;color:var(--dim)">Morgen gibt’s ein neues Horoskop. Die Sterne kennen kein Erbarmen.</p><div class="list"><button class="btn" data-ch>Sternzeichen ändern</button><button class="btn pri close" data-x>Danke, Madame</button></div>`,
+  ()=>bindAll({'[data-ch]':()=>{S.sign=null;horoMenu()},'[data-x]':closeModal}))}
+// Eigener Fernsehsender
+CH.push({n:'Astro-Assi',bg:['#3a1a5a','#0c0418'],l:['„Die Sterne lügen nie. Nur ich manchmal.“','„Ruf an! 3 Euro die Minute, die Zukunft ist teuer.“','„Ich sehe … einen Kasten Bier in deiner Zukunft.“','„Tipp auf den Fernseher für dein Horoskop!“']});
+const HORO_CH=CH.length-1;
+{const _dc=drawTVContent;drawTVContent=function(s,t){_dc.apply(this,arguments);if(S.ch!==HORO_CH||tvState.zapFx>S.tot||tvState.film||(tvState.adUntil||0)>S.tot)return;
+ // Sternenhimmel, Kristallkugel, Text
+ cx.save();cx.fillStyle=grad(s.y,s.y+s.h,'#3a1a5a','#0c0418');cx.fillRect(s.x,s.y,s.w,s.h);
+ for(let i=0;i<26;i++){const x=s.x+((i*53)%100)/100*s.w,y=s.y+((i*37)%60)/100*s.h,a=.4+.6*Math.abs(Math.sin(t*1.5+i));cx.fillStyle=`rgba(255,240,200,${a})`;cx.fillRect(x,y,2,2)}
+ const bx=s.x+s.w*.5,by=s.y+s.h*.5,br=s.h*.2;const g=cx.createRadialGradient(bx-br*.3,by-br*.3,br*.1,bx,by,br);g.addColorStop(0,'#e8d8ff');g.addColorStop(.5,'#8a5ad8');g.addColorStop(1,'#2a0a4a');cx.fillStyle=g;cx.beginPath();cx.arc(bx,by,br,0,7);cx.fill();
+ cx.fillStyle='#5a3a1a';cx.fillRect(bx-br*.8,by+br*.85,br*1.6,br*.35);cx.fillStyle=`rgba(255,255,255,${.15+.1*Math.sin(t*3)})`;cx.beginPath();cx.arc(bx,by,br*.75,0,7);cx.fill();
+ cx.fillStyle='#f2c14e';cx.font=`900 ${Math.round(s.h*.09)}px Nunito,sans-serif`;cx.textAlign='center';cx.fillText('✦ ASTRO-ASSI ✦',bx,s.y+s.h*.16);
+ const h=horoToday();cx.fillStyle='#fff';cx.font=`700 ${Math.round(s.h*.075)}px Nunito,sans-serif`;
+ const line=h?SIGN_E[S.sign]+' '+SIGNS[S.sign]+': antippen für dein Horoskop':'Antippen: Sternzeichen wählen';cx.fillText(line,bx,s.y+s.h*.93);cx.restore();
+ hit('horo',L.scr)}}
+{const _tp=tap;tap=function(id,p){if(id==='horo'){horoMenu();return}return _tp.apply(this,arguments)}}
+
+// ===== Medaillen für die Rangliste =====
+const MED={g:{n:'Gold',p:'Platz 1',c:['#f7e08a','#c9971f','#7a5a10'],r:4},s:{n:'Silber',p:'Platz 2',c:['#f2f2f2','#a8a8a8','#5a5a5a'],r:3},b:{n:'Bronze',p:'Platz 3',c:['#f0b07a','#b0642a','#5a2e10'],r:2},t:{n:'Blech',p:'Top 10',c:['#c9c9b0','#8a8a70','#4a4a3a'],r:1}};
+function isoWeek(){const d=xNow();const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);const fy=new Date(Date.UTC(t.getUTCFullYear(),0,4));return t.getUTCFullYear()+'-W'+String(1+Math.round(((t-fy)/864e5-3+((fy.getUTCDay()+6)%7))/7)).padStart(2,'0')}
+function medalCheck(list){try{if(!S.started||!list||list.length<3)return;const me=playerId();const i=list.findIndex(p=>p.id===me);if(i<0)return;const pl=i+1;const k=pl===1?'g':pl===2?'s':pl===3?'b':pl<=10?'t':null;if(!k)return;
+ if(!S.medals)S.medals=[];const w=isoWeek();const old=S.medals.find(m=>m.w===w);if(old&&MED[old.k].r>=MED[k].r)return;
+ if(old){old.k=k;old.p=pl}else S.medals.push({w,k,p:pl,d:S.day});snd('cash');vib(60);
+ setTimeout(()=>toast('🏅 '+MED[k].n+'-Medaille für '+MED[k].p+' in der Rangliste!',pick(['Hängt jetzt an der Wand. Rostet schon.','Aus echtem Blech. Fast echt. Hängt jetzt an der Wand.','Deine Mutter wäre stolz. Also ein bisschen. Hängt an der Wand.']),4500),600)}catch(e){}}
+{const _rl=rankLoad;rankLoad=async function(){const l=await _rl.apply(this,arguments);try{const me=playerId();const L2=l.slice();if(!L2.some(p=>p.id===me)&&assiName())L2.push({id:me,l:S.lvl,x:Math.floor(S.xp),d:S.day});L2.sort((a,b)=>b.l-a.l||b.x-a.x||b.d-a.d);medalCheck(L2)}catch(e){}return l}}
+// Zeichnen: gammelige Medaillen an einem Nagel unter dem Poster
+function medalsShown(){return(S.medals||[]).slice().sort((a,b)=>MED[b.k].r-MED[a.k].r||(b.w>a.w?1:-1)).slice(0,4)}
+function drawMedal(x,y,r,m,i,t){const M=MED[m.k],sw=Math.sin(t*1.3+i*1.7)*.05;cx.save();cx.translate(x,y);cx.rotate(sw);
+ // Band
+ const bw=r*.55,bl=r*1.6;const cols=m.k==='g'?['#c22','#fff','#c22']:m.k==='s'?['#226','#fff','#226']:m.k==='b'?['#262','#ddd','#262']:['#555','#888','#555'];
+ for(let s=-1;s<=1;s+=2){cx.save();cx.rotate(s*.28);for(let j=0;j<3;j++){cx.fillStyle=cols[j];cx.fillRect(-bw/2+j*bw/3,0,bw/3+.5,bl)}cx.fillStyle='rgba(60,40,20,.35)';cx.fillRect(-bw/2,bl*.4,bw,bl*.25);cx.restore()}
+ // Scheibe
+ const cy=bl+r*.7;const g=cx.createRadialGradient(-r*.35,cy-r*.35,r*.1,0,cy,r);g.addColorStop(0,M.c[0]);g.addColorStop(.6,M.c[1]);g.addColorStop(1,M.c[2]);cx.fillStyle=g;cx.beginPath();cx.arc(0,cy,r,0,7);cx.fill();cx.strokeStyle=M.c[2];cx.lineWidth=r*.12;cx.stroke();
+ // Rost, Dellen
+ const rs=[[.4,.3,.22],[-.5,.45,.16],[.1,-.55,.12],[-.2,.1,.09]];for(const[a,b,c]of rs){cx.fillStyle='rgba(120,60,20,.55)';cx.beginPath();cx.arc(r*a,cy+r*b,r*c,0,7);cx.fill();cx.fillStyle='rgba(80,40,10,.4)';cx.beginPath();cx.arc(r*a+1,cy+r*b+1,r*c*.5,0,7);cx.fill()}
+ cx.strokeStyle='rgba(0,0,0,.3)';cx.lineWidth=1;cx.beginPath();cx.moveTo(-r*.6,cy+r*.2);cx.lineTo(-r*.2,cy+r*.35);cx.stroke();
+ cx.fillStyle=M.c[2];cx.font=`900 ${Math.round(r*.8)}px Nunito,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(m.k==='t'?'10':String(m.p),0,cy+1);cx.restore()}
+{const _dw=drawWallpaper;drawWallpaper=function(R0){const r=_dw.apply(this,arguments);try{const ms=medalsShown();if(ms.length){const box=mmR([25,30,240,142]);const t=performance.now()/1000;
+ // Nagel und Schnur
+ const nx=box.x+box.w/2,ny=box.y+2;cx.fillStyle='#444';cx.beginPath();cx.arc(nx,ny,2.5,0,7);cx.fill();
+ const n=ms.length,rr0=Math.min(box.h/3.6,box.w/(n*1.9));const sp=box.w/(n+1);
+ ms.forEach((m,i)=>{const x=box.x+sp*(i+1),y=box.y+6+Math.abs(i-(n-1)/2)*2;cx.strokeStyle='rgba(60,40,20,.8)';cx.lineWidth=1;cx.beginPath();cx.moveTo(nx,ny);cx.lineTo(x,y);cx.stroke();drawMedal(x,y,rr0,m,i,t)});
+ hit('medals',box)}}catch(e){}return r}}
+function medalMenu(){const all=(S.medals||[]).slice().sort((a,b)=>b.w>a.w?1:-1);const cnt=k=>all.filter(m=>m.k===k).length;
+ openModal(`<h2>🏅 Deine Medaillen</h2><p>Jede Woche gibt’s für die Top 10 der Rangliste ein Stück gammeliges Blech. Die besten vier hängen an der Wand.</p><p style="font-weight:800">🥇 ${cnt('g')} · 🥈 ${cnt('s')} · 🥉 ${cnt('b')} · 🥫 ${cnt('t')}</p><div class="list">${all.map(m=>`<div class="row"><div class="t"><b>${MED[m.k].n} – ${MED[m.k].p}</b><span>Woche ${m.w.split('-W')[1]}/${m.w.split('-')[0]} · Platz ${m.p}</span></div></div>`).join('')}</div><button class="btn pri close" data-x>Weiter rosten lassen</button>`,()=>bindAll({'[data-x]':closeModal}))}
+{const _tp2=tap;tap=function(id,p){if(id==='medals'){medalMenu();return}return _tp2.apply(this,arguments)}}
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
 (()=>{try{const st=document.getElementById('stage');const mk=(cls,ids)=>{const d=document.createElement('div');d.className='sideBtns '+cls;for(const id of ids){const b=document.getElementById(id);if(b)d.appendChild(b)}st.appendChild(d)};mk('l',['bSnack','bWash']);mk('r',['bShop','bSleep'])}catch(e){}})();
 // ================= HUD =================
