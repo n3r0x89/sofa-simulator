@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=178;
+const APPVER=180;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -2526,6 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
+ {v:180,t:['📲 Anleitung: Assi als App auf den Handy-Bildschirm holen – im Pause-Menü unter „Als App installieren“']},
  {v:178,t:['🧊 Kühlschrank: Keilerkotze, BilloPisse und Glühkotze kaltstellen, 6 neue Fressalien im Späti','🍺 Leergut auf dem Tisch passt jetzt zu dem, was du gesoffen hast','📺 Katalog zeigt, wie viele Taten bis zum neuen Fernseher fehlen','🍺 Kneipe: Trinken läuft jetzt flüssig wie zuhause']},
  {v:177,t:['🏆 Neue Rangliste: Alle Assis werden dauerhaft gespeichert, keiner fliegt mehr raus']},
  {v:175,t:['🔧 Fehler aus dem Testdurchlauf behoben: Armdrücken und Automat nach dem Quatschen, Besuch über Nacht, Anzeige auf kleinen Handys']},
@@ -3361,6 +3362,45 @@ function supUnderAch(){try{const sup=M.querySelector('[data-a="sup"]'),ach=M.que
 {const _om2=openModal;openModal=function(){const r=_om2.apply(this,arguments);supUnderAch();return r}}
 // Gäste gehen, wenn man pennen geht
 {const _sl=sleep;sleep=function(){const g=S.guest&&canSleep()?S.guest:null;const r=_sl.apply(this,arguments);if(g&&S.guest===g){const n=GUESTS[g.who]?GUESTS[g.who].n:'Dein Besuch';S.guest=null;try{guestDraw()}catch(e){}setTimeout(()=>toast(n+' hat sich verpisst, während du gepennt hast.','Dein letztes Bier ist auch weg.',3500),3800)}return r}}
+// ===== Anleitung: Spiel als App auf den Startbildschirm =====
+const INST_KEY='sofasim_installhint';
+let instEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e});
+window.addEventListener('appinstalled',()=>{instEvt=null;try{localStorage.setItem(INST_KEY,'done')}catch(e){};stat('app-installiert')});
+function instStandalone(){try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true}catch(e){return false}}
+function instPlatform(){const u=navigator.userAgent||'';
+ if(/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|BytedanceWebview|Snapchat|Line\//i.test(u))return'inapp';
+ const ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(ios)return /CriOS|FxiOS|EdgiOS/.test(u)?'ios-other':'ios-safari';
+ if(/Android/.test(u)){if(/SamsungBrowser/.test(u))return'samsung';if(/Firefox/.test(u))return'firefox';return'android'}
+ return'desktop'}
+const I_SHARE='<span style="display:inline-block;border:2px solid currentColor;border-radius:4px;padding:0 4px;font-weight:900">⬆︎</span>';
+function instSteps(p){
+ if(p==='inapp')return['Du bist gerade im Browser von Instagram oder TikTok. Von hier aus geht das Installieren nicht.','Tippe oben rechts auf <b>⋯</b> (drei Punkte).','Wähle <b>„Im Browser öffnen“</b> bzw. <b>„In Safari/Chrome öffnen“</b>.','Dort öffnest du dieses Menü wieder (Pause → „Als App installieren“) und folgst der Anleitung.'];
+ if(p==='ios-safari')return['Tippe unten in Safari auf das <b>Teilen-Symbol</b> '+I_SHARE+' (Viereck mit Pfeil nach oben).','Scrolle im Menü nach unten und tippe auf <b>„Zum Home-Bildschirm“</b>.','Oben rechts auf <b>„Hinzufügen“</b> tippen.','Fertig: Der Assi liegt jetzt als App-Symbol auf deinem Display. Ab jetzt immer darüber starten, dann läuft das Spiel im Vollbild.'];
+ if(p==='ios-other')return['Tippe auf das <b>Teilen-Symbol</b> '+I_SHARE+' (oben rechts neben der Adresse oder unten in der Leiste).','Wähle <b>„Zum Home-Bildschirm“</b>. Falls es fehlt: Seite in <b>Safari</b> öffnen und dort machen.','Auf <b>„Hinzufügen“</b> tippen.','Fertig: Ab jetzt über das neue Symbol starten.'];
+ if(p==='samsung')return['Tippe unten rechts auf das <b>Menü ≡</b>.','Wähle <b>„Seite hinzufügen zu“</b> → <b>„Startbildschirm“</b>.','Mit <b>„Hinzufügen“</b> bestätigen.','Fertig: Ab jetzt über das neue Symbol starten.'];
+ if(p==='firefox')return['Tippe auf das <b>Menü ⋮</b>.','Wähle <b>„Installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.','Bestätigen.','Fertig: Ab jetzt über das neue Symbol starten.'];
+ if(p==='android')return['Tippe oben rechts in Chrome auf das <b>Menü ⋮</b> (drei Punkte).','Wähle <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b>.','Mit <b>„Installieren“</b> bestätigen.','Fertig: Der Assi liegt jetzt als App auf deinem Display und startet im Vollbild.'];
+ return['Am PC geht das in Chrome oder Edge: rechts in der Adressleiste auf das <b>Installieren-Symbol</b> klicken.','Am Handy ist es noch schöner: Öffne <b>assi-simulator.de</b> dort im Browser und folge dieser Anleitung.']}
+function installMenu(auto){try{if(auto)localStorage.setItem(INST_KEY,'shown')}catch(e){}
+ const p=instPlatform(),st=instStandalone();
+ if(st){openModal(`<h2>📲 Schon installiert</h2><p>Du spielst schon in der App. Besser wird’s nicht. Also für dich.</p><button class="btn pri close" data-x>Weiter</button>`,()=>bindAll({'[data-x]':closeModal}));return}
+ const steps=instSteps(p),direct=!!instEvt&&p!=='inapp';
+ openModal(`<h2>📲 Assi als App aufs Handy</h2><p>Kein App Store, kein Download, kostenlos. Danach startet das Spiel mit eigenem Symbol im Vollbild, ohne Browserleiste. Dein Spielstand bleibt.</p>
+ ${direct?'<button class="btn pri" data-in>📲 Jetzt installieren</button><p style="font-size:12px;color:var(--dim);text-align:center;margin:6px 0">Oder von Hand:</p>':''}
+ <ol style="margin:6px 0 10px;padding-left:22px;line-height:1.45">${steps.map(s=>`<li style="margin-bottom:8px">${s}</li>`).join('')}</ol>
+ ${p==='inapp'?'<button class="btn" data-cp>🔗 Link kopieren</button>':''}
+ <p style="font-size:12px;color:var(--dim)">Diese Anleitung findest du jederzeit wieder im Pause-Menü unter „Als App installieren“.</p>
+ <button class="btn ${direct?'':'pri '}close" data-x>${auto?'Später':'Schließen'}</button>`,
+  ()=>bindAll({'[data-in]':async()=>{try{instEvt.prompt();const r=await instEvt.userChoice;instEvt=null;closeModal();if(r&&r.outcome==='accepted')toast('Installiert! Ab jetzt über das neue Symbol starten.')}catch(e){closeModal()}},
+   '[data-cp]':()=>{const u='https://assi-simulator.de/';try{navigator.clipboard.writeText(u);toast('Link kopiert','Jetzt im Browser einfügen')}catch(e){toast(u)}},
+   '[data-x]':closeModal}));stat('anleitung-app-'+p)}
+// Pause-Menü: neuer Eintrag
+{const _pm=pauseMenu;pauseMenu=function(){_pm.apply(this,arguments);try{if(instStandalone())return;const ref=M.querySelector('[data-a="how"]');if(!ref)return;const b=document.createElement('button');b.className='btn';b.textContent='📲 Als App installieren';b.onclick=()=>installMenu(false);ref.after(b)}catch(e){}}}
+// Einmal automatisch zeigen: nach dem Tutorial bzw. beim ersten Start nach dem Update
+setInterval(()=>{try{if(!S||!S.started||busyUI||M.style.display==='flex'||!tutDone()||typeof tutEl!=='undefined'&&tutEl)return;if(instStandalone())return;let s=null;try{s=localStorage.getItem(INST_KEY)}catch(e){return}if(s)return;
+ if(!window.__instT){window.__instT=Date.now();return}if(Date.now()-window.__instT<20000)return;installMenu(true)}catch(e){}},2000);
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
 (()=>{try{const st=document.getElementById('stage');const mk=(cls,ids)=>{const d=document.createElement('div');d.className='sideBtns '+cls;for(const id of ids){const b=document.getElementById(id);if(b)d.appendChild(b)}st.appendChild(d)};mk('l',['bSnack','bWash']);mk('r',['bShop','bSleep'])}catch(e){}})();
 // ================= HUD =================
