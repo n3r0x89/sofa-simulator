@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=182;
+const APPVER=183;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -2526,6 +2526,7 @@ fPhoto=function(p,lines){const g=isW()?'w':'m';const me=lines[lines.length-1];if
  tChat(p,L2,[{t:'😍 Geil',f:()=>fFinal(p,L2.concat([['me','Geil. Komm vorbei.']]),.75)},{t:'🍆 Versaut antworten',f:()=>fIsHot(p)?fSext(p,L2):fFinal(p,L2.concat([['me','Davon will ich mehr sehen. In echt.']]),.6)},{t:'🤮 Igitt',f:()=>fFight(p,L2.concat([['me','Igitt. Das hab ich jetzt für immer im Kopf.'],['you',pick(isW()?F_INS_HER:F_INS_HIM)]]),false)}])};
 // ================= „Was ist neu?“ nach einem Update (kurz) =================
 const NEWS=[
+ {v:183,t:['🔧 Fix: Ist der Sixpack leer, gibt’s auch keine Dose mehr. Schluss mit Freibier aus dem Nichts']},
  {v:182,t:['🚚 Neuer Besucher: Bier-Rudi von Klopa Bier – bringt zum Einstand zwei Sixpack Couchpotato und verkauft danach Bier an der Tür']},
  {v:181,t:['🥔 BilloPisse ist raus – neu im Späti: Couchpotato, das Kartoffel-Lager von Klopa Bier']},
  {v:180,t:['📲 Anleitung: Assi als App auf den Handy-Bildschirm holen – im Pause-Menü unter „Als App installieren“']},
@@ -2632,6 +2633,7 @@ function canFb(x,y,w,h,ly){cx.fillStyle='#e8c62a';cx.fillRect(x,y,w,h);cx.fillSt
 // Nehmen
 const _takeBeerD=takeBeer;takeBeer=function(cold){const t=cold?'b':curType();if(t==='b')return _takeBeerD(cold);
  if(S.bottle&&S.bottle.sips>0)return _takeBeerD(cold);
+ if(dStock(t)<=0){toast(pick({d:['Keine Couchpotato mehr, du Suffkopf. Der Sixpack ist leerer als dein Kopf.','Alle Dosen weg. Ruf Rudi an oder geh einkaufen, du faule Kartoffel.'],k:['Keilerkotze alle. Der Keiler ist weggelaufen, genau wie deine Ex.'],g:['Glühkotze alle. Weihnachten ist für dich gelaufen.']}[t]||[T('noBeer')]));snd('bad');return}
  if(S.bottle){if(!S.bottle.sekt){epPush(S.bottle);S.empties++;S.pfandStock++}S.bottle=null}
  S[DRK[t].st]--;S.bottle={sips:DRK[t].sips,cold:false,opened:false,t};S.dsel=t;addXP(1);snd('pop');doneHint('beer');checkAch();
  if(Math.random()<.4&&DRK[t].take)toast(pick(DRK[t].take))};
@@ -2685,6 +2687,9 @@ try{const g=drinkOpts(GUEST_COMMON,false);GUEST_COMMON.length=0;g.forEach(o=>GUE
 
 Object.assign(DRK.k,{take:['Eine Keilerkotze. Der Keiler auf dem Etikett schielt dich an. Du schielst zurück.','Kräuterschnaps. Für die Verdauung. Und gegen das Leben.'],open:['Deckel ab. Es riecht nach Hustensaft und Waldboden.','Aufgeschraubt. Der Keiler grinst. Gleich grinst du auch.']});
 Object.assign(DRK.d,{take:['Eine Couchpotato. Die Kartoffel auf der Dose liegt genauso faul rum wie du.','Dose Couchpotato. Kartoffel-Lager. Wenigstens eine Kartoffel in deinem Leben, die nicht du bist.','Couchpotato. Die Brauerei hat dich offensichtlich gekannt.'],open:['Zzzisch. Die Lasche bricht fast ab. Wie dein Rücken.','Dose auf. Der Schaum läuft über deine Finger. Abschlecken, du Sau.','Zisch. Der Sound deiner Kindheit.']});
+
+// Bestände nie negativ (alte Spielstände reparieren)
+{const _caD=clampAll;clampAll=function(){for(const t of DTYPES){const k=DRK[t].st;if(S[k]<0)S[k]=0}return _caD.apply(this,arguments)}}
 // ================= WEIHNACHTEN 2: GLÜHKOTZE + HEILIGABEND MIT MUTTI =================
 Object.assign(DRK.g,{take:['Eine Glühkotze. Kalt. Mikrowelle ist kaputt. Egal.','Glühkotze. Riecht nach Weihnachtsmarkt und Erbrochenem. Also nach Weihnachtsmarkt.'],
  open:['Deckel ab. Zimt, Nelken und Verzweiflung.','Aufgedreht. Das Rentier auf dem Etikett hat schon mehr Promille als du.'],
