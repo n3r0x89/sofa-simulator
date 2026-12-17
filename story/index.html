@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 192</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 193</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=192;
+const APPVER=193;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3530,6 +3530,7 @@ const stL=t=>{const o=sto();o.log.push('Kap. '+o.d+': '+t);if(o.log.length>40)o.
 const stO=(t,f,x)=>Object.assign({t,f},x||{});
 function stV(who,text,opts,pose){CUR_EV='story';lastEv='story';visit(who,text,opts,pose||0)}
 function stCI(img,title,text,opts){stC(title,text,opts);try{const h=card.querySelector('h3');if(h)h.insertAdjacentHTML('afterend','<img src="sprites/'+img+'.webp?v='+APPVER+'" alt="" style="display:block;max-height:120px;max-width:70%;margin:4px auto 6px">')}catch(e){}}
+function stCP(img,title,text,opts){stC(title,text,opts);try{const h=card.querySelector('h3');if(h)h.insertAdjacentHTML('afterend','<img src="sprites/'+img+'.webp?v='+APPVER+'" alt="" style="display:block;height:190px;width:auto;margin:6px auto 8px;border-radius:14px;box-shadow:0 0 0 3px #ff5a6e">')}catch(e){}}
 function stC(title,text,opts){CUR_EV='story';lastEv='story';showCard(title,text,opts)}
 function stP(who,say,eff){return{t:'Auf die Fresse hauen',punch:1,f:()=>{FIST={t:0,who};snd('slap');setTimeout(()=>{snd('knock');vib([80,40,160])},230);S.punches=(S.punches||0)+1;try{eff&&eff()}catch(e){}stL('Hat '+(VIS[who]?VIS[who].n:who)+' geschlagen');return{say,pose:'hurt'}}}}
 const stEx=()=>exName();
@@ -3824,7 +3825,7 @@ function stUmstieg(){try{localStorage.setItem(SAVE+'_alt',JSON.stringify(S))}cat
  try{layout()}catch(e){}save();closeModal()}
 function stBonusIntro(){snd('cash');toast('🎁 Weihnachtsbonus: 1.000 €, 24 Bier, 2 Sixpacks und 40 Kippen!','Danke für deine Treue, du Suffkopf',4500);
  setTimeout(()=>{const o=S.sto;if(!o)return;const w=isW(),lost=Math.min(950,Math.max(0,S.money));S.money-=lost;o.bonus=2;stL('Weihnachtsbonus an Fuggi-Betrüger verloren ('+eur(lost)+')');save();
-  stCI('ico_fuggi','🔥 Fuggi: Neues Match!',w?'Dr. Brad, 41, US-Army-Chirurg in Syrien: „Hallo meine Königin 🌹 Ich habe Gold für dich, aber der Zoll will 950 €. Dann komme ich sofort zu dir.“ Du hast natürlich sofort überwiesen. Für die Liebe.':'Angelique, 23, 2 km entfernt: „Hey Süßer 😘 Ich will dich unbedingt sehen, aber mein Flugticket kostet 950 €. Du bist doch ein Ehrenmann, oder?“ Du hast natürlich sofort überwiesen. Ehrensache.',[
+  stCP(w?'fug_brad':'fug_angelique','🔥 Fuggi: Neues Match!',w?'Dr. Brad, 41, US-Army-Chirurg in Syrien: „Hallo meine Königin 🌹 Ich habe Gold für dich, aber der Zoll will 950 €. Dann komme ich sofort zu dir.“ Du hast natürlich sofort überwiesen. Für die Liebe.':'Angelique, 23, 2 km entfernt: „Hey Süßer 😘 Ich will dich unbedingt sehen, aber mein Flugticket kostet 950 €. Du bist doch ein Ehrenmann, oder?“ Du hast natürlich sofort überwiesen. Ehrensache.',[
    stO(w?'Wann kommst du, Brad?':'Wann kommst du, Schatz?',()=>({say:'Letzte Nachricht: „Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘“ Profil gelöscht. Von deinen 1.000 € Weihnachtsbonus sind noch '+eur(S.money)+' übrig. Frohe Weihnachten.'})),
    stO('Ich glaub, ich wurde verarscht',()=>({say:'Schlaues Kerlchen. Letzte Nachricht: „Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘“ Profil gelöscht. Übrig: '+eur(S.money)+'. Frohe Weihnachten.'.replace('Schlaues Kerlchen',w?'Schlaues Mädchen':'Schlaues Kerlchen')}))])},4200)}
 // ===== STORY-ENDE
