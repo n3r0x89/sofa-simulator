@@ -28,6 +28,10 @@ jobs:
             cp -rn _site/v2/sprites _site/v2/sounds _site/v2/fonts _site/test/
             cp -n _site/v2/icon-192.png _site/v2/icon-512.png _site/v2/apple-touch-icon.png _site/test/
           fi
+          if [ -d _site/story ]; then
+            cp -rn _site/v2/sprites _site/v2/sounds _site/v2/fonts _site/story/
+            cp -n _site/v2/icon-192.png _site/v2/icon-512.png _site/v2/apple-touch-icon.png _site/story/
+          fi
           ls _site _site/v2 | head -40
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
