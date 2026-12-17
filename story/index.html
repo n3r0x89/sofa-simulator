@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 190</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 191</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=190;
+const APPVER=191;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3609,7 +3609,7 @@ const BEATS={
   stO('Wir sind Geschichte',()=>{f.exClosed=1;return{say:'Stimmt. Schlechte Geschichte. Mit miesem Ende. Tschüss.',pose:0}})]);
  (BUBBLE_IMG='sprites/'+(isW()?'sandra_0':'dennis_0')+'.webp?v='+APPVER),stV('jessica','Da bin ich. Und das ist '+exNew()+'. Wo ist mein Geld?',[
   stO('Hier sind 50 €, mehr hab ich nicht',()=>{if(S.money<50)return{say:'Du hast nicht mal 50 €? '+(isW()?'Sandra':'Dennis')+', nimm ihm/ihr den Fernseher.'.replace(' ihm/ihr',isW()?' ihr':' ihm'),fx:fx({chaos:10}),pose:1};stR('ex',1);f.exPaid=1;stL(stEx()+' 50 € gezahlt');return{say:'50. Für einen Fernseher. Du bist echt das Letzte. Ich nehm sie trotzdem.',fx:fx({money:-50}),pose:0}}),
-  stO('Raus hier!',()=>{const m=Math.min(30,Math.max(0,S.money));stR('ex',-1);stL(stEx()+' rausgeworfen – der neue Partner hat aufgeräumt');return{say:(isW()?'Sandra':'Dennis')+' tritt dir die Tür ein und nimmt sich '+eur(m)+' aus deiner Hose. Und den Rest Würde, der eh nicht da war.',fx:fx({money:-m,chaos:15}),pose:3}}),
+  stO('Raus hier!',()=>{const m=Math.min(30,Math.max(0,S.money));stR('ex',-1);stL(stEx()+' rausgeworfen – der neue Partner hat aufgeräumt');return{say:(isW()?'Sandra! Zeig ihr':'Dennis! Zeig ihm')+', wo der Hammer hängt!',fx:fx({money:-m,chaos:15}),pose:3,after:{in:2000,snd:'slap',run:()=>{BUBBLE_IMG='sprites/'+(isW()?'sandra_1':'dennis_1')+'.webp?v='+APPVER;vib([80,40,160])},text:(isW()?'Sandra':'Dennis')+' tritt dir die Tür ein und nimmt sich '+eur(m)+' aus deiner Hose. Und den Rest Würde, der eh nicht da war.',opts:[stO('Aua …',()=>({say:'Das war’s. Die Tür hängt schief, dein Stolz auch.',pose:3}))]}}}),
   stO('Ist '+(isW()?'die':'der')+' dein Bodyguard oder dein Therapeut?',()=>{rude();stR('ex',-1);return{say:'Lach nur. Wir sehen uns, wenn du unter der Brücke pennst. Ich spuck dann runter.',pose:3}})])}},
 16:{task:['kneipe',1,{xp:12}],tease:()=>stF().deal&&!stF().dealBust?'Es klingelt. Uniform. Scheiße.':stF().snitch?'Kevin ist wieder draußen. Und stinksauer.':'Kevin braucht dich. Dringend.',run:()=>{const f=stF();
  if((S.kn&&S.kn.ban>=S.day)||stRv('moni')<=-2){f.moniCold=1;stR('moni',-1);return stC('🍺 Moni','Du hast Hausverbot, du Kotzbrocken. Ich red nicht mit dir. Komm wieder, wenn du gelernt hast, auf die Toilette zu kotzen statt auf meinen Tresen.',[stO('Okay …',()=>({say:'Moni legt auf. Du hörst noch, wie sie „Penner“ sagt.'}))])}
