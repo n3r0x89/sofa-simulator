@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 187</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 188</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=187;
+const APPVER=188;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3716,7 +3716,7 @@ function stFinale(){const o=sto(),f=stF(),paid=o.paid>=stDebt(),clean=(S.dirt||0
 // ---------- Ende ----------
 function stEnd(id){const o=sto();if(o.end)return;o.end=id;o.endShown=false;o.task=null;const e=stEnds();if(!e.includes(id)){e.push(id);try{localStorage.setItem(ST_ENDKEY,JSON.stringify(e))}catch(x){}}stat('story-ende-'+id);save()}
 function stEndModal(){const o=sto(),E=ST_ENDS[o.end],got=stEnds();o.endShown=true;save();
- openModal(`${o.end==='ex'&&isW()?'':`<img src="sprites/end_${o.end}.webp?v=${APPVER}" alt="" style="width:100%;border-radius:12px;display:block;margin:0 0 6px">`}<h2 style="text-align:center">${E.e} ${E.n}</h2><p>${E.t.replace('{ex}',stEx())}</p><p style="text-align:center;font-weight:800">Enden gefunden: ${got.length} / ${Object.keys(ST_ENDS).length}</p>
+ openModal(`${`<img src="sprites/end_${o.end}${o.end==='ex'&&isW()?'_w':''}.webp?v=${APPVER}" alt="" style="width:100%;border-radius:12px;display:block;margin:0 0 6px">`}<h2 style="text-align:center">${E.e} ${E.n}</h2><p>${E.t.replace('{ex}',stEx())}</p><p style="text-align:center;font-weight:800">Enden gefunden: ${got.length} / ${Object.keys(ST_ENDS).length}</p>
  <div class="list">${Object.keys(ST_ENDS).map(k=>`<div class="row${got.includes(k)?'':' off'}"><div class="t"><b>${got.includes(k)?ST_ENDS[k].e+' '+ST_ENDS[k].n:'❓ ???'}</b></div></div>`).join('')}</div>
  <p style="font-size:12px;color:var(--dim)">Andere Entscheidungen führen zu anderen Enden. Dein Spielstand bleibt, nur die Geschichte fängt von vorne an.</p>
  <div class="list"><button class="btn pri" data-new>Neue Runde starten</button><button class="btn close" data-x>Später</button></div>`,()=>bindAll({'[data-new]':()=>{S.sto=stFresh();S.sto.done=false;closeModal();save()},'[data-x]':closeModal}))}
