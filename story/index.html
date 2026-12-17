@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 184</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 185</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=184;
+const APPVER=185;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3555,15 +3555,15 @@ const BEATS={
  stO('Ich trag dir alles hoch',()=>{stR('kowalski',1);stF().kowHelp=1;stL('Kowalski geholfen');return{say:'Oh, so kräftig! Hier 15 €. Und ein Küsschen. Auf die Wange. Diesmal.',fx:fx({money:15}),pose:2}}),
  stO('Nur die Kästen, nix anderes!',()=>({say:'Schade. Hier 10 €. Die anderen 5 hättest du dir verdienen können, du Feigling.',fx:fx({money:10}),pose:0})),
  stO('Trag sie doch selber, alte Schachtel',()=>{stR('kowalski',-2);rude();stL('Kowalski beleidigt');return{say:'Na warte. Ich hab den Vermieter auf Kurzwahl, du Rotzlöffel.',pose:1}})])},
-5:{task:['cash',30,{xp:15}],tease:'Dein Handy klingelt. Die Nummer kennst du. Leider.',run:()=>stC('📬 Jobcenter','Einladung zum Pflichttermin: Hausbesuch in Kapitel 9. Erscheinen Sie nüchtern, gewaschen und mit Bewerbungen. Bei Nichterscheinen oder Fahne: Kürzung.',[
- stO('Nüchtern? Ich?',()=>({say:'Das wird die härteste Prüfung seit deiner Führerscheinprüfung. Die du auch verkackt hast. Tipp: In Kapitel 9 lieber kein Bier vorher.'})),
- stO('Ich schreib schon mal Bewerbungen',()=>{stF().jcPrep=1;stL('Bewerbungen geschrieben');return{say:'Du schreibst eine Bewerbung als Bierverkoster. Mit Fettflecken. Immerhin, das zählt.'}})])},
+5:{task:['kneipe',1,{xp:15}],tease:'Dein Handy klingelt. Die Nummer kennst du. Leider.',run:()=>stC('📬 Jobcenter','Einladung zum Pflichttermin: Hausbesuch in Kapitel 9. Erscheinen Sie nüchtern, gewaschen und mit Bewerbungen. Bei Nichterscheinen oder Fahne: Kürzung.',[
+ stO('Nüchtern? Ich?',()=>({say:'Das wird die härteste Prüfung seit deiner Führerscheinprüfung. Die du auch verkackt hast. Tipp: In Kapitel 9 lieber kein Bier vorher. Jetzt brauchst du erstmal einen Schnaps: ab in die Kneipe an der Ecke.'})),
+ stO('Ich schreib schon mal Bewerbungen',()=>{stF().jcPrep=1;stL('Bewerbungen geschrieben');return{say:'Du schreibst eine Bewerbung als Bierverkoster. Mit Fettflecken. Immerhin, das zählt. Darauf erstmal ein Bier in der Kneipe an der Ecke.'}})])},
 6:{task:['pfand',8,{money:4,xp:12}],tease:()=>'⚠️ Morgen ist Rate 1 fällig: insgesamt '+eur(stDue(7))+'! Zahl heute noch über 📅.',run:()=>stC('📞 '+stEx(),'Ich hab gehört, du fliegst raus. HAHAHA. Geschieht dir recht. Übrigens: Du schuldest mir noch 200 € für den Fernseher, den du bei der Trennung rausgetragen hast.',[
  stO('Ich zahl’s dir irgendwann',()=>{stF().exDebt=1;return{say:'Irgendwann heißt bei dir nie. Ich komm vorbei. Mit Verstärkung.'}}),
  stO('Leck mich, du warst eh schlecht im Bett',()=>{stF().exAngry=1;stR('ex',-2);rude();stL(stEx()+' beleidigt');return{say:'Sagt der Richtige, der nach drei Minuten schnarcht! Warte nur …'}}),
  stO('Ich vermiss dich manchmal …',()=>{stF().exSoft=1;stR('ex',1);stL(stEx()+' gesagt, dass du sie vermisst'.replace('sie',isW()?'ihn':'sie'));return{say:'… ich dich auch. Manchmal. Wenn ich besoffen bin. Wir reden.'}})])},
 7:{task:['job',2,{money:6,xp:15}],tease:'Moni aus der Kneipe will dich sehen. Allein.',run:()=>stRateScene(7)},
-8:{task:['kneipe',1,{xp:12}],tease:'Das Jobcenter kommt. Bist du nüchtern?',run:()=>stC('🍺 Moni','Hey, du Suffnase. Ich hab gehört, du steckst in der Scheiße. Ich brauch eine Aushilfe am Tresen: Gläser spülen, Besoffene rausschmeißen. Ist ja quasi dein Fachgebiet. Komm heute in die Kneipe.',[
+8:{task:['kneipe',1,{xp:12}],tease:'Das Jobcenter kommt. Bist du nüchtern?',run:()=>stC('🍺 Moni',(stF().moniMet?'Hey, du Suffnase. ':'Hier ist Moni, die Wirtin aus der Kneipe an der Ecke. Wir kennen uns noch nicht, aber dein Ruf ist schon da. ')+'Ich hab gehört, du steckst in der Scheiße. Ich brauch eine Aushilfe am Tresen: Gläser spülen, Besoffene rausschmeißen. Ist ja quasi dein Fachgebiet. Komm heute in die Kneipe.',[
  stO('Für dich spül ich alles',()=>{stR('moni',1);stF().moniJob=1;stTask('kneipe',1,{money:20,xp:15});stL('Aushilfe bei Moni');return{say:'Alles? Wir fangen mit Gläsern an. Komm heute vorbei, dann gibt’s 20 € auf die Hand.'}}),
  stO('Ich trink lieber vor der Theke als dahinter',()=>({say:'Dann trink halt. Aber Anschreiben ist ab jetzt gedeckelt, Schätzchen.'})),
  stO('Bist du scharf auf mich?',()=>{stR('moni',1);stF().moniFlirt=1;return{say:'Träum weiter. Aber träum leise, ich hab Kundschaft.'}})])},
@@ -3759,7 +3759,21 @@ setInterval(()=>{try{if(!S||!S.started)return stPillUpd();const o=sto();
   if(tz)toast('🔜 Morgen: '+tz,'Nächstes Kapitel ab Mitternacht · Tipp oben auf 📅',5000)}
 }catch(e){}},1500);
 // Kneipen-Besuche zählen
-{const _kg=kneipeGo;kneipeGo=function(){const ban=S.kn&&S.kn.ban>=S.day;const r=_kg.apply(this,arguments);if(!ban)sto().kv++;return r}}
+{const _kg=kneipeGo;kneipeGo=function(){const ban=S.kn&&S.kn.ban>=S.day;const r=_kg.apply(this,arguments);if(!ban&&document.getElementById('kneipe')){sto().kv++;if(!stF().moniMet&&!sto().end)setTimeout(stMoniIntro,1300)}return r}}
+// ---------- Moni kennenlernen (erster Kneipenbesuch in der Story) ----------
+function stKnAsk(text,opts){const M2=document.getElementById('knmenu');if(!M2)return;knSay('Moni: „'+text+'“');
+ M2.innerHTML='<div style="margin-bottom:6px"><b style="color:#f2c14e">Wirtin Moni</b></div><div class="list" style="display:flex;flex-direction:column;gap:6px">'+opts.map((o,i)=>'<button class="btn" data-si="'+i+'" style="text-align:left">'+esc(o.t)+'</button>').join('')+'</div>';
+ M2.style.display='block';M2.querySelectorAll('[data-si]').forEach(el=>el.onclick=()=>{initAudio();snd('pop');knMenuClose();const r=opts[+el.dataset.si].f()||{};if(r.pose!==undefined&&KN){KN.pose.moni=r.pose;try{knDraw()}catch(e){}}if(r.say)knSay('Moni: „'+r.say+'“');if(r.next)setTimeout(r.next,2600)})}
+function stMoniIntro(){const f=stF();if(f.moniMet||!document.getElementById('kneipe'))return;f.moniMet=1;stL('Moni kennengelernt');save();
+ const step2=()=>stKnAsk('Und? Was treibt dich in meinen Laden?',[
+  stO('Ich brauch Kohle für die Miete',()=>{f.moniHint=1;stR('moni',1);return{say:'Dann trink weniger. Spaß. Wenn du dich benimmst, hab ich vielleicht mal Arbeit für dich. Gläser spülen kann sogar ein Affe.',pose:0}}),
+  stO('Dein Lächeln',()=>{f.moniFlirt=1;stR('moni',1);return{say:'Mein Lächeln kostet extra. Und du bist pleite. Aber netter Versuch, du Schleimbeutel.',pose:2}}),
+  stO('Bier. Nur Bier.',()=>({say:'Ehrliche Antwort. Gefällt mir. Hier wird nicht gelabert, hier wird gesoffen.',pose:0}))]);
+ if(KN){KN.pose.moni=0;try{knDraw()}catch(e){}}
+ stKnAsk('Na? Neu hier? Du siehst aus wie einer, der Mietschulden hat und es dem Vermieter noch nicht gesagt hat.'.replace('einer, der','jemand, der'),[
+  stO('Woher weißt du das?',()=>{stR('moni',1);return{say:'Schätzchen, ich steh seit 22 Jahren hinter diesem Tresen. Ich riech Pleite schon an der Tür. Ich bin Moni. Das erste Bier geht aufs Haus, das zweite auf deinen Deckel.',pose:2,next:step2}}),
+  stO('Ich hab Geld wie Heu!',()=>({say:'Klar. Und ich bin noch Jungfrau. Ich bin Moni. Hier zahlt man bar oder mit Würde, und du hast beides nicht.',pose:0,next:step2})),
+  stO('Zeig mal, was du unterm Tresen hast',()=>{f.moniCheeky=1;stR('moni',-1);return{say:'Einen Baseballschläger. Willst du ihn kennenlernen? Ich bin Moni. Benimm dich, dann kriegst du Bier.',pose:1,next:step2}})])}
 // Rudi kommt nicht, solange er sauer ist
 {const e=EVENTS.find(x=>x.id==='beer');if(e){const c=e.c;e.c=()=>!(S.sto&&S.sto.f.rudiBan)&&c()}}
 // Rudi schlagen außerhalb der Story: auch Folgen
