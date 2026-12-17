@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 183</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 184</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=183;
+const APPVER=184;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3501,10 +3501,10 @@ GREET.beer=RUDI_HI;
 // ===== STORY-MODUS: „30 Tage bis zum Rauswurf“ =====
 // Ein Kapitel pro echtem Kalendertag. Jedes Kapitel: eine Szene, eine Tagesaufgabe, ein Ausblick auf morgen.
 // Entscheidungen landen in sto.f (Flags) und sto.r (Ruf bei Leuten) und kommen später zurück.
-const ST_RATES={7:150,14:350,21:600,30:900};// jeweils insgesamt bezahlt bis zu diesem Kapitel
+const ST_BASE=1500,ST_RATES={7:250,14:600,21:1000,30:1500};// jeweils insgesamt bezahlt bis zu diesem Kapitel
 const ST_ENDKEY='sofastory_storyends';
 const ST_ENDS={
- gerettet:{e:'🏠',n:'Wohnung gerettet',t:'Du hast es geschafft. 900 € abgestottert, die Bude halbwegs sauber. Der Vermieter verlässt die Wohnung mit dem Gesichtsausdruck eines Mannes, der gerade erfahren hat, dass Kakerlaken Mietrecht haben. Du bleibst. Auf deinem Sofa. Für immer.'},
+ gerettet:{e:'🏠',n:'Wohnung gerettet',t:'Du hast es geschafft. 1.500 € abgestottert, die Bude halbwegs sauber. Der Vermieter verlässt die Wohnung mit dem Gesichtsausdruck eines Mannes, der gerade erfahren hat, dass Kakerlaken Mietrecht haben. Du bleibst. Auf deinem Sofa. Für immer.'},
  knapp:{e:'😬',n:'Gerade so',t:'Das Geld stimmt, aber die Bude stinkt wie ein Dixi-Klo nach dem Dorffest. Du darfst bleiben, mit Abmahnung, Putzplan und einem Vermieter, der ab jetzt jeden Monat schnüffeln kommt. Wörtlich.'},
  moni:{e:'❤️',n:'Moni zieht ein',t:'Miete bezahlt, und Moni steht mit zwei Koffern und einem Zapfhahn vor der Tür. „Wenn ich schon jeden Abend deine Fresse sehe, dann wenigstens ohne Anfahrt.“ Romantischer wird’s bei dir nicht mehr.'},
  ex:{e:'💔',n:'Zurück zur Ex',t:'Bude gerettet und {ex} zieht wieder ein. Nach drei Tagen streitet ihr über die Fernbedienung, nach vier über das Klo. Es ist wie früher. Genau so schlimm. Du bist glücklich. Glaubst du.'},
@@ -3515,7 +3515,7 @@ const ST_ENDS={
 function stToday(){const d=xNow();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function stFresh(){return{d:1,last:stToday(),done:false,end:null,endShown:true,paid:0,extra:0,strikes:0,r:{},f:{},log:[],task:null,tease:'',teaseShown:true,kv:0,round:((S.sto&&S.sto.round)||0)+1}}
 function sto(){if(!S.sto)S.sto=stFresh();return S.sto}
-function stDebt(){return 900+sto().extra}
+function stDebt(){return ST_BASE+sto().extra}
 function stDue(d){return ST_RATES[d]+sto().extra}
 function stNextRate(){const o=sto();for(const d of[7,14,21,30]){if(d>o.d||(d===o.d&&!o.done))return d}return 30}
 function stEnds(){try{return JSON.parse(localStorage.getItem(ST_ENDKEY)||'[]')}catch(e){return[]}}
@@ -3538,7 +3538,7 @@ function stTaskTxt(t){return ST_TK[t.k].n.replace('{n}',t.n).replace(/\{([^|}]*)
 function stTaskProg(t){const v=ST_TK[t.k].g()-t.base;return Math.max(0,Math.min(t.n,ST_TK[t.k].abs?Math.floor(v):v))}
 // ---------- Die 30 Kapitel ----------
 const BEATS={
-1:{task:['pfand',5,{money:3,xp:10}],tease:'Der Vermieter kommt persönlich vorbei.',run:()=>stC('📬 Einschreiben','RÄUMUNGSANDROHUNG. Mietrückstand: 900 €. Sie haben 30 Tage. Raten: bis Kapitel 7 insgesamt 150 €, bis Kapitel 14 insgesamt 350 €, bis Kapitel 21 insgesamt 600 €, bis Kapitel 30 alles. Sonst Räumung. Mit freundlichen Grüßen, Ihr Vermieter. PS: Sie stinken bis ins Erdgeschoss.',[
+1:{task:['pfand',5,{money:3,xp:10}],tease:'Der Vermieter kommt persönlich vorbei.',run:()=>stC('📬 Einschreiben','RÄUMUNGSANDROHUNG. Mietrückstand: 1.500 €. Sie haben 30 Tage. Raten: bis Kapitel 7 insgesamt 250 €, bis Kapitel 14 insgesamt 600 €, bis Kapitel 21 insgesamt 1.000 €, bis Kapitel 30 alles. Sonst Räumung. Mit freundlichen Grüßen, Ihr Vermieter. PS: Sie stinken bis ins Erdgeschoss.',[
  stO('Scheiße.',()=>({say:'Scheiße trifft es. 30 Tage. Danach pennst du unterm Brückenpfeiler bei den Tauben. Zahlen kannst du oben über 📅.'})),
  stO('Brief als Bierdeckel benutzen',()=>{stF().ignored=1;S.chaos+=3;stL('Brief als Bierdeckel benutzt');return{say:'Der Brief saugt dein Bier auf. Das ist mehr Arbeit, als du je geleistet hast. Zahlen kannst du trotzdem oben über 📅.'}})])},
 2:{task:['pay',20,{xp:15}],tease:'Kevin hat gehört, dass du im Arsch bist.',run:()=>stV('landlord','So, Sie Mietnomade. Brief bekommen? Ich will mein Geld. Jeden Cent. Und wenn ich Sie noch einmal auf den Balkon pissen sehe, zieh ich’s Ihnen vom Pfand ab.',[
@@ -3558,7 +3558,7 @@ const BEATS={
 5:{task:['cash',30,{xp:15}],tease:'Dein Handy klingelt. Die Nummer kennst du. Leider.',run:()=>stC('📬 Jobcenter','Einladung zum Pflichttermin: Hausbesuch in Kapitel 9. Erscheinen Sie nüchtern, gewaschen und mit Bewerbungen. Bei Nichterscheinen oder Fahne: Kürzung.',[
  stO('Nüchtern? Ich?',()=>({say:'Das wird die härteste Prüfung seit deiner Führerscheinprüfung. Die du auch verkackt hast. Tipp: In Kapitel 9 lieber kein Bier vorher.'})),
  stO('Ich schreib schon mal Bewerbungen',()=>{stF().jcPrep=1;stL('Bewerbungen geschrieben');return{say:'Du schreibst eine Bewerbung als Bierverkoster. Mit Fettflecken. Immerhin, das zählt.'}})])},
-6:{task:['pfand',8,{money:4,xp:12}],tease:'⚠️ Morgen ist Rate 1 fällig: insgesamt 150 €! Zahl heute noch über 📅.',run:()=>stC('📞 '+stEx(),'Ich hab gehört, du fliegst raus. HAHAHA. Geschieht dir recht. Übrigens: Du schuldest mir noch 200 € für den Fernseher, den du bei der Trennung rausgetragen hast.',[
+6:{task:['pfand',8,{money:4,xp:12}],tease:()=>'⚠️ Morgen ist Rate 1 fällig: insgesamt '+eur(stDue(7))+'! Zahl heute noch über 📅.',run:()=>stC('📞 '+stEx(),'Ich hab gehört, du fliegst raus. HAHAHA. Geschieht dir recht. Übrigens: Du schuldest mir noch 200 € für den Fernseher, den du bei der Trennung rausgetragen hast.',[
  stO('Ich zahl’s dir irgendwann',()=>{stF().exDebt=1;return{say:'Irgendwann heißt bei dir nie. Ich komm vorbei. Mit Verstärkung.'}}),
  stO('Leck mich, du warst eh schlecht im Bett',()=>{stF().exAngry=1;stR('ex',-2);rude();stL(stEx()+' beleidigt');return{say:'Sagt der Richtige, der nach drei Minuten schnarcht! Warte nur …'}}),
  stO('Ich vermiss dich manchmal …',()=>{stF().exSoft=1;stR('ex',1);stL(stEx()+' gesagt, dass du sie vermisst'.replace('sie',isW()?'ihn':'sie'));return{say:'… ich dich auch. Manchmal. Wenn ich besoffen bin. Wir reden.'}})])},
@@ -3593,7 +3593,7 @@ const BEATS={
  stO('Danke, Mutti!',()=>{stF().muttiMoney=1;stR('mutti',1);S.snacks+=3;stL('100 € von Mutti genommen');return{say:'Und zieh dir was Ordentliches an. Du siehst aus wie dein Vater. Der Säufer.',fx:fx({money:100}),pose:2}}),
  stO('Behalt dein Geld, ich schaff das allein',()=>{stF().muttiProud=1;stR('mutti',2);S.snacks+=3;stL('Muttis Geld abgelehnt');return{say:'Mein Kind wird erwachsen! Endlich! Ich wein gleich. Die Frikadellen nimmst du trotzdem.',pose:2}}),
  stO('Mutti, du nervst',()=>{stR('mutti',-2);rude();stL('Mutti angeblafft');return{say:'Na schön. Dann verhungere halt. Aber verhungere wenigstens sauber.',pose:1}})])},
-13:{task:['beer',3,{xp:10}],tease:'⚠️ Morgen ist Rate 2 fällig: insgesamt 350 €! Zahl heute noch über 📅.',run:()=>stV('beer','Moin! Hab gehört, du sollst raus. Weißt du was: Wenn du am Ende noch drin wohnst, schmeiß ich dir eine Rettungsparty. Freibier für die ganze Bude. Und wenn du rausfliegst … nehm ich dein Leergut.',[
+13:{task:['beer',3,{xp:10}],tease:()=>'⚠️ Morgen ist Rate 2 fällig: insgesamt '+eur(stDue(14))+'! Zahl heute noch über 📅.',run:()=>stV('beer','Moin! Hab gehört, du sollst raus. Weißt du was: Wenn du am Ende noch drin wohnst, schmeiß ich dir eine Rettungsparty. Freibier für die ganze Bude. Und wenn du rausfliegst … nehm ich dein Leergut.',[
  stO('Abgemacht, Rudi!',()=>{stF().rudiDeal=1;stR('rudi',1);stL('Rudi verspricht eine Rettungsparty');return{say:'Handschlag. Igitt, deine Hand klebt. Egal, Deal ist Deal.',pose:2}}),
  stO('Gib mir lieber jetzt einen Sixpack auf Pump',()=>{S.bp=(S.bp||0)+6;S.dsel='d';S.h.rudiDebt=(S.h.rudiDebt||0)+2.5;return{say:'Auf Pump. Na gut. Steht mit Edding an deiner Tür. Neben den anderen Schulden. Ist ja eh schon voll.',pose:0}}),
  stP('beer','Du schlägst den Bierfahrer?! Eine Woche kein Bier von mir! EINE WOCHE!',()=>{stR('rudi',-3);stF().rudiBan=20})])},
@@ -3639,7 +3639,7 @@ const BEATS={
   stO('Ich reparier dir den tropfenden Wasserhahn',()=>{f.kowOnSide=1;stR('kowalski',1);return{say:'Du kannst das? … Du kannst das nicht. Aber der Versuch zählt. Ich unterschreib nicht.',pose:2}}),
   stO('Ich hab dich immer schon heiß gefunden',()=>{if(Math.random()<.5){f.kowOnSide=1;stR('kowalski',2);return{say:'Endlich sagt’s mal einer! Die Liste kann Brandt sich an den Hut stecken.',pose:2}}f.kowSigned=1;return{say:'Lügner. Ich unterschreib. Aber danke für das Kompliment.',pose:1}}),
   stO('Mach doch, was du willst',()=>{f.kowSigned=1;return{say:'Mach ich. Ich unterschreib.',pose:1}})])}},
-20:{task:['cash',50,{xp:15}],tease:'⚠️ Morgen ist Rate 3 fällig: insgesamt 600 €! Zahl heute noch über 📅.',run:()=>{const f=stF();if(f.rudiBan&&sto().d>=f.rudiBan)f.rudiBan=0;
+20:{task:['cash',50,{xp:15}],tease:()=>'⚠️ Morgen ist Rate 3 fällig: insgesamt '+eur(stDue(21))+'! Zahl heute noch über 📅.',run:()=>{const f=stF();if(f.rudiBan&&sto().d>=f.rudiBan)f.rudiBan=0;
  if(f.jcGood)return stC('📬 Jobcenter','Sie haben die Maßnahme nicht abgebrochen. Wir sind genauso überrascht wie Sie. Prämie: 50 €.',[stO('Geld! Echtes Geld!',()=>{stL('50 € Prämie vom Jobcenter');return{say:'Die Pfandautomaten vermissen dich jetzt schon.',fx:fx({money:50})}})]);
  stC('📬 Jobcenter','Ihre Kürzung läuft weiter. Wir empfehlen Sozialstunden, Bewerbungen und eine Dusche. In dieser Reihenfolge.',[stO('Fickt euch',()=>{rude();return{say:'Brief zerknüllt. Danach fühlst du dich drei Sekunden lang wie ein Rebell.'}}),stO('Okay …',()=>({say:'Du legst den Brief zu den anderen. Der Stapel ist inzwischen höher als dein Sofa.'}))])}},
 21:{task:['pfand',12,{money:6,xp:12}],tease:()=>stF().deal&&!stF().dealBust?'Kevin holt morgen die Fernseher ab. Zahltag?':'Kevin hat einen letzten Job für dich.',run:()=>stRateScene(21)},
@@ -3681,7 +3681,7 @@ const BEATS={
  stO('Wird blitzblank!',()=>({say:'Blitzblank. Bei Ihnen. Ich lach mich tot. Bis Kapitel 30.',pose:0})),
  stO('Der Schimmel ist mein Haustier',()=>{rude();return{say:'Dann nehmen Sie ihn mit, wenn Sie ausziehen.',pose:1}}),
  stP('landlord','Noch einmal, und ich bring die Abrissbirne mit!',()=>{stR('landlord',-3);sto().extra+=50;S.h.police++})])},
-28:{task:['cash',100,{xp:15}],tease:'⚠️ Morgen kommen alle vorbei. Übermorgen ist Abrechnung: 900 €!',run:()=>stC('🎲 Zocker-Erwin','Ich hab gehört, dir fehlt Kohle. Eine Runde Würfeln. Setzt du 50 € und gewinnst, kriegst du 100. Verlierst du … hast du halt Pech gehabt. Wie immer.',[
+28:{task:['cash',100,{xp:15}],tease:()=>'⚠️ Morgen kommen alle vorbei. Übermorgen ist Abrechnung: '+eur(stDebt())+'!',run:()=>stC('🎲 Zocker-Erwin','Ich hab gehört, dir fehlt Kohle. Eine Runde Würfeln. Setzt du 50 € und gewinnst, kriegst du 100. Verlierst du … hast du halt Pech gehabt. Wie immer.',[
  stO('Ich setz 50 €',()=>{if(S.money<50)return{say:'Du hast keine 50 €. Erwin lacht so laut, dass sein Gebiss rausfällt.'};const w=Math.random()<.5;stL(w?'Bei Erwin 50 € gewonnen':'Bei Erwin 50 € verloren');return{say:w?'SECHS! Erwin zahlt fluchend. Du hast 50 € gewonnen.':'Eins. Erwin grinst mit drei Zähnen. Weg sind die 50 €.',fx:fx({money:w?50:-50})}}),
  stO('Ich setz 20 €',()=>{if(S.money<20)return{say:'Nicht mal 20 €? Erwin spendiert dir aus Mitleid einen Kurzen.'};const w=Math.random()<.5;return{say:w?'Gewonnen! Plus 20 €.':'Verloren. Minus 20 €. Erwin bedankt sich artig.',fx:fx({money:w?20:-20})}}),
  stO('Nein, ich bin nicht blöd',()=>({say:'Das ist das Klügste, was du diesen Monat gesagt hast.'}))])},
@@ -3767,9 +3767,24 @@ setInterval(()=>{try{if(!S||!S.started)return stPillUpd();const o=sto();
 // Pause-Menü: Story-Eintrag ganz oben
 {const _pmS=pauseMenu;pauseMenu=function(){_pmS.apply(this,arguments);try{const ref=M.querySelector('[data-a="go"]');if(!ref)return;const b=document.createElement('button');b.className='btn';b.textContent='📅 Story: 30 Tage bis zum Rauswurf';b.onclick=()=>storyMenu();ref.after(b)}catch(e){}}}
 // Hauptmenü: Ziel statt „Ziel? Gibt’s nicht.“
-{const _mmS=mainMenu;mainMenu=function(){_mmS.apply(this,arguments);try{const el=M.querySelector('.menuS');if(el)el.textContent='Ziel: 900 € in 30 Tagen. Oder Brücke.'}catch(e){}}}
+{const _mmS=mainMenu;mainMenu=function(){_mmS.apply(this,arguments);try{const el=M.querySelector('.menuS');if(el)el.textContent='Ziel: 1.500 € in 30 Tagen. Oder Brücke.'}catch(e){}}}
 // Im Story-Test keine „Neu im Spiel“-Liste, die Geschichte erklärt sich selbst
 newsCheck=function(){try{localStorage.setItem(NEWS_KEY,String(APPVER))}catch(e){}return false};
+// ---------- Story zuerst: Brief vor dem Tutorial ----------
+var stTutOrig=startTut;
+startTut=function(force){try{const o=sto();if(!force&&!tutDone()&&o.d===1&&!o.done&&!o.end){o.done=true;o.teaseShown=true;o.beat=1;o.tutAfter=1;stTask(...BEATS[1].task);stat('story-kap-1');save();setTimeout(()=>BEATS[1].run(),400);return}}catch(e){}return stTutOrig.apply(this,arguments)};
+setInterval(()=>{try{const o=S.sto;if(o&&o.tutAfter&&!CARD&&!VISIT&&M.style.display!=='flex'){o.tutAfter=0;o.teaseShown=false;save();setTimeout(()=>stTutOrig(),600)}}catch(e){}},700);
+try{TUT[0].d='Dein Ziel: 1.500 € Mietschulden in 30 Tagen auftreiben, sonst fliegst du raus. Ich zeig dir kurz, wie du hier überlebst und an Kohle kommst.';
+ TUT.splice(1,0,{t:'📅 Deine Geschichte',d:'Hier siehst du dein Kapitel, wie viel Miete bis zur nächsten Rate fehlt und deine Tagesaufgabe. Antippen = Miete zahlen. Jeden Tag gibt’s ein neues Kapitel.',r:()=>elRect(['stPill'])})}catch(e){}
+// ---------- Kriminelle Jobs haben Folgen: Razzia ----------
+{const _dj=doJob;doJob=function(j){const p0=S.h.police,c0=S.h.caught;const r=_dj.apply(this,arguments);try{if(S.sto&&!S.sto.end&&j.risk&&S.h.caught===c0){const f=S.sto.f;f.heat=(f.heat||0)+(j.k==='kabel'?3:j.k==='rad'?2:1)}}catch(e){}return r}}
+EVENTS.unshift({id:'stRazzia',prio:1,c:()=>!!(S.sto&&!S.sto.end&&(S.sto.f.heat||0)>=5&&S.money>=20),run:()=>{const f=S.sto.f;f.heat=0;const m=Math.floor(S.money*.5);
+ stV('police','RAZZIA! Im Viertel verschwinden Kupferkabel und Fahrräder, und alle Spuren führen zu Ihrer stinkenden Bude. Das Bargeld beschlagnahmen wir als Beweismittel.',[
+  stO('Das ist alles ehrlich verdient!',()=>{S.money-=m;stR('landlord',-1);stL('Razzia: '+eur(m)+' beschlagnahmt');return{say:'Ehrlich verdient? Mit Kupferresten unter den Fingernägeln? '+eur(m)+' sind weg. Und Ihr Vermieter hat zugeguckt.',pose:1}}),
+  stO('Nehmt das Geld, aber nicht das Bier!',()=>{S.money-=m;stR('landlord',-1);stL('Razzia: '+eur(m)+' beschlagnahmt');return{say:'Das Bier dürfen Sie behalten. Als Beweis, dass Sie eh nix mehr hinkriegen. '+eur(m)+' sind beschlagnahmt.',pose:0}}),
+  stP('police','Angriff auf Beamte bei einer Razzia! Das Geld ist weg UND Sie haben eine Anzeige!',()=>{S.money-=m;S.h.police+=3;stR('landlord',-2)})],1)}});
+// Wrapper auch global setzen, damit ältere Programmteile sie benutzen
+try{window.startTut=startTut;window.mainMenu=mainMenu;window.pauseMenu=pauseMenu;window.doJob=doJob;window.kneipeGo=kneipeGo;window.newsCheck=newsCheck}catch(e){}
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
 (()=>{try{const st=document.getElementById('stage');const mk=(cls,ids)=>{const d=document.createElement('div');d.className='sideBtns '+cls;for(const id of ids){const b=document.getElementById(id);if(b)d.appendChild(b)}st.appendChild(d)};mk('l',['bSnack','bWash']);mk('r',['bShop','bSleep'])}catch(e){}})();
 // ================= HUD =================
