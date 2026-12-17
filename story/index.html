@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 193</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 194</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=193;
+const APPVER=194;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3753,7 +3753,7 @@ function stPillUpd(){const o=S.sto;const vis=!!(o&&S.started);if((stPill.style.d
 let stIdle=0;
 function stIsIdle(){try{return !VISIT&&!CARD&&!CALL&&!busyUI&&!PUKE&&!toastBusy&&!toastQ.length&&!S.guest&&M.style.display!=='flex'}catch(e){return false}}
 setInterval(()=>{try{if(!S||!S.started)return stPillUpd();if(!S.sto){stGate();return stPillUpd()}const o=S.sto;
- if(o.bonus===1&&stIsIdle()){o.bonus=1.5;stBonusIntro();return}if(o.bonus===2&&!CARD){o.bonus=3;save()}if(o.bonus&&o.bonus<3)return;
+ if(o.bonus===1.5&&!window.__stBon)o.bonus=1;if(o.bonus===1&&stIsIdle()){o.bonus=1.5;window.__stBon=1;stBonusIntro();return}if(o.bonus===2&&stIsIdle()&&!document.getElementById('stChat')){if(o.scamLost!=null){o.bonus=3;save()}else stScamMatch()}if(o.bonus&&o.bonus<3)return;
  if(!o.end&&o.done&&o.d<30&&o.last!==stToday()){o.d++;o.last=stToday();o.done=false;o.task=null;save()}
  if(o.f.rudiBan&&o.d>=o.f.rudiBan)o.f.rudiBan=0;
  const t=o.task;if(t&&!t.done&&!o.end&&stTaskProg(t)>=t.n){t.done=true;if(t.rew.money)S.money+=t.rew.money;if(t.rew.xp)addXP(t.rew.xp);snd('cash');toast('Aufgabe geschafft: '+stTaskTxt(t),[t.rew.money?'+'+eur(t.rew.money):'',t.rew.xp?'+'+t.rew.xp+' XP':''].filter(Boolean).join(' · '),3500)}
@@ -3824,10 +3824,22 @@ function stUmstieg(){try{localStorage.setItem(SAVE+'_alt',JSON.stringify(S))}cat
  S.money+=1000;S.beer+=24;S.bp=(S.bp||0)+12;S.dsel='b';S.cigs+=40;stat('story-umstieg');
  try{layout()}catch(e){}save();closeModal()}
 function stBonusIntro(){snd('cash');toast('🎁 Weihnachtsbonus: 1.000 €, 24 Bier, 2 Sixpacks und 40 Kippen!','Danke für deine Treue, du Suffkopf',4500);
- setTimeout(()=>{const o=S.sto;if(!o)return;const w=isW(),lost=Math.min(950,Math.max(0,S.money));S.money-=lost;o.bonus=2;stL('Weihnachtsbonus an Fuggi-Betrüger verloren ('+eur(lost)+')');save();
-  stCP(w?'fug_brad':'fug_angelique','🔥 Fuggi: Neues Match!',w?'Dr. Brad, 41, US-Army-Chirurg in Syrien: „Hallo meine Königin 🌹 Ich habe Gold für dich, aber der Zoll will 950 €. Dann komme ich sofort zu dir.“ Du hast natürlich sofort überwiesen. Für die Liebe.':'Angelique, 23, 2 km entfernt: „Hey Süßer 😘 Ich will dich unbedingt sehen, aber mein Flugticket kostet 950 €. Du bist doch ein Ehrenmann, oder?“ Du hast natürlich sofort überwiesen. Ehrensache.',[
-   stO(w?'Wann kommst du, Brad?':'Wann kommst du, Schatz?',()=>({say:'Letzte Nachricht: „Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘“ Profil gelöscht. Von deinen 1.000 € Weihnachtsbonus sind noch '+eur(S.money)+' übrig. Frohe Weihnachten.'})),
-   stO('Ich glaub, ich wurde verarscht',()=>({say:'Schlaues Kerlchen. Letzte Nachricht: „Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘“ Profil gelöscht. Übrig: '+eur(S.money)+'. Frohe Weihnachten.'.replace('Schlaues Kerlchen',w?'Schlaues Mädchen':'Schlaues Kerlchen')}))])},4200)}
+ setTimeout(()=>{if(!S.sto)return;S.sto.bonus=2;stScamMatch()},5200)}
+function stScamMatch(){const w=isW(),n=w?'Dr. Brad':'Angelique',a=w?41:23,img='sprites/'+(w?'fug_brad':'fug_angelique')+'.webp?v='+APPVER;snd('lvl');vib([40,40,80]);
+ openModal(`<div style="text-align:center"><div style="font:400 30px 'Lilita One',sans-serif;color:#ff5a6e;margin:4px 0">🔥 Fuggi</div><div style="font:400 34px 'Lilita One',sans-serif;color:#ff5a6e;margin:2px 0 8px">It’s a Match!</div><img src="${img}" alt="" style="width:170px;height:255px;object-fit:cover;border-radius:16px;box-shadow:0 0 0 3px #ff5a6e,0 6px 18px #000a"><p><b>${n}, ${a}</b>${w?' · US-Army-Chirurg':' · 2 km entfernt'}</p><p>${w?'Ein echter Doktor hat dich gelikt. Dich! Mit deinem Profilbild!':'So eine Frau hat dich gelikt. Dich! Mit deinem Profilbild!'}</p></div><div class="list"><button class="btn pri" data-tm>Nachricht lesen</button></div>`,()=>bindAll({'[data-tm]':()=>stScamChat(n,a,img)}))}
+function stScamChat(n,a,img){const w=isW();
+ const L=w?[['you','Hello my queen 🌹 Dein Lächeln ist wie die Sonne über Syrien.'],['me','Häh? Kannst du auch normal reden? Aber dein Hund ist süß 🐶'],['you','Sorry, mein Deutsch ist von Google 😅 Ich bin Arzt bei der Army. Ich rette Leben. Und Welpen.'],['you','Ich will dich heiraten. Ich habe 2 Kilo Gold für uns. Aber der Zoll will 950 € 😢'],['you','Bitte, meine Königin. Nur einmal. Dann bin ich in 3 Tagen bei dir und wir kaufen ein Haus mit Pool 🏡'],['me','Ich hab grad eh 1.000 € Weihnachtsbonus gekriegt … Okay, überwiesen! 💸❤️'],['pay'],['you','Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘']]
+  :[['you','Hey Süßer 😘 Hab dein Profil gesehen und konnte nicht anders. Du hast so ehrliche Augen.'],['me','Ähm … ich? Echt jetzt? 🍺'],['you','Ich steh total auf Männer, die wissen, was sie wollen. Und auf Bierbäuche 💕'],['you','Ich will dich SO gern treffen. Aber ich häng grad am Flughafen in Lagos fest 😢'],['you','Mein Ticket kostet 950 €. Du bist doch ein Ehrenmann, oder? Ich zahl’s dir doppelt zurück. Mit Küssen 😘'],['me','Ich hab grad eh 1.000 € Weihnachtsbonus gekriegt … Okay, überwiesen! 💸❤️'],['pay'],['you','Nicht traurig sein, das wird schon wieder, Schnuckelchen 😘']];
+ const bub=(who,t)=>who==='me'?`<div style="margin:6px 0 6px 40px;padding:8px 12px;border-radius:14px 14px 2px 14px;background:#ff5a6e;color:#fff;text-align:left;animation:knBub .25s ease-out">${esc(t)}</div>`:who==='sys'?`<div style="margin:8px 0;text-align:center;font-size:12px;color:var(--dim);animation:knBub .25s ease-out">${esc(t)}</div>`:`<div style="margin:6px 40px 6px 0;padding:8px 12px;border-radius:14px 14px 14px 2px;background:#3a2e27;color:#f4e9dc;text-align:left;animation:knBub .25s ease-out">${esc(t)}</div>`;
+ openModal(`<div style="display:flex;align-items:center;gap:10px"><img src="${img}" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top"><div><b>${esc(n)}, ${a}</b><div style="font-size:12px;color:var(--dim)" id="stTyp">online</div></div></div><div id="stChat" style="margin-top:8px"></div><div class="list" id="stChatBtn" style="display:none"><button class="btn pri" data-sx>Moment mal …?!</button></div>`);
+ const box=document.getElementById('stChat'),typ=document.getElementById('stTyp');let k=0;
+ const step=()=>{if(!document.getElementById('stChat'))return;if(k>=L.length){const lost=S.sto?S.sto.scamLost||0:0;box.insertAdjacentHTML('beforeend',bub('sys','🚫 '+n+' hat dich blockiert. Profil gelöscht.'));snd('fail');typ.textContent='nicht mehr verfügbar';document.getElementById('stChatBtn').style.display='';
+   M.querySelector('[data-sx]').onclick=()=>{closeModal();if(S.sto)S.sto.bonus=3;save();toast('Von deinen 1.000 € Weihnachtsbonus sind noch '+eur(S.money)+' übrig.','Frohe Weihnachten, du Opfer',4500)};M.scrollTop=M.scrollHeight;return}
+  const l=L[k++];
+  if(l[0]==='pay'){const lost=Math.min(950,Math.max(0,S.money));S.money-=lost;if(S.sto){S.sto.scamLost=lost;stL('Weihnachtsbonus an Fuggi-Betrüger'+(w?'':'in')+' verloren ('+eur(lost)+')')}save();snd('cash');box.insertAdjacentHTML('beforeend',bub('sys','💸 '+eur(lost)+' an '+n+' überwiesen'));M.scrollTop=M.scrollHeight;return setTimeout(step,1400)}
+  if(l[0]==='you'){typ.textContent='schreibt …';setTimeout(()=>{if(!document.getElementById('stChat'))return;typ.textContent='online';box.insertAdjacentHTML('beforeend',bub('you',l[1]));snd('pop');vib(30);M.scrollTop=M.scrollHeight;setTimeout(step,1300)},1100+l[1].length*12)}
+  else{box.insertAdjacentHTML('beforeend',bub('me',l[1]));snd('pop');M.scrollTop=M.scrollHeight;setTimeout(step,1200)}};
+ setTimeout(step,500)}
 // ===== STORY-ENDE
 
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
