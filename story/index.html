@@ -110,7 +110,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 195</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 196</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=195;
+const APPVER=196;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3862,6 +3862,97 @@ try{window.horoMenu=horoMenu}catch(e){}
    cx.save();cx.translate(x,y);cx.rotate(Math.sin(t*1.3+i*1.7)*.06);cx.shadowColor='rgba(0,0,0,.35)';cx.shadowBlur=4;cx.shadowOffsetY=2;cx.drawImage(im,-w/2,0,w,hh);cx.restore()});
   cx.fillStyle='#555';cx.beginPath();cx.arc(nx,ny,3,0,7);cx.fill();hit('medals',box)}}catch(e){window.__medOn=0}return r};try{window.drawWallpaper=drawWallpaper}catch(e){}}
 // ===== STORY-ENDE
+// ===== EXTRAS: Silvester, Botengänge, Mutti, Kneipenquiz, Pfand-Rallye, Sammelalbum =====
+function exDay(){const d=xNow();return{m:d.getMonth(),d:d.getDate(),y:d.getFullYear(),key:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}}
+function exIdle(){try{return S.started&&!VISIT&&!CARD&&!CALL&&!busyUI&&!PUKE&&!toastBusy&&!toastQ.length&&!S.guest&&M.style.display!=='flex'&&(typeof tutDone!=='function'||tutDone())}catch(e){return false}}
+// ---------- Sammelalbum ----------
+const ALB=[
+ {p:'Besucher',items:[['v_landlord','Vermieter','landlord_0'],['v_kowalski','Nachbarschaft','kowalski_0'],['v_brandt','Herr Brandt','brandt_0'],['v_kevin','Kevin','kevin_0'],['v_jessica','Ex','jessica_0'],['v_mutti','Mutti','mutti_0'],['v_beer','Bier-Rudi','beer_0'],['v_moni','Moni an der Tür','moni_0'],['v_zocker','Zocker-Erwin','zocker_0'],['v_uwe','Uwe','uwe_0'],['v_pizza','Pizzabote','pizza_0'],['v_parcel','Paketbote','parcel_0']],rew:{money:25,xp:40}},
+ {p:'Ärger',items:[['v_police','Polizist','police_0'],['v_bailiff','Gerichtsvollzieher','bailiff_0'],['v_jobcenter','Jobcenter','jobcenter_0'],['v_salesman','Vertreter','salesman_0'],['v_kobold','Dreckskobold','kobold_0'],['v_nikolaus','Nikolaus','nikolaus_0']],rew:{money:20,xp:30}},
+ {p:'Kneipe',items:[['k_moni','Wirtin Moni','k5_moni_0'],['k_batch','Rüdiger','k5_batch_prost'],['k_erwin','Zocker-Erwin','k5_erwin_spiel'],['k_tisch','Klaus & Ralle','k5_tisch_arm'],['k_quiz','Quiz-Champion','ic_task'],['k_kotz','Madame Kotzowa','kotz_0']],rew:{money:20,xp:30}},
+ {p:'Besonderes',items:[['s_scam','Fuggi-Opfer','fug_angelique'],['s_razzia','Razzia überlebt','st_kuckuck'],['s_silvester','Silvester-Böller','ic_e_koenig'],['s_neujahr','Guter Vorsatz','ic_kal'],['s_rallye','Pfand-König','ico_b'],['s_medal','Erste Medaille','med_g']],rew:{money:30,xp:50}},
+ {p:'Enden',items:[['e_gerettet','Wohnung gerettet','ic_e_gerettet'],['e_knapp','Gerade so','ic_e_knapp'],['e_moni','Moni zieht ein','ic_e_moni'],['e_ex','Zurück zur Ex','ic_e_ex'],['e_koenig','Assi-König','ic_e_koenig'],['e_mutti','Zurück zu Mutti','ic_e_mutti'],['e_bruecke','Unter der Brücke','ic_e_bruecke'],['e_knast','Knast','ic_e_knast']],rew:{money:50,xp:80}}];
+function albGot(id){if(id.startsWith('e_')){try{return stEnds().includes(id.slice(2))}catch(e){return false}}return!!(S.album&&S.album[id])}
+function albAdd(id){if(!S.album)S.album={};if(S.album[id])return;const it=ALB.flatMap(p=>p.items).find(x=>x[0]===id);S.album[id]=1;save();if(it)setTimeout(()=>toast('📒 Neuer Sticker: '+it[1],'Sammelalbum im Pause-Menü',3200),900);albCheck()}
+function albCheck(){if(!S.album)S.album={};for(const pg of ALB){const k='done_'+pg.p;if(S.album[k])continue;if(pg.items.every(it=>albGot(it[0]))){S.album[k]=1;fx(pg.rew);snd('lvl');setTimeout(()=>toast('📒 Seite „'+pg.p+'“ komplett!','Belohnung: '+fxStr(pg.rew),4500),2500)}}}
+function albumMenu(back){const all=ALB.flatMap(p=>p.items),got=all.filter(it=>albGot(it[0])).length;
+ openModal(`<h2>📒 Assi-Sammelalbum</h2><p>${got} von ${all.length} Stickern. Volle Seiten bringen Kohle und XP.</p>${ALB.map(pg=>{const n=pg.items.filter(it=>albGot(it[0])).length,done=S.album&&S.album['done_'+pg.p];return`<h4>${pg.p} <span style="font-size:12px;color:var(--dim)">${n}/${pg.items.length}${done?' · ✅ eingelöst':' · Belohnung '+fxStr(pg.rew)}</span></h4><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${pg.items.map(it=>{const g=albGot(it[0]);return`<div style="background:${g?'#f4e9dc':'#2a201b'};border-radius:10px;padding:4px;text-align:center;border:2px solid ${g?'#f2c14e':'#3a2e27'};transform:rotate(${(it[0].length%5-2)*.8}deg)"><div style="height:58px;display:flex;align-items:center;justify-content:center;overflow:hidden">${g?`<img src="sprites/${sprKey(it[2])}.webp?v=${APPVER}" alt="" style="max-height:58px;max-width:100%;object-fit:contain;object-position:top">`:'<span style="font:400 30px \'Lilita One\',sans-serif;color:#5a4a40">?</span>'}</div><div style="font-size:10px;font-weight:800;color:${g?'#3a2414':'#6a5a50'};line-height:1.1;min-height:22px">${g?esc(it[1]):'???'}</div></div>`}).join('')}</div>`}).join('')}${closeBtn}`,()=>bindAll({'[data-x]':back||closeModal}))}
+{const _vis=visit;visit=function(who){try{if(ALB[0].items.concat(ALB[1].items).some(it=>it[0]==='v_'+who))albAdd('v_'+who)}catch(e){}return _vis.apply(this,arguments)};try{window.visit=visit}catch(e){}}
+{const _kg2=kneipeGo;kneipeGo=function(){const r=_kg2.apply(this,arguments);try{if(document.getElementById('kneipe')){albAdd('k_moni');albAdd('k_batch');albAdd('k_erwin');albAdd('k_tisch')}}catch(e){}return r};try{window.kneipeGo=kneipeGo}catch(e){}}
+setInterval(()=>{try{if(!S||!S.started)return;if(S.sign!=null&&S.horo)albAdd('k_kotz');if(S.sto&&S.sto.scamLost)albAdd('s_scam');if((S.medals||[]).length)albAdd('s_medal');if(S.sto&&S.sto.log&&S.sto.log.some(l=>/Razzia/.test(l)))albAdd('s_razzia');albCheck()}catch(e){}},4000);
+{const _pmA=pauseMenu;pauseMenu=function(){_pmA.apply(this,arguments);try{const ref=M.querySelector('[data-a="ach"]');if(!ref)return;const b=document.createElement('button');b.className='btn';b.textContent='📒 Sammelalbum';b.onclick=()=>albumMenu(pauseMenu);ref.after(b)}catch(e){}};try{window.pauseMenu=pauseMenu}catch(e){}}
+// ---------- Mutti-Sprachnachrichten (einmal pro Tag) ----------
+const MUTTI_VM=['Hallo Kind, hier ist Mutti. Ich hab im Fernsehen gesehen, dass Saufen dumm macht. Ich hab sofort an dich gedacht.','Kind, Tante Gerda fragt, ob du schon eine Freundin hast. Ich hab gesagt, du hast ein Sofa. Sie hat geweint.','Mutti hier. Hast du die Unterhose gewechselt? Nicht lügen, ich höre das am Atmen.','Kind, ich hab dir 5 Euro überwiesen. Nicht für Bier! Für … ach, ist ja eh für Bier.','Hallo Schatz. Der Nachbarsjunge ist jetzt Zahnarzt. Und du? Ach, egal. Mutti hat dich trotzdem lieb. Irgendwie.','Kind, ich hab dein Kinderzimmer umgebaut. Zum Bügelzimmer. Aber dein Poster hängt noch. Die mit dem Bikini. Papa schaut sie gern an.','Mutti hier. Ich drück auf irgendwas und jetzt nimmt das Handy auf? Hallo? HALLO? … Wie mach ich das aus?','Kind, iss mal was Grünes. Und nein, Waldmeister-Schnaps zählt nicht.','Hallo, hier ist deine Mutter. Du rufst nie an. Ich könnte tot sein. Bin ich aber nicht. Rufst du jetzt an?','Schatz, hier sind 5 Euro. Kauf dir was Schönes. Eine Zahnbürste zum Beispiel.'];
+setInterval(()=>{try{if(!exIdle())return;const k=exDay().key;if(S.muttiVM===k||S.day<2||Math.random()>.03)return;S.muttiVM=k;const t=pick(MUTTI_VM),geld=/5 Euro/.test(t);save();snd('vibe');vib([60,40,60]);
+ CUR_EV='muttivm';showCard('🎙️ Sprachnachricht von Mutti (0:'+(20+Math.floor(Math.random()*39))+')','„'+t+'“',[{t:geld?'Danke, Mutti 💸':'Danke, Mutti',f:()=>geld?{say:'Mutti hat 5 € geschickt. Und ein Foto von ihrem Kuchen.',fx:fx({money:5,xp:3})}:{say:'Du schickst ein Daumen-hoch-Emoji. Mutti ruft sofort zurück. Du gehst nicht ran.',fx:fx({xp:3})}},{t:'Mutti, bitte …',f:()=>({say:'Mutti schickt drei weinende Smileys und ein Bild von deinem Konfirmationsanzug.',fx:fx({bo:-5})})}])}catch(e){}},5000);
+// ---------- Botengänge für die Nachbarn ----------
+const BOTE=[{who:'kowalski',t:'Huhu! Holst du mir einen Lottoschein und eine Schachtel Kippen vom Kiosk? Kriegst 8 € fürs Laufen.',m:8,ok:'Lottoschein und Kippen abgegeben. Du kriegst 8 € und einen nassen Schmatzer auf die Backe.'},
+ {who:'kowalski',t:'Mein Fernseher ist kaputt. Trägst du ihn mir zum Elektro-Heini? 10 €, und zur Belohnung ein Schnaps.',m:10,ok:'Fernseher weggebracht. 10 € und ein Eierlikör, der älter ist als du.'},
+ {who:'brandt',t:'Mein Paket liegt bei der Post. Holen Sie es ab. 6 €. Und fassen Sie es nur mit SAUBEREN Händen an.',m:6,ok:'Paket abgeliefert. Brandt desinfiziert es vor deinen Augen. 6 € gibt’s trotzdem.'},
+ {who:'brandt',t:'Ich brauche jemanden, der meinen Pudel ausführt. 7 €. Sie haben ja eh nichts zu tun.',m:7,ok:'Pudel ausgeführt. Er hat in Brandts Vorgarten gekackt. Du hast nichts gesehen. 7 €.'}];
+EVENTS.push({id:'bote',c:()=>S.day>=2&&(S.boteDay||0)<S.day&&!isNight()&&Math.random()<.5,run:()=>{const b=pick(BOTE);S.boteDay=S.day;
+ visit(b.who,b.t,[{t:'Mach ich',f:()=>{later(25,()=>{S.money+=b.m;addXP(8);snd('cash');toast('Botengang erledigt',b.ok+' · +'+eur(b.m)+' · +8 XP',4500);try{if(S.sto)stR(b.who==='brandt'?'brandt':'kowalski',1)}catch(e){}});return{say:'Na, geht doch! Ich warte. Aber nicht ewig.',pose:2}}},{t:'Keine Zeit, ich bin beschäftigt',f:()=>({say:'Beschäftigt? Mit was, mit Atmen?',pose:1})}])}});
+// ---------- Pfand-Rallye (einmal pro Spieltag) ----------
+const RALLYE={park:{n:'🌳 Stadtpark',o:[[.45,8,0,'Unter den Parkbänken liegt ein ganzes Nest Flaschen. Und ein Schuh. Wo ist der Rest von dem Typen?'],[.3,4,0,'Ein paar Flaschen. Und eine Taube, die dich verfolgt.'],[.25,0,-3,'Ein Rentner verteidigt sein Revier mit dem Rollator. Du flüchtest. −3 € fürs Pflaster.']]},
+ bahnhof:{n:'🚉 Bahnhof',o:[[.35,12,0,'Jackpot! Ein ganzer Kasten, den jemand an Gleis 3 vergessen hat.'],[.4,5,0,'Ein paar Dosen. Und ein Junkie, der dir einen Kuss anbietet. Du lehnst ab. Höflich.'],[.25,0,-5,'Die Bahnhofsmission hält dich für bedürftig und gibt dir Tee. Die Bahnpolizei hält dich für verdächtig. −5 €.']]},
+ fest:{n:'🎡 Festwiese',o:[[.3,15,0,'Nach dem Volksfest ist die Wiese ein Pfandparadies. Du kriegst kaum alles in die Tasche.'],[.4,6,0,'Flaschen gefunden. Und ein halbes Hendl. Du isst es. Natürlich.'],[.3,2,0,'Fast alles schon weg. Profis waren vor dir da. Zwei Flaschen und ein klebriger Lebkuchen.']]}};
+function rallyeMenu(){openModal(`<h2>🍾 Pfand-Rallye</h2><p>Einmal am Tag. Wo suchst du heute nach Leergut?</p><div class="list">${Object.keys(RALLYE).map(k=>`<button class="btn" data-rl="${k}">${RALLYE[k].n}</button>`).join('')}</div>${closeBtn}`,()=>bindAll({'[data-rl]':el=>{const R=RALLYE[el.dataset.rl];S.rallyeDay=S.day;closeModal();for(let i=0;i<10;i++)advance(1);let r=Math.random(),o=R.o[R.o.length-1];for(const x of R.o){if(r<x[0]){o=x;break}r-=x[0]}
+  if(o[1]){S.basket=(S.basket||0)+o[1];S.st.rallye=(S.st.rallye||0)+o[1]}if(o[2])S.money=Math.max(0,S.money+o[2]);addXP(6);snd(o[1]?'clink':'bad');toast(R.n+': '+o[3],(o[1]?'+'+o[1]+' Pfandflaschen in den Korb':'')+(o[2]?' · '+o[2]+' €':'')+' · +6 XP',5000);if((S.st.rallye||0)>=50)albAdd('s_rallye')},'[data-x]':closeModal}))}
+{const _op=openPhone;openPhone=function(){const r=_op.apply(this,arguments);try{const t=M.querySelector('[data-tinda]');if(t&&!M.querySelector('[data-rally]')){const done=S.rallyeDay===S.day;const d=document.createElement('div');d.className='list';d.innerHTML=`<button class="btn" data-rally ${done?'disabled':''}>🍾 Pfand-Rallye${done?' (morgen wieder)':''}</button>`;t.parentNode.after(d);d.querySelector('button').onclick=()=>{initAudio();snd('pop');rallyeMenu()}}}catch(e){}return r};try{window.openPhone=openPhone}catch(e){}}
+// ---------- Kneipenquiz bei Moni ----------
+const QUIZ=[['Wie viel Liter hat eine Maß?',['1 Liter','0,5 Liter','2 Liter'],0],['Was ist in einem Radler drin?',['Bier und Limo','Bier und Korn','Wasser und Fahrrad'],0],['Wie viele Flaschen sind in einem normalen Kasten?',['20','24','12'],0],['Was bekommst du für eine Bierflasche Pfand?',['8 Cent','25 Cent','1 Euro'],0],['Wie viele Spieler hat eine Fußballmannschaft auf dem Platz?',['11','9','13'],0],['Wer singt bei uns in der Kneipe immer „Atemlos“?',['Klaus, wenn er besoffen ist','Moni','Die Jukebox ist kaputt'],0],['Was macht man beim Armdrücken nicht?',['Mit beiden Händen drücken','Ellbogen auf den Tisch','Schreien'],0],['Wie heißt der Bierfahrer hier im Viertel?',['Rudi','Detlef','Bernd'],0],['Was ist ein Herrengedeck?',['Bier und Schnaps','Krawatte und Hut','Ein Teller Schnitzel'],0],['Wann ist Feierabend in der Kneipe?',['Wenn Moni es sagt','Um 22 Uhr','Nie'],0],['Was ist „Keilerkotze“?',['Ein Schnaps','Eine Krankheit','Ein Hund'],0],['Wie nennt man ein leeres Bierglas hier?',['Ein Skandal','Ein Pokal','Ein Glas'],0],['Wer hat die Kneipe „Zum feuchten Furz“ seit 1971?',['Monis Familie','Der Vermieter','Die Kirche'],0],['Was trinkt man an Silvester um Mitternacht?',['Sekt','Kamillentee','Wasser'],0],['Wie viele Kronkorken braucht man für eine Halskette?',['So viele, bis es peinlich ist','Genau 7','Keine'],0]];
+function knQuiz(){S.kn.quizDay=S.day;S.money-=2;snd('cash');const qs=QUIZ.slice().sort(()=>Math.random()-.5).slice(0,5);let i=0,ok=0;
+ const ask=()=>{if(i>=qs.length)return end();const q=qs[i++];const order=[0,1,2].sort(()=>Math.random()-.5);
+  stKnAsk('Frage '+i+' von 5: '+q[0],order.map(j=>stO(q[1][j],()=>{const right=j===q[2];if(right){ok++;snd('lvl')}else snd('bad');return{say:right?pick(['Richtig! Gar nicht so blöd, wie du aussiehst.','Stimmt! Ich bin fast stolz.','Korrekt. Hast du gespickt?']):'Falsch! Richtig wär „'+q[1][q[2]]+'“ gewesen, du Pfeife.',pose:right?2:1,next:ask}}))) };
+ const end=()=>{let say,rew={};if(ok===5){rew={money:20,xp:30};say='FÜNF RICHTIGE! Quizkönig! 20 € und ein Freibier, Champion.';albAdd('k_quiz')}else if(ok>=3){rew={money:5,xp:12};say=ok+' Richtige. Reicht für 5 € und ein Schulterklopfen.'}else{rew={xp:4};say=ok+' Richtige. Die Jukebox hat mehr gewusst als du.'}
+  const fs=fx(rew);KN.pose.moni=ok>=3?2:1;try{knDraw()}catch(e){}knSay('Moni: „'+say+'“',fs)};
+ KN.pose.moni=0;try{knDraw()}catch(e){}stKnAsk('Kneipenquiz! 5 Fragen. Alle richtig gibt 20 € und Ruhm. Los geht’s.',[stO('Los!',()=>({say:'Konzentrier dich. Falls du das kannst.',next:ask}))])}
+{const _ka=KN_ACTS.moni.a;KN_ACTS.moni.a=()=>{const l=_ka();l.push(['quiz','🧠 Kneipenquiz (2,00 €)',S.money>=2&&S.kn.quizDay!==S.day]);return l}}
+{const _knA=knAct;knAct=function(a){if(a==='quiz')return knQuiz();return _knA.apply(this,arguments)};try{window.knAct=knAct}catch(e){}}
+// ---------- Silvester-Sonderstory (29.12. bis 1.1.) ----------
+function silY(){const d=exDay();return d.m===0?d.y-1:d.y}
+function sil(){const y=silY();if(!S.sil||S.sil.y!==y)S.sil={y};return S.sil}
+function silIn(a,b){const d=exDay();const n=d.m===11?d.d:d.m===0?31+d.d:0;return n>=a&&n<=b}
+EVENTS.unshift({id:'sil_kevin',prio:1,c:()=>S.started&&silIn(29,31)&&!sil().kev&&!isNight(),run:()=>{const s=sil();s.kev=1;save();
+ visit('kevin','Psst! Silvester-Spezial direkt aus Polen: 50-Schuss-Batterie, drei Kanonenschläge und die Rakete „Nachbarschreck“. Alles für 20 €. Garantiert illegal.',[
+  {t:'Her damit! (20 €)',f:()=>{if(S.money<20)return{say:'Keine 20 €? Dann kauf dir halt Wunderkerzen, du Weichei.',pose:3};S.money-=20;s.boller=1;return{say:'Gute Wahl. Halt Abstand zur Lunte. Und zu Brandt.',fx:'−20,00 €',pose:2}}},
+  {t:'Nur Wunderkerzen (2 €)',f:()=>{if(S.money>=2){S.money-=2;s.boller=.5}return{say:'Wunderkerzen. Wie romantisch. Wie ein Achtjähriger.',pose:3}}},
+  {t:'Nein danke, ich will meine Finger behalten',f:()=>({say:'Langweiler. Aber zehn Finger zum Biertrinken sind auch was wert.',pose:0})}])}});
+EVENTS.unshift({id:'sil_brandt',prio:1,c:()=>S.started&&silIn(30,31)&&sil().kev&&!sil().br&&!isNight(),run:()=>{const s=sil();s.br=1;save();
+ visit('brandt','Ich sag’s Ihnen nur einmal: An Silvester wird bei mir NICHT geböllert. Mein Pudel kriegt Herzrasen. Und ich auch.',[
+  {t:'Versprochen, Herr Brandt',f:()=>{s.prom=1;return{say:'Das will ich hoffen. Ich führe Protokoll.',pose:0}}},
+  {t:'Ihr Pudel kann mich mal',f:()=>{s.provo=1;S.h.neighbor++;rude();return{say:'Sie … Sie Barbar! Das hat Konsequenzen!',pose:1}}},
+  {t:'Ich böller extra für Ihren Pudel',f:()=>{s.provo=2;S.h.neighbor++;rude();return{say:'WAS?! Ich ruf die Polizei. Schon jetzt. Vorsorglich!',pose:1}}}])}});
+EVENTS.unshift({id:'sil_party',prio:1,c:()=>S.started&&silIn(31,31)&&!sil().party&&S.hour>=17,run:()=>{const s=sil();
+ showCard('🎆 Silvesterabend!','Heute knallt’s. Wo feierst du ins neue Jahr?',[
+  {t:'Allein auf dem Sofa',f:()=>{s.party='sofa';save();return{say:'Du, das Sofa und „Dinner for One“. Same procedure as every year.',fx:fx({bo:-10})}}},
+  {t:'Party bei Moni (10 €)',f:()=>{if(S.money<10){s.party='sofa';save();return{say:'Keine 10 € für den Eintritt. Moni winkt dir durchs Fenster zu. Mit dem Mittelfinger.'}}S.money-=10;s.party='kneipe';save();albAdd('k_moni');return{say:'Kneipenparty! Rüdiger tanzt auf dem Tresen, Erwin knutscht den Automaten, Moni schenkt Kurze aus.',fx:fx({bo:-30,xp:20,prom:.4})}}},
+  {t:'Hausparty bei den Nachbarn',f:()=>{s.party='haus';save();return{say:'Bowle mit Dosenobst, Fondue und Bleigießen. Deins sieht aus wie ein Bierkasten. Sehr passend.',fx:fx({bo:-20,xp:15,hu:-20})}}}])}});
+EVENTS.unshift({id:'sil_mitternacht',prio:1,c:()=>S.started&&silIn(31,31)&&sil().party&&!sil().boom&&S.hour>=23,run:()=>{const s=sil();s.boom=1;save();
+ const big=s.boller===1,ok=Math.random()<.75;showFireworks(big?1:.5);snd('ring');
+ setTimeout(()=>{let txt,o={};
+  if(big&&ok){txt='3 … 2 … 1 … FROHES NEUES! Deine Polenböller verwandeln die Straße in ein Kriegsgebiet. Das ganze Viertel jubelt. Brandts Pudel nicht.';o={xp:40,bo:-30};albAdd('s_silvester');if(s.prom||s.provo)s.broke=1}
+  else if(big){txt='3 … 2 … 1 … BUMM! Der Kanonenschlag geht im Briefkasten von Herrn Brandt hoch. Ups. Die Augenbraue ist auch weg.';o={xp:15,hu:10};s.unfall=1;S.h.police+=1}
+  else if(s.boller){txt='3 … 2 … 1 … Frohes Neues! Du schwenkst deine Wunderkerze und fühlst dich wie acht. Schön war’s.';o={xp:15,bo:-15}}
+  else txt='3 … 2 … 1 … Frohes Neues! Du schaust das Feuerwerk der anderen durchs dreckige Fenster an. Prost, du Sparfuchs.',o={xp:10};
+  CUR_EV='sil';showCard('🎆 Mitternacht!',txt,[{t:'Prost Neujahr! 🍾',f:()=>({fx:fx(o),say:'Willkommen in '+(s.y+1)+'. Gleiche Bude, gleiches Sofa, neuer Kater.'})}])},2600)}});
+EVENTS.unshift({id:'sil_neujahr',prio:1,c:()=>S.started&&silIn(32,33)&&!sil().nj&&S.hour>=8,run:()=>{const s=sil();s.nj=1;save();
+ showCard('🥴 Neujahr','Dein Kopf brummt wie ein Kühlschrank aus den 80ern. Zeit für einen guten Vorsatz?',[
+  {t:'Weniger saufen',f:()=>{s.vors='saufen';albAdd('s_neujahr');return{say:'Hält bis Mittag. Aber hey: Bis Ende Januar gibt’s 10 % mehr XP, solange du nüchtern bist.'}}},
+  {t:'Mehr Kohle machen',f:()=>{s.vors='geld';albAdd('s_neujahr');return{say:'Der Plan steht! Bis Ende Januar bringen ehrliche Jobs 10 % mehr.'}}},
+  {t:'Keine Vorsätze, ich bin perfekt',f:()=>({say:'Selbstbewusstsein hast du. Sonst nix. Aber das reicht ja.',fx:fx({bo:-15})})}]);
+ setTimeout(()=>{if(s.unfall||s.broke)callVisit('sil_folgen',60)},4000)}});
+EVENTS.push({id:'sil_folgen',c:()=>false,run:()=>{const s=sil();
+ if(s.unfall)return visit('police','Frohes Neues. Ein Kanonenschlag hat einen Briefkasten gesprengt. Die Spur führt zu Ihrer Augenbraue. Beziehungsweise zu dem, was davon übrig ist. 40 € Strafe.',[{t:'Das war der Pudel!',f:()=>{const m=Math.min(40,Math.max(0,S.money));S.money-=m;return{say:'Der Pudel hat ein Alibi. Er lag die ganze Nacht unterm Sofa. −'+eur(m)+'.',pose:1}}}],1);
+ visit('brandt','Frohes neues Jahr, Sie Terrorist. Mein Pudel steht seit Mitternacht auf dem Kühlschrank und kommt nicht mehr runter. Das kommt ins Protokoll.',[{t:'Prost Neujahr, Brandt!',f:()=>{S.h.neighbor++;return{say:'Prost?! Ich geb Ihnen gleich Prost!',pose:1}}}],1)}});
+{const _xf2=xpFactor;xpFactor=function(){let f=_xf2.apply(this,arguments);try{const d=exDay();if(S.sil&&S.sil.vors==='saufen'&&d.m===0&&S.prom<.3)f*=1.1}catch(e){}return f};try{window.xpFactor=xpFactor}catch(e){}}
+{const _dj2=doJob;doJob=function(j){const m0=S.money;const r=_dj2.apply(this,arguments);try{const d=exDay();if(j.legal&&S.sil&&S.sil.vors==='geld'&&d.m===0&&S.money>m0)S.money+=Math.round((S.money-m0)*10)/100}catch(e){}return r};try{window.doJob=doJob}catch(e){}}
+function showFireworks(power){try{const st=document.getElementById('stage');const c=document.createElement('canvas');c.width=st.clientWidth;c.height=st.clientHeight;c.style.cssText='position:absolute;inset:0;z-index:40;pointer-events:none';st.appendChild(c);const g=c.getContext('2d');const P=[];const cols=['#ff5a6e','#ffe14d','#7ad7ff','#9dff7a','#ff9a3c','#e07aff'];let t0=performance.now();
+ const burst=()=>{const x=c.width*(.15+Math.random()*.7),y=c.height*(.08+Math.random()*.3),col=pick(cols),n=40+Math.floor(30*power);for(let i=0;i<n;i++){const a=Math.random()*7,v=1.5+Math.random()*3.5;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}vib(30)};
+ let next=0;const fr=now=>{const el=now-t0;if(el>next&&el<4500*power+1500){burst();next=el+(power>=1?220:600)}g.fillStyle='rgba(0,0,0,.18)';g.globalCompositeOperation='destination-out';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='lighter';
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.l-=.012;if(p.l>0){g.fillStyle=p.c;g.globalAlpha=p.l;g.fillRect(p.x,p.y,2.5,2.5)}}g.globalAlpha=1;
+  if(el<7000)requestAnimationFrame(fr);else c.remove()};requestAnimationFrame(fr)}catch(e){}}
+// ===== EXTRAS-ENDE
 
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
 (()=>{try{const st=document.getElementById('stage');const mk=(cls,ids)=>{const d=document.createElement('div');d.className='sideBtns '+cls;for(const id of ids){const b=document.getElementById(id);if(b)d.appendChild(b)}st.appendChild(d)};mk('l',['bSnack','bWash']);mk('r',['bShop','bSleep'])}catch(e){}})();
