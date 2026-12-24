@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=198;
+const APPVER=199;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3793,7 +3793,7 @@ function stMoniIntro(){const f=stF();if(f.moniMet||!document.getElementById('kne
 newsCheck=function(){try{localStorage.setItem(NEWS_KEY,String(APPVER))}catch(e){}return false};
 // ---------- Story zuerst: Brief vor dem Tutorial ----------
 var stTutOrig=startTut;
-startTut=function(force){try{const o=sto();if(!force&&!tutDone()&&o.d===1&&!o.done&&!o.end){o.done=true;o.teaseShown=true;o.beat=1;o.tutAfter=1;stTask(...BEATS[1].task);stat('story-kap-1');save();setTimeout(()=>BEATS[1].run(),400);return}}catch(e){}return stTutOrig.apply(this,arguments)};
+startTut=function(force){try{if(!force&&!tutDone()&&(S.sto||stNewPlayer())){const o=sto();o.np=1;if(o.d===1&&!o.done&&!o.end){o.done=true;o.teaseShown=true;o.beat=1;o.tutAfter=1;stTask(...BEATS[1].task);stat('story-kap-1');save();setTimeout(()=>BEATS[1].run(),400);return}}}catch(e){}return stTutOrig.apply(this,arguments)};
 setInterval(()=>{try{const o=S.sto;if(o&&o.tutAfter&&!CARD&&!VISIT&&M.style.display!=='flex'){o.tutAfter=0;o.teaseShown=false;save();setTimeout(()=>stTutOrig(),600)}}catch(e){}},700);
 try{TUT[0].d='Dein Ziel: 1.500 € Mietschulden in 30 Tagen auftreiben, sonst fliegst du raus. Ich zeig dir kurz, wie du hier überlebst und an Kohle kommst.';
  TUT.splice(1,0,{t:stIc('kal')+' Deine Geschichte',d:'Hier siehst du dein Kapitel, wie viel Miete bis zur nächsten Rate fehlt und deine Tagesaufgabe. Antippen = Miete zahlen. Jeden Tag gibt’s ein neues Kapitel.',r:()=>elRect(['stPill'])})}catch(e){}
@@ -3809,7 +3809,7 @@ try{window.startTut=startTut;window.mainMenu=mainMenu;window.pauseMenu=pauseMenu
 
 // ---------- Bestehende Spieler: Umstieg auf die Story mit Bonus (und Fuggi-Scam) ----------
 function stNewPlayer(){return (S.day||1)<=1&&(S.lvl||1)<=1&&(S.st.beers||0)<5}
-function stGate(){if(S.storyAsk)return;if(stNewPlayer()){S.sto=stFresh();save();return}
+function stGate(){if(S.storyAsk)return;if(stNewPlayer()){S.sto=stFresh();S.sto.np=1;save();return}
  if(typeof tutDone==='function'&&!tutDone())return;if(!stIsIdle())return;S.storyAsk='gezeigt';save();stOffer()}
 function stOffer(){openModal(`<img src="sprites/end_gerettet.webp?v=${APPVER}" alt="" style="width:100%;border-radius:12px;display:block;margin:0 0 8px">
  <h2 style="text-align:center">🎄 Neu: Story-Modus!</h2>
@@ -4009,6 +4009,12 @@ EVENTS.push({id:'wb_fight',c:()=>S.pets&&S.pets.cat&&S.wb&&S.wb.st==='tame'&&S.d
   {t:'5 € auf '+w.name,f:()=>{if(S.money<5)return{say:'Du hast keine 5 €. Die beiden kämpfen trotzdem weiter.'};S.money-=5;setTimeout(()=>kampf('wb'),1200);return{say:'Wette steht! '+w.name+' fletscht die Zähne …'}}}])}});
 // Sticker
 try{ALB.find(p=>p.p==='Besonderes').items.push(['s_wb','Waschbär','wb_0'],['s_wbname','Waschbär-Kumpel','wbf_0'],['s_wbfight','Revierkampf','wb_fight'],['s_wbuhr','Goldene Uhr','wbl_7'])}catch(e){}
+// ---------- Reparatur: Story wurde bei alten Spielern versehentlich ohne Angebot gestartet ----------
+setInterval(()=>{try{const o=S&&S.sto;if(!o||o.np||o.fixed||S.storyAsk==='ja'||('tutAfter' in o))return;if(typeof stNewPlayer==='function'&&stNewPlayer()){o.np=1;return}
+ S.sto=null;S.storyAsk=null;save()}catch(e){}},2000);
+// ---------- Hinweis-Blasen: antippen = weg ----------
+try{const st=document.createElement('style');st.textContent='#toast.on{pointer-events:auto;cursor:pointer}';document.head.appendChild(st);
+ const tEl=document.getElementById('toast');tEl.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();clearTimeout(toastT);if(toastQ.length){showToast(toastQ.shift())}else{tEl.classList.remove('on');toastBusy=false;toastPrio=false}},true)}catch(e){}
 // ===== EXTRAS-ENDE
 
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
