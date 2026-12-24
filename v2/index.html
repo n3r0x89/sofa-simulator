@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=199;
+const APPVER=200;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -4015,6 +4015,8 @@ setInterval(()=>{try{const o=S&&S.sto;if(!o||o.np||o.fixed||S.storyAsk==='ja'||(
 // ---------- Hinweis-Blasen: antippen = weg ----------
 try{const st=document.createElement('style');st.textContent='#toast.on{pointer-events:auto;cursor:pointer}';document.head.appendChild(st);
  const tEl=document.getElementById('toast');tEl.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();clearTimeout(toastT);if(toastQ.length){showToast(toastQ.shift())}else{tEl.classList.remove('on');toastBusy=false;toastPrio=false}},true)}catch(e){}
+// ---------- Adventskalender: alte Türchen zählen als offen, nur das heutige wartet ----------
+setInterval(()=>{try{if(!S||!S.started)return;const z=xSeason();if(!z||!z.cal||z.after)return;const c=xcalState(z),last=Math.min(24,z.day);let ch=0;for(let n=1;n<last;n++)if(!c.open.includes(n)){c.open.push(n);ch=1}if(ch)save()}catch(e){}},3000);
 // ===== EXTRAS-ENDE
 
 // Seitenknöpfe: Essen/Duschen links unten, Einkaufen/Schlafen rechts unten
