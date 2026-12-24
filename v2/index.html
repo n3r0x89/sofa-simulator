@@ -147,7 +147,7 @@ input[type=number]{font:16px Nunito;width:90px;border-radius:8px;border:0;paddin
 </div>
 <script>
 {
-const APPVER=200;
+const APPVER=201;
 const IDEA_MAIL='wtgames89@outlook.de';
 const PAYPAL='https://www.paypal.me/wtgames89';
 const TIME_SCALE=.75; // 1 Spielstunde = gut 13 Sekunden
@@ -3816,11 +3816,11 @@ function stOffer(){openModal(`<img src="sprites/end_gerettet.webp?v=${APPVER}" a
  <p style="text-align:center"><b>„30 Tage bis zum Rauswurf“</b></p>
  <p>Dein Vermieter will 1.500 € Mietschulden, und du hast 30 Tage. Jeden Tag ein neues Kapitel, Entscheidungen mit Folgen und 8 verschiedene Enden.</p>
  <p>Als Dankeschön für deine Treue gibt’s einen <b>fetten Startbonus</b>: 1.000 €, 24 Bier, 2 Sixpacks Couchpotato und 40 Kippen.</p>
- <p style="font-size:13px;color:var(--dim)">Achtung: Dafür startest du ein neues Spiel, dein bisheriger Spielstand wird ersetzt. Name und Mann/Frau bleiben. Du kannst die Story auch später über das Pause-Menü starten.</p>
+ <p style="font-size:13px;color:var(--dim)">Achtung: Dafür startest du ein neues Spiel, dein bisheriger Spielstand wird ersetzt. Name, Mann/Frau und alles, was du gekauft hast (Möbel, Deko, Tattoos, Haustiere), bleiben. Du kannst die Story auch später über das Pause-Menü starten.</p>
  <div class="list"><button class="btn pri" data-go>Neues Spiel mit Story starten</button><button class="btn" data-x>Mit meinem alten Spielstand weiterspielen</button></div>`,
- ()=>bindAll({'[data-go]':()=>confirmBox('Wirklich neu starten? Dein alter Spielstand mit Level, Geld und Möbeln ist dann weg.',stUmstieg,stOffer),'[data-x]':()=>{S.storyAsk='nein';save();closeModal()}}))}
+ ()=>bindAll({'[data-go]':()=>confirmBox('Wirklich neu starten? Level und Geld sind dann weg. Deine gekauften Sachen bleiben.',stUmstieg,stOffer),'[data-x]':()=>{S.storyAsk='nein';save();closeModal()}}))}
 function stUmstieg(){try{localStorage.setItem(SAVE+'_alt',JSON.stringify(S))}catch(e){}
- const sx=S.sex;S=fresh();S.sex=sx;S.started=true;S.storyAsk='ja';S.sto=stFresh();S.sto.bonus=1;
+ const sx=S.sex,keep={};for(const k of ['furn','bude','tat','pets','petfood','lampType','lampOn'])if(S[k]!==undefined)keep[k]=JSON.parse(JSON.stringify(S[k]));S=fresh();S.sex=sx;Object.assign(S,keep);if(S.pets)for(const k in S.pets)if(S.pets[k])S.pets[k].fed=1;S.started=true;S.storyAsk='ja';S.sto=stFresh();S.sto.bonus=1;
  S.money+=1000;S.beer+=24;S.bp=(S.bp||0)+12;S.dsel='b';S.cigs+=40;stat('story-umstieg');
  try{layout()}catch(e){}save();closeModal()}
 function stBonusIntro(){snd('cash');toast('🎁 Weihnachtsbonus: 1.000 €, 24 Bier, 2 Sixpacks und 40 Kippen!','Danke für deine Treue, du Suffkopf',4500);
