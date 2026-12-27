@@ -37,9 +37,9 @@ const _openD=openBottle;openBottle=function(){const b=S.bottle;if(!b||!b.t||b.op
  snd(b.t==='d'?'canopen':'screwcap');handAnim.capT=0;if(DRK[b.t].open)toast(pick(DRK[b.t].open));doneHint('open')};
 const _sipD=sip;sip=function(){const b=S.bottle,s0=b&&b.sips;_sipD();if(!b||!b.t||b.sips===s0)return;
  if(b.t==='k'){S.prom+=.22;S.th+=5;S.bo=Math.max(0,S.bo-5);if(b.sips>0&&Math.random()<.18+S.prom*.06){setTimeout(()=>{if(S.bottle!==b)return;snd('retch');vib([80,40,160]);b.sips=0;epPush(b);S.bottle=null;S.empties++;S.pfandStock++;toast(pick(['Würg. Der Keiler will wieder raus. Du gibst auf, die Flasche fliegt in die Ecke.','Uargh. Dein Magen sagt Nein. Der Rest Keilerkotze ist jetzt Leergut.','Bäh. Schmeckt wie ein nasser Hund im Wald. Schluss damit, ab in die Ecke.']))},700)}
-  else if(b.sips===0&&Math.random()<.4)setTimeout(()=>{snd('retch');toast(pick(['Brrrr. Der Keiler kotzt innerlich mit.','Leer. Du schüttelst dich wie ein nasser Köter.']))},700)}
+  else if(b.sips===0&&Math.random()<.4)setTimeout(()=>{snd('retch');flav(pick(['Brrrr. Der Keiler kotzt innerlich mit.','Leer. Du schüttelst dich wie ein nasser Köter.']))},700)}
  else if(DRK[b.t].fx)DRK[b.t].fx(b);
- if(b.t==='d'){S.prom=Math.max(0,S.prom-.08);if(b.sips===0&&Math.random()<.4)setTimeout(()=>{snd('burp');toast(pick(['Rülps. Selbst dein Rülpser schmeckt nach Discounter.','Dose leer. Zerdrückt am Kopf. Aua.']))},600)}
+ if(b.t==='d'){S.prom=Math.max(0,S.prom-.08);if(b.sips===0&&Math.random()<.4)setTimeout(()=>{snd('burp');flav(pick(['Rülps. Selbst dein Rülpser schmeckt nach Discounter.','Dose leer. Zerdrückt am Kopf. Aua.']))},600)}
  if(b.sips<=0)epPush(b);clampAll()};
 // linke Hand: eigene Bilder für Flasche/Dose
 const _bareKeyD=bareKey;bareKey=function(arm,key){const r=_bareKeyD(arm,key);const t=S.bottle&&S.bottle.t;
@@ -88,7 +88,7 @@ Object.assign(DRK.d,{take:['Eine Couchpotato. Die Kartoffel auf der Dose liegt g
 // ================= WEIHNACHTEN 2: GLÜHKOTZE + HEILIGABEND MIT MUTTI =================
 Object.assign(DRK.g,{take:['Eine Glühkotze. Kalt. Mikrowelle ist kaputt. Egal.','Glühkotze. Riecht nach Weihnachtsmarkt und Erbrochenem. Also nach Weihnachtsmarkt.'],
  open:['Deckel ab. Zimt, Nelken und Verzweiflung.','Aufgedreht. Das Rentier auf dem Etikett hat schon mehr Promille als du.'],
- fx:b=>{S.prom+=.08;S.bo=Math.max(0,S.bo-6);if(b.sips===0&&Math.random()<.4)setTimeout(()=>toast(pick(['Glühkotze leer. Dir ist warm. Von innen und in der Hose.','Leer. Du singst „Stille Nacht“. Herr Brandt klopft an die Wand.'])),700)}});
+ fx:b=>{S.prom+=.08;S.bo=Math.max(0,S.bo-6);if(b.sips===0&&Math.random()<.4)setTimeout(()=>flav(pick(['Glühkotze leer. Dir ist warm. Von innen und in der Hose.','Leer. Du singst „Stille Nacht“. Herr Brandt klopft an die Wand.'])),700)}});
 DRK_TXT.g={e:'🍷',n:'Glühkotze',re:[' – „Glühkotze? Kalt?! … Ach, scheiß drauf. Frohes Fest.“',' – „Schmeckt wie Weihnachten in der Bahnhofsmission. Lecker.“',' – Nach zwei Schluck fängt das Singen an.']};
 SHOP.splice(SHOP.findIndex(x=>/^Couchpotato/.test(x.n))+1,0,
  {n:'Glühkotze 6er „Erwärmen und bereuen“',p:5,d:'Nur in der Weihnachtszeit. Wärmt, knallt, klebt',c:()=>!!xSeason(),f:()=>{S.gk=(S.gk||0)+6;S.dsel='g';return'Sechs Mal Glühkotze. Ohne Topf. Kalt aus der Flasche, wie echte Profis.'}});
