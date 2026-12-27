@@ -289,8 +289,6 @@ function stMoniIntro(){const f=stF();if(f.moniMet||!document.getElementById('kne
 {const _pmS=pauseMenu;pauseMenu=function(){_pmS.apply(this,arguments);try{const ref=M.querySelector('[data-a="go"]');if(!ref)return;const b=document.createElement('button');b.className='btn';b.innerHTML=stIc('kal')+' Story: 30 Tage bis zum Rauswurf';b.onclick=()=>S.sto?storyMenu():stOffer();ref.after(b)}catch(e){}}}
 // Hauptmenü: Ziel statt „Ziel? Gibt’s nicht.“
 {const _mmS=mainMenu;mainMenu=function(){_mmS.apply(this,arguments);try{const el=M.querySelector('.menuS');if(el&&(S.sto||!S.started))el.textContent='Ziel: 1.500 € in 30 Tagen. Oder Brücke.'}catch(e){}}}
-// Im Story-Test keine „Neu im Spiel“-Liste, die Geschichte erklärt sich selbst
-newsCheck=function(){try{localStorage.setItem(NEWS_KEY,String(APPVER))}catch(e){}return false};
 // ---------- Story zuerst: Brief vor dem Tutorial ----------
 var stTutOrig=startTut;
 startTut=function(force){try{if(!force&&!tutDone()&&(S.sto||stNewPlayer())){const o=sto();o.np=1;if(o.d===1&&!o.done&&!o.end){o.done=true;o.teaseShown=true;o.beat=1;o.tutAfter=1;stTask(...BEATS[1].task);stat('story-kap-1');save();setTimeout(()=>BEATS[1].run(),400);return}}}catch(e){}return stTutOrig.apply(this,arguments)};
@@ -305,7 +303,7 @@ EVENTS.unshift({id:'stRazzia',prio:1,c:()=>!!(S.sto&&!S.sto.end&&(S.sto.f.heat||
   stO('Nehmt das Geld, aber nicht das Bier!',()=>{S.money-=m;stR('landlord',-1);stL('Razzia: '+eur(m)+' beschlagnahmt');return{say:'Das Bier dürfen Sie behalten. Als Beweis, dass Sie eh nix mehr hinkriegen. '+eur(m)+' sind beschlagnahmt.',pose:0}}),
   stP('police','Angriff auf Beamte bei einer Razzia! Das Geld ist weg UND Sie haben eine Anzeige!',()=>{S.money-=m;S.h.police+=3;stR('landlord',-2)})],1)}});
 // Wrapper auch global setzen, damit ältere Programmteile sie benutzen
-try{window.startTut=startTut;window.mainMenu=mainMenu;window.pauseMenu=pauseMenu;window.doJob=doJob;window.kneipeGo=kneipeGo;window.newsCheck=newsCheck}catch(e){}
+try{window.startTut=startTut;window.mainMenu=mainMenu;window.pauseMenu=pauseMenu;window.doJob=doJob;window.kneipeGo=kneipeGo}catch(e){}
 
 // ---------- Bestehende Spieler: Umstieg auf die Story mit Bonus (und Fuggi-Scam) ----------
 function stNewPlayer(){return (S.day||1)<=1&&(S.lvl||1)<=1&&(S.st.beers||0)<5}
