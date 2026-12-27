@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(fonts/lilita.woff)}@font-face{font-family:N;src:url(fonts/nunito.woff);font-weight:200 1000}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#1f0a08;position:relative}
+#w,#w>*{position:absolute}#w{inset:0;transform-origin:50% 50%}
+.bg{inset:-60px;background:url(kneipe.webp) center/cover}.sh{inset:0;background:linear-gradient(#0006,#0000 35%,#0000 60%,#000b)}
+.sc{left:0;top:0;width:1080px}.f{left:50%;bottom:-20px;filter:drop-shadow(0 20px 20px #000a)}
+#l{position:absolute;left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:0;z-index:5}
+#l b{font:400 78px/1.1 L;background:#f2c14e;color:#23130c;border:7px solid #23130c;border-radius:26px;padding:18px 36px;box-shadow:0 10px 0 #0006;text-align:center;max-width:940px}
+#l i{font:900 44px/1.2 N;font-style:normal;background:#fff;color:#23130c;border:6px solid #23130c;border-radius:20px;padding:12px 28px;margin-top:-8px}
+#p{position:absolute;left:0;right:0;top:760px;text-align:center;font:400 230px/1 L;color:#ffc02e;-webkit-text-stroke:14px #23130c;paint-order:stroke fill;z-index:6}
+.k{position:absolute;width:90px;z-index:5}
+#e{position:absolute;inset:0;z-index:7;text-align:center;color:#fff1d6;display:none}
+#e h1{font:400 170px/.95 L;color:#ffc02e;-webkit-text-stroke:16px #23130c;paint-order:stroke fill;margin-top:210px}
+#e p{font:900 52px/1.25 N;margin-top:24px;text-shadow:0 4px 10px #000,0 0 6px #000}
+#e u{display:inline-block;text-decoration:none;font:400 82px/1 L;background:#f2c14e;color:#23130c;border:8px solid #23130c;border-radius:30px;padding:26px 44px;position:absolute;left:50%;top:800px;white-space:nowrap}
+#e s{text-decoration:none;font:900 44px N;position:absolute;left:0;right:0;top:970px;text-shadow:0 3px 8px #000}
+</style><div id="w"></div><div id="l"></div><div id="p"></div><div id="e"><h1>LETZTE<br>RUNDE</h1><p>Jetzt in der Kneipe<br>im Assi Simulator</p><u>assi-simulator.de</u><s>Kostenlos im Browser · ab 16</s></div>
+<script>
+const G=['bier0','bier1','r0','r1','r2','r3','r4','r5','a','b','c','s0','s1','s2','s3','s4','s5','sieg','haus'],w=document.getElementById('w'),l=document.getElementById('l'),P=document.getElementById('p'),E=document.getElementById('e');
+w.innerHTML='<div class="bg"></div><div class="sh"></div>'+G.map(g=>`<img class="sc" id="i_${g}" src="${g}.png">`).join('')+'<img class="f" id="mo" src="g_moni_2.webp" height="1250"><img class="f" id="ve" src="g_vermieter_1.webp" height="1250"><img id="bi" src="bier.webp" height="760" style="left:50%;top:620px;filter:drop-shadow(0 20px 20px #000c)">';
+for(let i=0;i<22;i++){const k=new Image();k.src='korken.webp';k.className='k';document.body.append(k)}
+const K=[...document.querySelectorAll('.k')],bo=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+const roll=(a,b)=>[a,b,t=>'r'+Math.floor((t-a)*13)%6];
+const SC=[[0,2.1,'moni'],[2.1,2.8,()=>'bier0'],[2.8,3.8,()=>'bier1'],roll(3.8,4.5),[4.5,5.2,()=>'a'],roll(5.2,5.7),[5.7,6.3,()=>'b'],roll(6.3,6.9),[6.9,7.9,()=>'c'],[7.9,10.3,t=>'s'+Math.min(5,Math.floor((t-7.9)/.4))],[10.3,12,()=>'sieg'],[12,13.7,()=>'haus'],[13.7,15.2,'ver'],[15.2,18.4,'end']];
+const LB=[[0,2.1,'Moni zockt jetzt alle ab.','Neu in der Kneipe'],[2.1,3.8,'Erst mal ein Bier.'],[3.8,5.7,'Dann würfeln.'],[5.7,6.9,'Gleiche sammeln …'],[6.9,7.9,'LOKALRUNDE!'],[7.9,10.3,'Die Penner helfen mit.'],[10.3,12,'Dennis rastet aus.'],[12,13.7,'Kauf dir den Block.'],[13.7,15.2,'Der Vermieter hasst es.']];
+let last='';
+window.R=t=>{const s=SC.find(x=>t>=x[0]&&t<x[1])||SC.at(-1),q=t-s[0],k=typeof s[2]==='function'?s[2](t):s[2];
+ G.forEach(g=>document.getElementById('i_'+g).style.display=g===k?'':'none');
+ const mo=document.getElementById('mo'),ve=document.getElementById('ve');mo.style.display=k==='moni'||k==='end'?'':'none';ve.style.display=k==='ver'?'':'none';
+ mo.style.transform=k==='end'?`translateX(-50%) translateY(${330+Math.sin(q*4)*8}px) scale(.78)`:`translateX(-50%) translateY(${(1-bo(q/.35))*700}px) rotate(${Math.sin(q*7)*1.6}deg)`;
+ ve.style.transform=`translateX(-50%) translateY(${(1-bo(q/.3))*600}px) translateX(${q>.3&&q<1?Math.sin(q*70)*9:0}px)`;
+ {const b=document.getElementById('bi'),o=k==='bier1';b.style.display=o?'':'none';b.style.transform=`translateX(-50%) translateY(${(1-bo(q/.25))*900}px) rotate(${q>.3?-Math.min(70,(q-.3)*160):0}deg)`}
+ const zoom=/^s\d/.test(k)?1.03+(q%.4<.12?.025:0):k==='sieg'?1+Math.max(0,.1-q*.4):k==='c'?1.04:1+q*.02;
+ const sk=k==='sieg'&&q<.5?18*(1-q*2):k==='c'&&q<.3?12:0;w.style.transformOrigin=/^(s\d|c$)/.test(k)?'50% 72%':'50% 50%';w.style.transform=`translate(${Math.sin(t*90)*sk}px,${Math.cos(t*77)*sk}px) scale(${zoom})`;
+ const L=LB.find(x=>t>=x[0]&&t<x[1]);const h=L?`<b>${L[2]}</b>${L[3]?`<i>${L[3]}</i>`:''}`:'';if(h!==last){l.innerHTML=h;last=h}if(L)l.style.transform=`scale(${bo((t-L[0])/.22)})`;
+ const v=k==='sieg'&&q<1.5;P.textContent=v?Math.round(8700*Math.min(1,q/.5)).toLocaleString('de-DE'):'';P.style.transform=`scale(${v?.6+.4*bo(q/.3):1})`;
+ K.forEach((c,i)=>{const on=k==='sieg'&&q<1.3;c.style.display=on?'':'none';if(on){const a=i*2.4,r=300+i*37%400;c.style.left=495+Math.cos(a)*r*q*1.3+'px';c.style.top=950+Math.sin(a)*r*q-500*q+900*q*q+'px';c.style.transform=`rotate(${q*500+i*50}deg)`}});
+ E.style.display=k==='end'?'block':'none';if(k==='end'){E.children[0].style.transform=`scale(${bo(q/.3)})`;E.children[2].style.transform=`translateX(-50%) scale(${bo((q-.35)/.3)*(1+Math.sin(q*6)*.015)})`}
+}
+</script>
