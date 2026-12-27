@@ -20,10 +20,10 @@ function moreTick(dt){
   // Dreck
   // Entzug
   const w=withdrawal();
-  if(w.v>0){S.bo+=dt*.25*w.v;whineT-=dt;if(whineT<=0){whineT=R(16,26);const k=w.b>=w.c?'noBeer':'noCig';say(w.v>.6&&Math.random()<.4?'shake':k);vib([20,30,20,30,20])}}
+  if(w.v>0){S.bo+=dt*.25*w.v;whineT-=dt;if(whineT<=0){whineT=S.flavor?R(16,26):R(90,150);const k=w.b>=w.c?'noBeer':'noCig';say(w.v>.6&&Math.random()<.4?'shake':k);vib([20,30,20,30,20])}}
   stereoTick(dt);
   // Selbstgespräche
-  selfNext-=dt;if(selfNext<=0){selfNext=R(55,110);if(S.mag&&S.bo>65&&S.tot>=S.magCd&&Math.random()<.6)say('horny');else if(S.dirt>75&&Math.random()<.5)say('dirty');else if(w.v<=0)say('idle')}
+  selfNext-=dt;if(selfNext<=0){selfNext=S.flavor?R(55,110):R(200,320);if(S.mag&&S.bo>65&&S.tot>=S.magCd&&Math.random()<.6)say('horny');else if(S.dirt>75&&Math.random()<.5)say('dirty');else if(w.v<=0&&S.flavor)say('idle')}
   // Aschenbecher voll stinkt
   if(S.ash>20)S.chaos=Math.min(100,S.chaos+dt*.02)}
 // ---------- Aschenbecher ----------

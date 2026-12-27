@@ -15,3 +15,7 @@ setInterval(()=>{try{const o=S&&S.sto;if(!S.started||!o||!o.bonus||o.itemsBack)r
  if(a.petfood>(S.petfood||0))S.petfood=a.petfood;if(a.lampType&&!S.lampType)S.lampType=a.lampType;if(S.furn&&S.furn.lamp&&a.lampOn)S.lampOn=true;
  save();if(n){try{layout()}catch(e){}snd('cash');toast('📦 Deine gekauften Sachen sind zurück!','Der Paketbote hat alles wieder hochgeschleppt. Er hasst dich.',4500)}}catch(e){}},2500);
 // ===== EXTRAS-ENDE
+// ---------- Sprüche nur bei Ereignissen (Pause-Menü: „Sprüche“ umschalten) ----------
+function flav(a,b,c){if(S&&S.flavor)return toast(a,b,c)}
+try{const st2=document.createElement('style');st2.textContent='#self.on{pointer-events:auto;cursor:pointer}';document.head.appendChild(st2);
+ selfEl.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();clearTimeout(selfT);selfEl.classList.remove('on')},true)}catch(e){}
