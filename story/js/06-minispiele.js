@@ -35,7 +35,7 @@ function scratch(n){if(n<=0)return;miniOpen();const Wm=mcv.width,Hm=mcv.height;c
   const cw=Math.min(300,Wm-40),ch=180,x0=(Wm-cw)/2,y0=(Hm-ch)/2;const cover=document.createElement('canvas');cover.width=cw;cover.height=ch;const g=cover.getContext('2d');g.fillStyle='#b0b0b8';g.fillRect(0,0,cw,ch);g.fillStyle='#888';g.font='800 18px Nunito,sans-serif';g.textAlign='center';g.fillText('RUBBELN!',cw/2,ch/2);let cleared=0,done=false;
   mui.textContent='Rubbellos – mit dem Finger freirubbeln';
   const rub=p=>{g.globalCompositeOperation='destination-out';g.beginPath();g.arc(p.x-x0,p.y-y0,22,0,7);g.fill();cleared++;snd('pop');if(cleared>28&&!done){done=true;setTimeout(()=>{miniClose();if(win){S.money+=win;snd('cash');toast('GEWINN! '+eur(win),'Uwe wäre neidisch.')}else toast('Niete. Wie du. Passt.');if(n>1)setTimeout(()=>scratch(n-1),1200)},900)}};
-  MG={down:rub,move:p=>rub(p),step:()=>{mc.fillStyle='#000c';mc.fillRect(0,0,Wm,Hm);mc.fillStyle='#ffe9a8';mc.fillRect(x0,y0,cw,ch);mc.fillStyle='#2a1a08';mc.font='900 34px "Lilita One",sans-serif';mc.textAlign='center';mc.fillText(win?eur(win):'NIETE',Wm/2,y0+ch/2+12);mc.drawImage(cover,x0,y0)}};
+  MG={down:rub,move:p=>rub(p),step:()=>{mc.fillStyle='#000c';mc.fillRect(0,0,Wm,Hm);mc.fillStyle='#ffe9a8';mc.fillRect(x0,y0,cw,ch);mc.fillStyle='#2a1a08';mc.font='900 34px "Assi Schild",sans-serif';mc.textAlign='center';mc.fillText(win?eur(win):'NIETE',Wm/2,y0+ch/2+12);mc.drawImage(cover,x0,y0)}};
   mbtn('Aufgeben',()=>{if(!done){cleared=99;rub({x:0,y:0})}},'btn')}
 
 // ---------- Console games ----------
