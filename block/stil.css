@@ -120,3 +120,4 @@ img[src*="img/e_"]{border-radius:12px;object-fit:cover}
 .fe.mk{box-shadow:0 0 0 4px var(--m),0 0 14px 6px var(--m);z-index:4;animation:mk 1s ease-in-out infinite alternate}@keyframes mk{to{transform:translate(-50%,-50%) scale(1.14)}}
 @media(max-height:650px){#br:has(+.ak .hk){min-height:200px}}
 .hk>div:first-child strong{color:#b0301c}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}.tr button{min-height:44px;border:3px solid var(--m);border-radius:11px;background:#f7e8c6;color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer;opacity:.75}.tr button[aria-pressed=true]{background:var(--m);opacity:1}.tr button:focus-visible{outline:3px solid #2a120b;outline-offset:1px}.tg b{font-size:25px}

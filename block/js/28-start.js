@@ -16,4 +16,5 @@ const A={wer(i){if(M.mod==='reihum'){let t=team();t=t.includes(i)?t.filter(x=>x!
   fenster(`${f.t==='b'?strasse(i):`<h2 style="font-size:26px">${f.n}</h2><p style="margin-top:8px">${T[f.t]}</p>`}<div class="op" style="--n:1">${zu}</div>`)},
  karten(id){KV=id;const p=G.sp.find(q=>q.id===id);fenster(kartenBlatt(p)+`<div class="op" style="--n:1"><button class="btn" data-a="zu" data-i="">Zurück zum Brett</button></div>`)}};
 /* Verhandlungstisch: Straße an oder aus, Geld rauf oder runter */
-A.ht=x=>{if(!HT)return;const t=$('.tl')?.scrollTop||0;if(x[0]==='g'&&x[1]!=='i')HT.n=Math.max(-HT.e.geld,Math.min(HT.v.geld,HT.n+ +x.slice(1)));else{const k=x.startsWith('gib')?'gib':'krieg',i=+x.slice(k.length),L=HT[k];HT[k]=L.includes(i)?L.filter(j=>j!==i):[...L,i]}sheet=tischBlatt();zeig();if(t&&$('.tl'))$('.tl').scrollTop=t};
+A.ht=x=>{if(!HT)return;const t=$('.tl')?.scrollTop||0;const m=()=>HT.r>0?HT.v.geld:HT.e.geld,setz=b=>{HT.n=HT.r*Math.max(0,Math.min(m(),b))||0};/* r: 1 = v zahlt, -1 = v kriegt. Plus macht den Betrag immer größer */
+ if(x[0]==='r'){const b=Math.abs(HT.n);HT.r=+x.slice(1);setz(b)}else if(x[0]==='g'&&x[1]!=='i')setz(Math.abs(HT.n)+ +x.slice(1));else{const k=x.startsWith('gib')?'gib':'krieg',i=+x.slice(k.length),L=HT[k];HT[k]=L.includes(i)?L.filter(j=>j!==i):[...L,i]}sheet=tischBlatt();zeig();if(t&&$('.tl'))$('.tl').scrollTop=t};
