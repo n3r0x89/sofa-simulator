@@ -1,0 +1,27 @@
+/* ===== Spielstand, Geld, Miete, Schulden ===== */
+const KEY='assi_block_p1',$=s=>document.querySelector(s),app=$('#app'),N=FELDER.length;
+let M={ton:1,musik:1,sp:0,sieg:0,tipp:{},intro:0,wahl:'guenther',geg:2,mod:'bot',dauer:1,karten:1,erh:1,verst:1,tut:1},SIM=false,scr='menu',warten=null,schnell=false,lauf=0,ac=null,pan={},sheet='';
+/* Gespeichert wird immer der Stand vom Zuganfang (GS), nie mitten im Zug */
+let GS='null';const merk=()=>{if(!SIM)GS=JSON.stringify(G||null)},save=()=>{if(!SIM)try{localStorage.setItem(KEY,`{"M":${JSON.stringify(M)},"G":${GS}}`)}catch(e){}};
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],glueck=p=>Math.random()<p,eu=n=>n.toLocaleString('de-DE')+'\u00a0€',warte=ms=>new Promise(r=>setTimeout(r,ms));
+/* Pause zwischen Schritten. Hält an, solange ein Fenster offen ist, und bricht ab, wenn das Spiel verlassen wurde */
+async function z(ms){if(SIM)return;const l=lauf;await warte(schnell?ms/5:ms);while(sheet&&l===lauf)await warte(120);if(l!==lauf)throw'ende'}
+const da=()=>G.sp.filter(p=>!p.raus),besitz=i=>G.bes[i],name=p=>p.du?'Du':p.n;
+const buden=p=>Object.keys(G.bes).filter(i=>G.bes[i].o===p.id).map(Number);
+const satz=(p,g)=>FELDER.every((f,i)=>f.g!==g||(besitz(i)&&besitz(i).o===p.id));
+/* Länge: kurz, normal, oder bis nur einer übrig ist */
+const DAUER=[['Kurz',15,10],['Normal',25,16],['Bis alle pleite',0,12]],mal=()=>G.erh===0?1:G.max?(G.r>=G.hoch?2:1):Math.pow(2,Math.floor((G.r-1)/G.hoch));
+const auskost=i=>Math.round(FELDER[i].p*REGEL.ausbau/5)*5;
+function miete(i){const b=besitz(i),f=FELDER[i];return stufenMiete(i,b.l,satz(G.sp.find(x=>x.id===b.o),f.g))}
+const wert=i=>FELDER[i].p+besitz(i).l*auskost(i),reich=p=>p.geld+buden(p).reduce((a,i)=>a+wert(i),0);
+function geld(p,n){if(!n)return;p.geld+=n;flieg(p,n)}
+const H={glueck,geld,bier:(p,n)=>{p.bier=Math.min(REGEL.bierMax,p.bier+n)},anderer:(p,n)=>{const o=pick(da().filter(x=>x!==p));if(o)geld(o,-Math.min(-n,Math.max(0,o.geld)))},klau:(p,n)=>{const o=da().filter(x=>x!==p).sort((a,b)=>b.geld-a.geld||Math.random()-.5)[0];if(o){n=Math.min(n,Math.max(0,o.geld));geld(o,-n);geld(p,n)}},
+ alle(p,n){for(const o of da().filter(x=>x!==p)){const b=n>0?Math.min(n,Math.max(0,o.geld)):n;geld(o,-b);geld(p,b)}},
+ async gehe(p,i,rueck){while(p.pos!==i){p.pos=(p.pos+(rueck?N-1:1))%N;if(!SIM){geh(schnell?40:110);await z(130)}}}};
+/* Schulden: erst Buden zum halben Preis verkaufen, sonst raus */
+async function kasse(p,an){if(p.geld>=0)return;const vk=[];
+ for(const i of buden(p).sort((a,b)=>besitz(b).l-besitz(a).l))while(p.geld<0&&besitz(i).l>0){p.geld+=Math.round(auskost(i)/2/5)*5;vk.push(AUSBAU[besitz(i).l]+' '+FELDER[i].n);besitz(i).l--}
+ for(const i of buden(p).sort((a,b)=>wert(a)-wert(b))){if(p.geld>=0)break;const w=Math.round(wert(i)/2/5)*5;p.geld+=w;delete G.bes[i];vk.push(FELDER[i].n)}
+ if(p.geld<0){if(an)an.geld=Math.max(0,an.geld+p.geld);p.raus=true;p.ra=G.ra=(G.ra||0)+1;p.geld=0;klang('kaputt');klang('heulen',500);await sag(p,'e_0','Pleite!',(p.du?'Du bist':p.n+' ist')+' raus und schläft ab jetzt unter der Brücke.'.replace('schläft',p.du?'schläfst':'schläft'));return}
+ if(vk.length)await sag(p,'e_2','Notverkauf',`${name(p)} ${p.du?'musst':'muss'} verscherbeln: ${vk.join(', ')}. Halber Preis, volle Schande.`)}
+async function zahl(p,n,an){geld(p,-n);if(an)geld(an,n);klang('geld');await z(500);await kasse(p,an)}

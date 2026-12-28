@@ -1,0 +1,111 @@
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff) format('woff');font-weight:200 1000;font-display:swap}
+/* Eigene Schrift von WT Games89: Assi Schild (normal) und Assi Schild Kaputt (abgeplatzt, nur für große Titel) */
+@font-face{font-family:'Assi Schild';src:url(fonts/AssiSchild.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Assi Schild Kaputt';src:url(fonts/AssiSchildKaputt.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--deep:#1f0a08;--wall:#3a1512;--foam:#fff1d6;--beer:#ffc02e;--red:#e0402b;--ink:#2a120b}
+*{box-sizing:border-box;min-width:0;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{background:var(--deep);color:var(--foam);font:600 16px/1.35 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+h1{font-family:'Assi Schild Kaputt','Assi Schild',Impact,sans-serif!important}
+h1,h2,.f{font-family:'Assi Schild',Impact,sans-serif;font-weight:400;line-height:1.06}
+button{font:800 16px/1.15 Nunito,system-ui,sans-serif;color:inherit;border:0;background:none;padding:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.42}img{display:block;max-width:100%;pointer-events:none}
+#app{height:100%;max-width:500px;margin:auto;background:var(--wall);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.btn{min-height:50px;border-radius:12px;padding:8px 12px;background:var(--beer);color:var(--ink);box-shadow:0 4px 0 #b87a06}.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #b87a06}
+.btn.d{background:#6b2f22;color:var(--foam);box-shadow:0 4px 0 #34130c}.btn.r{background:var(--red);color:#fff;box-shadow:0 4px 0 #8c1d10}.btn small{display:block;font-weight:600;font-size:13px;margin-top:2px}
+/* Spieler */
+.pl{display:grid;grid-template-columns:46px repeat(var(--n),1fr);gap:6px;padding:8px;background:linear-gradient(#1a0806c8,#1a0806dc),url(img/leder.webp) 50% 100%/420px}
+.zur{height:100%;min-height:46px;border-radius:10px;background:#6b2f22;display:grid;place-items:center}
+.sp{text-align:left;font-weight:600;background:#47201a;border-radius:10px;border:3px solid transparent;padding:3px 5px;display:flex;align-items:center;gap:5px;font-size:14px;line-height:1.15;position:relative}
+.sp img.k{width:34px;height:34px;border-radius:50%;background:var(--c);object-fit:cover;flex:none}.sp.an{border-color:var(--c);background:#6b2f22}.sp.weg{opacity:.4}.sp b{font-size:15px;display:block;white-space:nowrap}.sp span{white-space:nowrap}
+.sp{border-bottom-color:var(--c)}.sp em{position:absolute;right:2px;bottom:1px;display:flex}.sp em img{height:18px;margin-left:-7px;filter:drop-shadow(0 1px 1px #000)}.fly{position:fixed;text-align:center;font:400 22px 'Assi Schild';z-index:9;animation:fly 1.3s forwards;text-shadow:0 2px 3px #000;pointer-events:none}@keyframes fly{20%{transform:translateY(4px) scale(1.2)}100%{transform:translateY(26px);opacity:0}}
+/* Brett */
+#br{perspective:900px;flex:1 1 0;min-height:250px;position:relative;background:#7d431c url(img/theke.webp) center/cover;box-shadow:inset 0 0 60px #000b,inset 0 6px 0 #c47a3f}
+.fe{position:absolute;border-radius:50%;background:#f2e3c4;color:var(--ink);box-shadow:0 3px 0 #a98a5a,0 6px 7px #0008;display:grid;place-items:center;transform:translate(-50%,-50%);overflow:visible;padding:0}
+.fe::before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid var(--c,#b89a68)}
+.fe img{width:66%;height:66%;object-fit:contain}.fe img.kopf{object-fit:cover;object-position:50% 0;border-radius:50%;width:78%;height:78%}
+.fe .pr{font:800 13px Nunito;position:relative;line-height:1;text-align:center}.fe .pr svg{display:block;margin:0 auto 1px;width:21px;height:17px}
+.fe.lt{animation:lt .8s infinite;z-index:3}@keyframes lt{50%{box-shadow:0 0 0 5px #fff,0 0 18px 6px var(--beer)}}
+.fe .ow{position:absolute;right:-6px;top:-7px;width:23px;height:23px;border-radius:50%;background:var(--o);border:2px solid #fff;overflow:hidden}.fe .ow img{width:100%;height:100%;object-fit:cover}
+.fe .lv{position:absolute;bottom:-5px;left:0;right:0;display:flex;justify-content:center;gap:2px}.fe .lv i{width:9px;height:9px;border-radius:50%;background:var(--beer);border:2px solid var(--ink)}
+.fig{position:absolute;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--c);border:3px solid var(--c);box-shadow:0 0 0 2px #fff,0 5px 8px #000a;overflow:hidden;transition:left .16s,top .16s;z-index:4}.fig.an{z-index:6}.fig img{width:100%;height:100%;object-fit:cover}
+.fig.gv{border-color:#23408f;background:#23408f;z-index:5}.fig.gv img{object-position:50% 0;height:150%}
+.mi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56%;text-align:center;display:grid;justify-items:center;gap:8px;text-shadow:0 2px 4px #000}
+.wu{display:flex;gap:10px}.wu svg{width:58px;height:58px;filter:drop-shadow(0 5px 3px #0009)}.wu.ro svg{animation:ro .18s infinite}@keyframes ro{50%{transform:rotate(22deg) translateY(-8px)}}
+.gb{height:150px;display:flex;align-items:flex-end}.gb img{height:100%;object-fit:contain;filter:drop-shadow(0 8px 6px #000a)}
+.ru{position:absolute;left:10px;top:8px;z-index:3;font-size:17px;background:#1f0a08cc;border-radius:10px;padding:6px 11px;pointer-events:none}.ru span{display:block;color:var(--beer);font-size:14px;font-weight:800}
+/* Gezogene Karte */
+.kart{position:absolute;left:50%;top:50%;width:min(68%,268px);height:min(88%,372px);transform:translate(-50%,-50%);z-index:8;transform-style:preserve-3d;pointer-events:none}
+.kart>div{position:absolute;inset:0;border-radius:18px;border:8px solid #fff6df;box-shadow:0 12px 28px #000b;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;color:var(--ink);text-align:center;overflow:hidden}
+.kart .kv1{background:#fbe39a;padding:12px 12px 10px;gap:6px}.kart.br .kv1{background:#cfe0ea}.kart .kv1 b{font-size:22px}.kart .kv1 img{flex:1 1 0;min-height:0;object-fit:contain}.kart p{font-size:16px;line-height:1.28;font-weight:700}
+.kart .kr.bi{border:0;background-size:100% 100%;border-radius:20px;justify-content:flex-end;color:#3a1c0e;padding-bottom:8.5%}.kart .bi b{font-size:25px;position:absolute;left:0;right:0;top:85.3%;transform:translateY(-50%)}
+.kart .kr{background-color:#e0a020;justify-content:center;gap:12px;transform:rotateY(180deg);font-size:28px}.kart.br .kr{background-color:#3f7cc0}
+.kart.zieh{animation:zieh .85s cubic-bezier(.3,.8,.4,1)}@keyframes zieh{0%{transform:translate(-50%,-10%) rotateY(180deg) rotateZ(8deg) scale(.18)}55%{transform:translate(-50%,-56%) rotateY(180deg) scale(1)}100%{transform:translate(-50%,-50%) rotateY(360deg)}}
+.sp{overflow:hidden}.sp>div{min-width:0}.sp>div span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Straßenkarten */
+.mv{width:100%;color:var(--ink);background:#fbf3dc;display:flex;flex-direction:column;text-align:left;border-radius:12px;overflow:hidden}
+.mk{background:var(--c);color:#fff;padding:9px 14px 10px 18px;clip-path:polygon(0 0,100% 0,100% 78%,94% 100%,0 100%)}.mk small{font-size:13px;display:block}.mk b{font-size:26px;display:block}.mk span{font-size:14px}
+.mo2{display:flex;align-items:center;gap:8px;padding:8px 14px 2px;font-weight:800;font-size:15px}.mo2 img{width:30px;height:30px;border-radius:50%;background:var(--o);object-fit:cover}
+.mt2{padding:4px 8px}.mt2 div{display:flex;justify-content:space-between;padding:4px 7px;font-size:15px;border-bottom:1px dashed #cdb98c}.mt2 .jetzt{background:var(--beer);border-radius:7px;border-color:transparent;font-weight:800}
+.mf{display:flex;justify-content:space-between;gap:8px;padding:8px 14px 11px;font-size:13px;font-weight:700}
+.kart.st{height:auto;aspect-ratio:auto;width:min(76%,290px)}.kart.st>.kv1{position:relative;inset:auto;padding:0;background:#fbf3dc}.kart.st .mv{border-radius:0}.kart.st .kr{background:#7a3a22;color:#fff6df}.kart.st .kv1 b{font-size:inherit}.kart.st .kv1 .mk b{font-size:25px}.kart.st .kv1 img{flex:none}
+/* Bier der Spieler: breite Kacheln groß rechts neben dem Namen, schmale (und immer zu viert) in einer eigenen Zeile darunter */
+.sp{container-type:inline-size;gap:3px}.sp>div{flex:1}
+.pl .sp em{position:static;flex:none;align-items:center}.pl .sp em img{height:37px;width:auto;margin-left:-8px}.pl .sp em img:first-child{margin-left:0}
+@container (max-width:150px){.pl .sp em:has(img:nth-child(3)) img{height:31px;margin-left:-10px}.pl .sp em img:first-child{margin-left:0!important}}
+@container (max-width:111px){.pl .sp>div{padding-bottom:24px}.pl .sp em{position:absolute;right:4px;bottom:2px}.pl .sp em img,.pl .sp em:has(img:nth-child(3)) img{height:25px;margin-left:1px}}
+@container (max-width:88px){.pl .sp img.k{width:27px;height:27px}.pl .sp b{font-size:13px}}
+@container (max-width:70px){.pl .sp img.k{display:none}}
+.kb{position:absolute;right:10px;top:8px;z-index:3;background:#1f0a08e0;border-radius:12px;min-height:46px;padding:6px 14px 6px 40px}.kb b{color:var(--beer);font-size:19px;margin-left:3px}.kb i{position:absolute;left:12px;top:12px;width:16px;height:22px;border-radius:3px;background:#1f8a86;border:2px solid #fff6df;transform:rotate(-10deg)}.kb i+i{left:18px;background:#d64f86;transform:rotate(8deg)}
+.kopf2{display:flex;gap:12px;align-items:center}.kopf2 img{width:58px;height:58px}
+.vg{margin-top:14px}.vg p{display:flex;justify-content:space-between;font-size:15px}.mr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:5px}
+.mini{background:#fffaf0;border-radius:9px;overflow:hidden;box-shadow:0 2px 5px #0004;text-align:left;padding:0 7px 7px;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--ink);min-height:92px}.mini i{height:20px;background:var(--c);margin:0 -7px 4px}.mini b{font-size:14px;overflow-wrap:anywhere}.mini span{font-weight:600}.mini em{font-style:normal;font-weight:800;color:#8c1d10;margin-top:auto;font-size:15px}
+.mini.fehlt{background:#e2d8c2;box-shadow:none;outline:2px dashed #b7a57e;outline-offset:-2px}.mini.fehlt i{opacity:.3}.mini.fehlt em{color:#6b5a44}
+@media(max-height:700px){.kart.st .mk{padding:4px 12px 6px 14px}.kart.st .mk small,.kart.st .mo2{display:none}.kart.st .kv1 .mk b{font-size:20px}.kart.st .mt2 div{padding:2px 7px;font-size:14px}.kart.st .mf{padding:4px 12px 7px;font-size:12px}.kart.st{width:min(80%,290px)}}
+img[src*="img/t_"]{border-radius:12px;object-fit:cover}
+/* Viertelbilder auf Straßenkarten, Fotos auf Briefkasten-Karten */
+.mk{background:linear-gradient(100deg,var(--c) 34%,#0000 78%),var(--v) 100% 42%/62% auto var(--c) no-repeat;text-shadow:0 1px 4px #0009}.kart.st .mk,.sh .mk{padding-top:22px;padding-bottom:20px;background-size:100% 100%,68% auto}
+.mini i{height:44px;background:linear-gradient(#0000 82%,var(--c) 82%),var(--v) 50% 45%/cover}.mini.fehlt i{opacity:.45;filter:saturate(.35)}
+.kart.br .kv1 img{width:100%;flex:none;height:auto;aspect-ratio:1/1;max-height:58%;object-fit:cover;border-radius:12px}.kart.br .kv1{justify-content:space-between}
+img[src*="img/v_"]{border-radius:12px;object-fit:cover}
+@media(max-height:700px){.kart.st .mk{padding:8px 12px 10px 14px}}
+img[src*="img/e_"]{border-radius:12px;object-fit:cover}
+.ex{display:grid;gap:7px;margin:8px 0}.ex button{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#5a261a;border-radius:12px;padding:9px 12px;text-align:left;min-height:56px}.ex b{display:block;font-size:16px}.ex small{font-size:13.5px;font-weight:600;opacity:.88}.ex i{flex:none;width:50px;height:28px;border-radius:14px;background:#2a0f0a;position:relative;transition:background .15s}.ex i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#cdb59a;transition:transform .15s,background .15s}.ex [aria-checked=true] i{background:var(--beer)}.ex [aria-checked=true] i::after{transform:translateX(22px);background:#fff}
+/* Kartenvorderseiten aus altem Papier */
+.kart.kl .kv1,.kart.br .kv1{border:0;background:url(img/kf_kl.webp) 50%/100% 100%;border-radius:20px;padding:24px 27px 36px}.kart.kl p,.kart.br p{font-size:15.5px;line-height:1.24}.kart.br .kv1 img{max-height:54%}@media(max-height:700px){.kart.kl .kv1,.kart.br .kv1{padding:20px 24px 28px;gap:4px}.kart.kl p,.kart.br p{font-size:14.5px;line-height:1.2}.kart.kl .kv1 b,.kart.br .kv1 b{font-size:20px}.kart.br .kv1 img{max-height:50%}}.kart.br .kv1{background-image:url(img/kf_br.webp)}
+.mv{background:#f3e2bd url(img/kf_st.webp) 50% 42%/134% 134%}.kart.st>.kv1{background:#f3e2bd}
+.klam{position:absolute;z-index:3;top:-15px;right:26px;width:34px;transform:rotate(6deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(1px 3px 2px #0007)}
+.mo2{position:relative}.mo2 span{white-space:nowrap}.mo2 .stem{position:absolute;right:44px;top:-8px;width:68px;height:auto;background:none;border-radius:0;z-index:2;opacity:.9}
+/* Vier Spieler: Bier in eigener Zeile, damit es nichts verdeckt */
+.pl[style*="--n:4"] .sp{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}.pl[style*="--n:4"] .sp>div{width:100%;flex:none;padding-bottom:24px}.pl[style*="--n:4"] .sp em{position:absolute;right:4px;bottom:2px}.pl[style*="--n:4"] .sp em img{height:25px!important;margin-left:1px!important}.pl[style*="--n:4"] .sp b{font-size:14px}.kart.kl p{padding:0 7px}
+/* Aktion */
+.ak{background:linear-gradient(#1a0806d0,#1a0806b8),url(img/leder.webp) 50% 0/420px;border-top:2px solid #6b3a22;padding:12px 12px max(14px,env(safe-area-inset-bottom,0px));min-height:186px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.tx{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.3}.tx>img{width:76px;height:84px;object-fit:contain;object-position:50% 100%}.tx.gr{grid-template-columns:1fr;text-align:center;font-size:17px}.tx b.t{display:block;font:400 20px 'Assi Schild';color:var(--beer)}
+.op{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:8px}
+/* Fenster */
+.sh{position:absolute;inset:0;background:#0d0403cc;display:flex;align-items:flex-end;z-index:20}.sh>div{background:var(--foam);color:var(--ink);width:100%;border-radius:20px 20px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));max-height:min(92%,calc(100% - 80px));overflow:auto}.sh .op{margin-top:14px}
+.mo{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:end;font-size:17px}.mo img{height:150px;object-fit:contain;object-position:left bottom}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-top:10px}
+/* Start, Ende */
+.scr{flex:1;overflow:auto;padding:16px}.hero{height:200px;flex:none;position:relative;background:url(img/kneipe.webp) center 45%/cover;overflow:hidden}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 45%,var(--wall))}.hero img{position:absolute;right:4%;bottom:0;height:94%}.hero h1{position:absolute;left:16px;bottom:8px;font-size:46px;z-index:1;text-shadow:0 4px 0 #000a}
+.wa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 16px}.wa button{background:#5a261a;border-radius:12px;border:3px solid transparent;padding:4px 2px;font-size:13px;text-align:center;overflow:hidden}.wa button img{margin:auto;height:50px}.wa .an{border-color:var(--beer);background:#8a4a2c}
+.ra{display:grid;grid-template-columns:30px 56px 1fr auto;gap:10px;align-items:center;background:#5a261a;border-radius:14px;padding:8px 12px;margin-top:8px}.ra img{width:56px;height:56px;border-radius:50%;background:var(--c);object-fit:cover}
+@media(max-height:680px){.ak{min-height:176px;padding-top:9px;gap:7px}.tx{font-size:15px}.tx>img{width:58px;height:62px}.wu svg{width:46px;height:46px}.fig{width:34px;height:34px;margin:-17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly{display:none}}
+@media(max-width:350px){.ak .btn{padding:8px 5px}.ak .btn small{font-size:12px;overflow-wrap:anywhere}}
+/* Hauptmenü */
+.hm{flex:1;min-height:0;display:flex;flex-direction:column;background:#1f0a08 url(img/kneipe.webp) 50% 0/cover}
+.hb{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;padding-top:max(18px,env(safe-area-inset-top,0px));background:linear-gradient(#1a0705b0,#1a070540 45%,#1a070500 70%,#120403a0);overflow:hidden}
+.hb h1{font-size:min(23vw,14vh,112px);line-height:.86;text-align:center;color:#ffd034;transform:rotate(-4deg);-webkit-text-stroke:.16em #2a120b;paint-order:stroke fill;filter:drop-shadow(0 .06em 0 #0009) drop-shadow(0 8px 14px #000a)}
+.hb p{margin-top:12px;font-weight:800;font-size:16px;background:#1f0a08d9;border-radius:9px;padding:4px 12px}
+.hf{position:relative;flex:1;min-height:0;width:100%;margin-top:4px}
+.hf img{position:absolute;bottom:0;left:50%;height:min(84%,56vw,288px);width:auto;max-width:none;transform-origin:50% 100%;filter:drop-shadow(0 5px 3px #000a) brightness(.86)}
+.hf img:nth-child(1){transform:translateX(-122%) rotate(-3deg)}.hf img:nth-child(2){transform:translateX(24%) rotate(3deg)}
+.hf img.vo{height:min(98%,74vw,375px);filter:drop-shadow(0 6px 4px #000c);transform:translateX(-50%);animation:wipp 4s ease-in-out infinite}@keyframes wipp{0%,100%{transform:translateX(-50%) rotate(-1.4deg)}50%{transform:translateX(-50%) rotate(1.4deg)}}
+.ht{position:relative;display:grid;gap:11px;padding:18px 16px max(20px,env(safe-area-inset-bottom,0px));background:linear-gradient(#0006,#0000 26px),url(img/tisch.webp) 50% 0/520px;border-top:5px solid #a5602f}
+.btn.g{font:400 25px/1.1 'Assi Schild',Impact,sans-serif;min-height:60px;width:100%}.btn.g small{font:700 14px Nunito,sans-serif;margin-top:3px}.ht .op .btn{padding:8px 4px;font-size:15px}
+.kz{display:flex;align-items:center;gap:12px;padding:max(8px,env(safe-area-inset-top,0px)) 12px 8px 8px;background:linear-gradient(#1a0806c8,#1a0806dc),url(img/leder.webp) 50% 100%/420px}.kz .zur{width:46px;height:46px;flex:none}.kz h2{font-size:27px}
+.fu{background:var(--deep);padding:10px 12px max(16px,env(safe-area-inset-bottom,0px))}.fu p{font-size:14px;text-align:center;margin-bottom:8px}
+.pl{padding-top:max(8px,env(safe-area-inset-top,0px))}.pl .zur{align-content:center;gap:1px;position:relative;z-index:21}.zur small{font:800 12px/1 Nunito,sans-serif}
+.sh .ex button{color:var(--foam)}
+@media(max-height:620px){.ht{gap:8px;padding-top:12px;padding-bottom:14px}.btn.g{min-height:52px;font-size:22px}.hb{padding-top:10px}.hb p{margin-top:6px;font-size:14px}}
+.asl{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px 6px 6px;border-radius:12px;background:#1f0a08d9;color:var(--beer);text-decoration:none;font-size:15px;line-height:1.25}.asl img{width:42px;height:42px;border-radius:9px;flex:none}.asl b{display:block;color:var(--foam)}.asl:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-height:620px){.asl{min-height:44px;padding:3px 10px 3px 4px;font-size:14px}.asl img{width:36px;height:36px}}

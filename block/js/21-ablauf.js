@@ -1,0 +1,44 @@
+/* ===== Fragen, Runden, Züge, Zelle ===== */
+const mensch=p=>!p.bot;
+/* Frage an Mensch oder Computer. o: [{t,s,k,b}] b = Bewertung für den Computer */
+async function frage(p,bild,titel,text,o,mehr={}){
+ if(p.bot){let b=0;o.forEach((x,i)=>{if(!x.x&&((x.b||0)>(o[b].b||0)||o[b].x))b=i});if(!SIM){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();await z(mehr.karte?2000:mehr.flott?450:900);pan.neu=0;pan.text='„'+o[b].t+'“';zeig();await z(mehr.flott?350:650)}return b}
+ pan={bild,titel,text,o,...mehr};neuTon(mehr,bild);zeig();pan.neu=0;const l=lauf;const r=await new Promise(r=>warten=r);if(l!==lauf)throw'ende';pan={...pan,o:[]};return r}
+async function sag(p,bild,titel,text,mehr={}){if(SIM)return;if(p.bot){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();pan.neu=0;await z(mehr.karte?2300:1500)}else await frage(p,bild,titel,text,[{t:'Weiter'}],mehr)}
+async function tipp(k){if(SIM||!M.tut||M.tipp[k])return;M.tipp[k]=1;await moni(TIPPS[k],k==='gv'?1:0)}
+async function moni(t,p,kn='Alles klar'){const l=lauf;sheet=`<div class="sh"><div role="dialog"><div class="mo"><img src="img/g_moni_${p}.webp" alt=""><p>${t}</p></div><div class="op" style="--n:1"><button class="btn" data-w="0">${kn}</button></div></div></div>`;zeig();await new Promise(r=>warten=r);sheet='';if(l!==lauf)throw'ende';zeig()}
+async function spiel(){const l=++lauf;try{
+ if(!SIM&&M.tut&&!M.intro){for(const x of EINLEITUNG)await moni(x.t,x.p,x===EINLEITUNG.at(-1)?'Los geht’s':'Weiter');M.intro=1}
+ if(!SIM&&!G.sk&&G.r===1&&Object.keys(G.bes).length){G.sk=1;const m=G.sp.find(p=>p.du);if(m){sheet=`<div class="sh"><div role="dialog">${kartenBlatt(m).replace(/data-a="feld"/g,'').replace('Deine Straßen','Deine Startkarten').replace(/<p>\d+ von 22[^<]*<\/p>/,'<p>Jeder bekommt gleich viele. Mach die Farben voll!</p>')}<div class="op" style="--n:1"><button class="btn" data-w="0">Los geht’s</button></div></div></div>`;zeig();await new Promise(r=>warten=r);sheet='';if(l!==lauf)return;zeig()}}
+ while(!G.fertig){const p=G.sp[G.dran];merk();save();if(l!==lauf)return;
+  if(!p.raus){if(!SIM&&G.mod==='reihum')await frage(p,p.id,p.n+' ist dran','Handy weitergeben!',[{t:'Ich bin’s, '+p.n}]);await zug(p)}
+  if(l!==lauf)return;if(da().length<2||(!SIM&&G.mod==='bot'&&G.sp.find(p=>p.du).raus)){G.fertig=1;break}
+  G.dran++;if(G.dran>=G.sp.length){G.dran=0;G.r++;if(G.max&&G.r>G.max){G.fertig=1;break}
+   if(!SIM&&G.erh!==0&&(G.max?G.r===G.hoch:G.r>1&&(G.r-1)%G.hoch===0)){klang('klopf');await moni(G.max?`Mieterhöhung! Ab jetzt kostet jede Miete <b>das Doppelte</b>. Noch ${G.max-G.hoch+1} Runden, dann wird abgerechnet.`:`Mieterhöhung! Jede Miete kostet ab jetzt <b>${mal()}-mal</b> so viel wie am Anfang. Viel Spaß unter der Brücke.`,1)}
+   const n=1+rnd(6);for(let i=0;i<n;i++){G.gv=(G.gv+1)%N;if(!SIM){geh(schnell?50:170);await z(190)}}}}
+ const w=[...G.sp].sort((a,b)=>(a.raus?1:0)-(b.raus?1:0)||(b.ra||0)-(a.ra||0)||reich(b)-reich(a));G.rang=w.map(x=>x.id);
+ if(!SIM){M.sp++;if(w[0].du)M.sieg++;{const d=G.sp.find(p=>p.du);if(d&&!d.raus)M.best=Math.max(M.best||0,reich(d))}scr='ende';w[0].bot?klang('pech'):(klang('tusch'),klang('jubel',1200));merk();save();zeig()}
+ }catch(e){if(e!=='ende')throw e}}
+/* Zug: erst bauen und handeln, dann würfeln. Pasch = nochmal, dritter Pasch = Zelle */
+async function zug(p){if(!SIM&&B3.ok)B3.nah(null);if(p.zelle){if(!await zelle(p))return}else if(p.bot)await botPlan(p);for(let n=1;;n++){
+  if(!await wurfZug(p,n)||p.raus||p.zelle||G.w[0]!==G.w[1])return;if(da().length<2)return;
+  if(!SIM&&B3.ok)B3.nah(null);await sag(p,p.id,'Pasch!',`Zweimal die ${G.w[0]}. ${p.du?'Du darfst':p.n+' darf'} nochmal ran${n===2?'. Noch ein Pasch, und die Polizei wird misstrauisch':''}.`)}}
+async function wuerfeln(p){G.w=[1+rnd(6),1+rnd(6)];if(!SIM)await roll()}
+async function wurfZug(p,n){
+ for(let erst=1;;erst=0){G.zl=[];if(!SIM&&p.bot){pan={bild:p.id,titel:p.n+' ist dran',text:'würfelt …',o:[]}}if(!p.bot&&erst&&n===1)await menue(p);else if(!p.bot&&erst)await frage(p,p.id,'Nochmal!','Pasch ist Pasch. Schüttel den Becher!',[{t:'Würfeln'}]);await wuerfeln(p);
+  if(n===3&&erst&&G.w[0]===G.w[1]){klang('sirene');await sag(p,'g_polizei_0','Dritter Pasch!','Das glaubt dir keiner. Die Würfel sind gezinkt, ab in die Zelle.');await inZelle(p);return false}
+  const [a,b]=G.w,m=Math.max(a,b),we=p.bier?[a+b,m]:[a+b],zf=we.map(n=>(p.pos+n)%N);G.zl=p.bot?[]:zf;if(!p.bot)await tipp('wahl');
+  const gu=we.map((n,i)=>guete(p,zf[i],p.pos+n>=N)),o=[{t:`${a+b} laufen`,s:FELDER[zf[0]].n+zusatz(p,zf[0]),b:gu[0]}];
+  if(p.bier){o.push({t:`Bier: nur ${m} laufen`,s:FELDER[zf[1]].n+zusatz(p,zf[1]),k:'d',b:gu[1]-30});o.push({t:'Bier: neu würfeln',k:'d',b:-25})}
+  const c=await frage(p,p.id,p.du?'Wie weit läufst du?':p.n,p.bot?`hat ${a} und ${b} geworfen`:p.bier?`Beide Würfel laufen, oder du trickst mit einem Bier. Du hast ${p.bier}.`:'Kein Bier, kein Trick. Du musst laufen.',o);G.zl=[];
+  if(c===2){p.bier--;prost();continue}if(c===1){p.bier--;prost()}await laufe(p,c?m:a+b);return true}}
+async function laufe(p,w){for(let i=0;i<w;i++){p.pos=(p.pos+1)%N;if(!SIM){if(!i)B3.ok&&B3.nah(p.id);geh(schnell?60:230);klang('schritt',schnell?0:170);await z(B3.ok?250:170)}if(p.pos===0&&i<w-1){geld(p,REGEL.stuetze);await z(300)}}
+ await z(200);await feld(p)}
+async function inZelle(p){p.pos=FELDER.findIndex(f=>f.t==='po');p.zelle=1;if(!SIM){geh(300);klang('gitter',250);await z(350)}}
+/* Zelle: freikaufen, Schein, oder in höchstens drei Versuchen einen Pasch würfeln */
+async function zelle(p){const o=[{t:'Freikaufen',s:eu(REGEL.zelle),x:p.geld<REGEL.zelle,b:p.geld>250?1:0},{t:'Pasch würfeln',s:`Versuch ${p.zelle} von 3`,k:'d',b:.5}];if(p.schein)o.push({t:'Freilassungsschein',k:'d',b:2});
+ const c=await frage(p,'e_1','Ausnüchterungszelle',p.bot?`${p.n} teilt sich das Klo mit Klaus.`:'Du teilst dir das Klo mit Klaus. Wie kommst du raus?',o);
+ if(c===1){await wuerfeln(p);if(G.w[0]===G.w[1]){p.zelle=0;await sag(p,p.id,'Pasch! Frei!','Die Tür war gar nicht abgeschlossen.');await laufe(p,G.w[0]*2);return false}
+  if(p.zelle<3){p.zelle++;await sag(p,'e_1','Kein Pasch',`${p.du?'Du bleibst':p.n+' bleibt'} sitzen. Klaus freut sich.`);return false}
+  klang('lachen');await sag(p,'e_1','Rausgeschmissen',`Dreimal nix. ${p.du?'Du zahlst':p.n+' zahlt'} ${eu(REGEL.zelle)} und fliegt raus.`.replace('Du zahlst '+eu(REGEL.zelle)+' und fliegt','Du zahlst '+eu(REGEL.zelle)+' und fliegst'));p.zelle=0;await zahl(p,REGEL.zelle);if(!p.raus)await laufe(p,G.w[0]+G.w[1]);return false}
+ if(c===0)await zahl(p,REGEL.zelle);else p.schein--;p.zelle=0;return!p.raus}
