@@ -3,7 +3,7 @@ const mensch=p=>!p.bot;
 /* Frage an Mensch oder Computer. o: [{t,s,k,b}] b = Bewertung für den Computer */
 async function frage(p,bild,titel,text,o,mehr={}){
  if(p.bot){let b=0;o.forEach((x,i)=>{if(!x.x&&((x.b||0)>(o[b].b||0)||o[b].x))b=i});if(!SIM){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();await z(mehr.karte?2000:mehr.flott?450:900);pan.neu=0;pan.text='„'+o[b].t+'“';zeig();await z(mehr.flott?350:650)}return b}
- pan={bild,titel,text,o,...mehr};neuTon(mehr,bild);zeig();pan.neu=0;const l=lauf;const r=await new Promise(r=>warten=r);if(l!==lauf)throw'ende';pan={...pan,o:[]};return r}
+ pan={bild,titel,text,o,...mehr};neuTon(mehr,bild);zeig();pan.neu=0;const l=lauf;const r=await new Promise(r=>warten=r);if(l!==lauf)throw'ende';pan={...pan,o:[],mk:0};return r}
 async function sag(p,bild,titel,text,mehr={}){if(SIM)return;if(p.bot){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();pan.neu=0;await z(mehr.karte?2300:1500)}else await frage(p,bild,titel,text,[{t:'Weiter'}],mehr)}
 async function tipp(k){if(SIM||!M.tut||M.tipp[k])return;M.tipp[k]=1;await moni(TIPPS[k],k==='gv'?1:0)}
 async function moni(t,p,kn='Alles klar'){const l=lauf;sheet=`<div class="sh"><div role="dialog"><div class="mo"><img src="img/g_moni_${p}.webp" alt=""><p>${t}</p></div><div class="op" style="--n:1"><button class="btn" data-w="0">${kn}</button></div></div></div>`;zeig();await new Promise(r=>warten=r);sheet='';if(l!==lauf)throw'ende';zeig()}

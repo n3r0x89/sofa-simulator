@@ -9,13 +9,21 @@ function takt(){requestAnimationFrame(takt);if(!cv.isConnected||document.hidden)
  for(let i=AN.length-1;i>=0;i--){const x=AN[i],t=Math.min(1,(n-x.s)/x.ms);x.f(t);dreck=2;if(t>=1){AN.splice(i,1);x.r()}}
  const zp=nah?new T.Vector3(nah.x*.72,.3,nah.z*.78):new T.Vector3(0,0,.1),zd=nah?weitD*.47:weitD,zg=dreh;if(!ist)ist={p:zp.clone(),d:zd,g:zg};const e=ist.p.distanceTo(zp)+Math.abs(ist.d-zd)+Math.abs(ist.g-zg);if(e>.01){ist.p.lerp(zp,.09);ist.d+=(zd-ist.d)*.09;ist.g+=(zg-ist.g)*.2;dreck=2}
  if(lichter.length){const o=.35+.3*Math.sin(n/170);lichter.forEach(l=>l.material.opacity=o);dreck=2}
+ if(MK.length){const s=Math.sin(n/190);MK.forEach(m=>{m.fl.material.opacity=.3+.2*s;const a=1.12+.17*s;m.p.position.set(m.x-m.ux*a,.6,m.z-m.uz*a)});dreck=2}
  if(dreck<=0)return;dreck--;stell(ist.p,ist.d,ist.g);for(const k in FI)FI[k].w.rotation.set(-.55,ist.g,0,"YXZ");for(const k in HG){const g=HG[k].g;for(const a of g.userData.auf||[])a.rotation.set(a.userData.ng,ist.g-g.rotation.y,0,"YXZ")};R.render(sz,cam)}
 /* ---- Schnittstelle ---- */
 let ro=null;
 function an(el){if(cv.parentNode!==el){el.appendChild(cv);if(ro)ro.disconnect();ro=new ResizeObserver(passe);ro.observe(el);passe()}if(!WU){wuerfelBau();stapelBau()}stand()}
 function stand(){const k=JSON.stringify([G.bes,mal()]);if(k!==alt){alt=k;male();FELDER.forEach((_,i)=>haus(i));neu3()}
  lichter.forEach(l=>{sz.remove(l);l.geometry.dispose();l.material.dispose()});lichter=(G.zl||[]).map(i=>{const l=new T.Mesh(new T.ShapeGeometry(form(F[i].poly)),new T.MeshBasicMaterial({color:'#fff2a0',transparent:true,opacity:.5,depthWrite:false}));l.rotation.x=-Math.PI/2;l.position.y=.02;sz.add(l);return l});
- figuren3(0);neu3()}
+ marken3();figuren3(0);neu3()}
+/* Markierte Straßen beim Handeln: Feld leuchtet, Pfeil wippt darüber */
+let MK=[];
+function marken3(){for(const m of MK)for(const o of[m.f,m.p]){sz.remove(o);o.traverse(x=>{if(x.geometry)x.geometry.dispose();if(x.material)x.material.dispose()})}
+ MK=(pan.mk||[]).map(m=>{const c=li(m.c),P=F[m.i].poly,[x,z]=F[m.i].m,kl=k=>P.map(q=>[x+(q[0]-x)*k,z+(q[1]-z)*k]),mat=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthTest:false,depthWrite:false}),f=new T.Group(),leg=(s,m,y,n)=>{const e=new T.Mesh(new T.ShapeGeometry(s),m);e.rotation.x=-Math.PI/2;e.position.y=y;e.renderOrder=n;return e};
+  const r=form(kl(1.04));r.holes.push(form(kl(.8)));const fl=leg(form(kl(.8)),mat(c,.3),.03,48);fl.material.depthTest=true;f.add(leg(r,mat(c,1),.03,49),fl);f.position.y=.02;sz.add(f);
+  /* Pfeil liegt innen auf der Wiese, Spitze zeigt auf das Feld */
+  const d=Math.hypot(x,z),ux=x/d,uz=z/d,pf=(k)=>form([[0,-.0],[.62,.72],[.27,.72],[.27,1.5],[-.27,1.5],[-.27,.72],[-.62,.72]].map(q=>[q[0]*k,(q[1]-.75)*k+.75])),p=new T.Group();p.add(leg(pf(1.24),mat(li('#2a120b'),1),0,50),leg(pf(1),mat(c,1),.01,51));p.rotation.y=Math.atan2(-ux,-uz);sz.add(p);return{f,p,fl,ux,uz,x,z}});if(MK.length){nah=null;dreh=0}}
 function figuren3(ms){const auf={},da3=[...G.sp.filter(p=>!p.raus).map(p=>({id:p.id,c:p.c,pos:p.pos})),{id:'gv',c:'#23408f',pos:G.gv}];da3.forEach(p=>(auf[p.pos]=auf[p.pos]||[]).push(p));
  for(const k in FI)FI[k].g.visible=da3.some(p=>p.id===k);
  for(const p of da3){const f=figur(p.id,p.c,p.id==='gv'),l=auf[p.pos],[x,z]=platz(p.pos,l.indexOf(p),l.length);if(!f.ini||!ms){if(!f.ini||Math.hypot(f.x-x,f.z-z)>.01&&!f.geht){f.g.position.set(x,.01,z);f.x=x;f.z=z}f.ini=1;f.g.children[1].material.color.copy(li(p.c)).multiplyScalar(1.5);f.g.children[1].material.emissive.copy(li(p.c));continue}
