@@ -15,7 +15,7 @@ function tonAn(){if(SIM)return;try{ac=ac||new(window.AudioContext||window.webkit
  musik_()}catch(e){}}
 function spiele(n,v,ab){const b=PUFFER[n];if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=n==='tick'||/^schritt/.test(n)?.94+Math.random()*.12:1;g.gain.value=v;s.connect(g).connect(ac.destination);s.start(ac.currentTime+ab/1000)}
 /* klang('bau',200): erst nach 200 Millisekunden */
-function klang(n,ab=0,v=1){if(still()||!ac)return;try{const k=KLANG[n],L=k.slice(1);let d=pick(L);if(L.length>1)while(d===LETZT[n])d=pick(L);LETZT[n]=d;spiele(d,k[0]*v,ab)}catch(e){}}
+function klang(n,ab=0,v=1){if(still()||!ac)return;try{const k=KLANG[n],L=k.slice(1);const zz=()=>L[Math.floor(Math.random()*L.length)];let d=zz();if(L.length>1)while(d===LETZT[n])d=zz();LETZT[n]=d;spiele(d,k[0]*v,ab)}catch(e){}}
 /* Musik: läuft als Audio-Datei, damit das Handy sie nicht komplett in den Speicher laden muss */
 function musik_(){if(!ac||SIM)return;try{const an=M.ton&&M.musik!==0&&!document.hidden;if(an&&!musikE){musikE=new Audio('ton/musik.mp3');musikE.loop=true;musikV=ac.createGain();musikV.gain.value=0;ac.createMediaElementSource(musikE).connect(musikV).connect(ac.destination)}
  if(!musikE)return;musikV.gain.setTargetAtTime(an?.2:0,ac.currentTime,.4);if(an&&musikE.paused)musikE.play().catch(()=>{});if(!an)musikE.pause()}catch(e){}}
