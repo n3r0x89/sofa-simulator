@@ -65,5 +65,5 @@ const BRIEF=[
  {t:'Steuererstattung! Du hast noch nie Steuern gezahlt. Nicht nachfragen. +65 €',f:(p,h)=>h.geld(p,65)}];
 /* Zum nächsten Feld dieser Art laufen, am Jobcenter gibt es Stütze */
 async function nachFeld(p,h,t){const z=FELDER.findIndex(f=>f.t===t);if(z<p.pos)h.geld(p,stuetze(p));await h.gehe(p,z)}
-/* Bild je Briefkasten-Karte: br_0 bis br_16. Karten ohne eigenes Bild zeigen br_17, den vollen Briefkasten */
-const BR_BILDER=17,brBild=n=>'br_'+(n<BR_BILDER?n:17);
+/* Bild je Briefkasten-Karte: br_0 bis br_29, in der Reihenfolge von BRIEF. Neue Karte braucht ein neues Bild und BR_BILDER + 1 */
+const BR_BILDER=30,brBild=n=>'br_'+(n<BR_BILDER?n:0);
