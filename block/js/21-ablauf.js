@@ -16,6 +16,7 @@ async function spiel(){const l=++lauf;try{
   if(l!==lauf)return;if(da().length<2||(!SIM&&G.mod==='bot'&&G.sp.find(p=>p.du).raus)){G.fertig=1;break}
   G.dran++;if(G.dran>=G.sp.length){G.dran=0;G.r++;if(G.max&&G.r>G.max){G.fertig=1;break}
    if(!SIM&&G.erh!==0&&(G.max?G.r===G.hoch:G.r>1&&(G.r-1)%G.hoch===0)){klang('klopf');await moni(G.max?`Mieterhöhung! Ab jetzt kostet jede Miete <b>das Doppelte</b>. Noch ${G.max-G.hoch+1} Runden, dann wird abgerechnet.`:`Mieterhöhung! Jede Miete kostet ab jetzt <b>${mal()}-mal</b> so viel wie am Anfang. Viel Spaß unter der Brücke.`,1)}
+   await dennisFrist();
    const n=1+rnd(6);for(let i=0;i<n;i++){G.gv=(G.gv+1)%N;if(!SIM){geh(schnell?50:170);await z(190)}}}}
  wettenZurueck();const w=[...G.sp].sort((a,b)=>(a.raus?1:0)-(b.raus?1:0)||(b.ra||0)-(a.ra||0)||reich(b)-reich(a));G.rang=w.map(x=>x.id);
  if(!SIM){M.sp++;if(w[0].du){const v=freie();M.sieg++;freie().forEach(k=>v.includes(k)||FRISCH.push(k))}{const d=G.sp.find(p=>p.du);if(d&&!d.raus)M.best=Math.max(M.best||0,reich(d))}scr='ende';w[0].bot?klang('pech'):(klang('tusch'),klang('jubel',1200));merk();save();zeig();await frisch()}

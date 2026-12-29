@@ -22,7 +22,7 @@ function male(){const g=bx,X=p=>(p+(W+.1)/2)*PX,Y=p=>(p+(HO+.1)/2)*PX;g.fillStyl
   const br=q.ecke?.84*PX:(w===0&&!q.ecke&&Math.abs(q.n[0])>.9?TI:q.b)*PX*.86;g.textAlign='center';g.textBaseline='middle';const txt=(t,y,s,c,ff="'Assi Schild'")=>{g.font=`800 ${s*PX}px ${ff},sans-serif`;const m=g.measureText(t).width;if(m>br)g.font=`800 ${s*PX*br/m}px ${ff},sans-serif`;g.fillStyle=c;g.fillText(t,0,y*PX)};
   const bild=(n,y,h)=>{const im=lade(n);if(!im.complete||!im.width)return;let sh=im.height,sw=im.width;if(/^g_/.test(n))sh=im.height*.52;const hh=h*PX,ww=hh*sw/sh,s=Math.min(1,br/ww);g.drawImage(im,0,0,sw,sh,-ww*s/2,y*PX-hh*s/2,ww*s,hh*s)};
   const q0=w===0&&!q.ecke&&Math.abs(q.n[0])>.9;/* quer liegende Felder an den Längsseiten sind niedriger */
-  if(bu){if(q0){txt(f.n,-.2,.25,'#2a120b');txt(o?miete(i)+' €':f.p+' €',.17,.34,o?'#8c1d10':'#2a120b')}else{txt(f.n,-.42,.25,'#2a120b');if(o)txt('Miete',-.06,.2,'#2a120b','Nunito');txt(o?miete(i)+' €':f.p+' €',.27,.34,o?'#8c1d10':'#2a120b')}}
+  if(bu){if(q0){txt(f.n,-.2,.25,'#2a120b');txt(o?(besitz(i).h?0:miete(i))+' €':f.p+' €',.17,.34,o?'#8c1d10':'#2a120b')}else{txt(f.n,-.42,.25,'#2a120b');if(o)txt('Miete',-.06,.2,'#2a120b','Nunito');txt(o?(besitz(i).h?0:miete(i))+' €':f.p+' €',.27,.34,o?'#8c1d10':'#2a120b')}}
   else if(f.t==='br'||f.t==='bu'){g.save();g.translate(0,-.14*PX);if(f.t==='br'){bild('i_br',-.02,.72)}else{bild('i_bus',0,.62)}g.restore();txt(f.n,f.t==='br'?.4:f.t==='bu'?.33:.32,.21,'#2a120b')}
   else if(f.t==='kl'){bild('i_kl',-.14,.72);txt('Es klingelt',.4,.21,'#2a120b')}
   else{bild(f.i,-.12,.6);txt(f.n,.26,.21,'#ffe3a0')}g.restore()});

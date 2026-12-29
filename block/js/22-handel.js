@@ -1,9 +1,9 @@
 /* ===== Bauen, Handeln, Versteigern, Computergegner ===== */
 /* Bauen: nur wenn dir alle Straßen einer Farbe gehören, immer gleichmäßig, Kneipe als Zusatz auf einem Plattenbau, nur eine je Farbe */
-const gruppe=g=>FELDER.map((f,i)=>i).filter(i=>FELDER[i].g===g),kneipe=g=>gruppe(g).find(j=>besitz(j)&&besitz(j).l===6),kannBau=(p,i)=>{const b=besitz(i);if(!b||b.o!==p.id||b.l>5)return false;const g=FELDER[i].g;return satz(p,g)&&(b.l===5?kneipe(g)===undefined:b.l===Math.min(...gruppe(g).map(j=>besitz(j).l)))},
+const gruppe=g=>FELDER.map((f,i)=>i).filter(i=>FELDER[i].g===g),kneipe=g=>gruppe(g).find(j=>besitz(j)&&besitz(j).l===6),kannBau=(p,i)=>{const b=besitz(i);if(!b||b.o!==p.id||b.l>5)return false;const g=FELDER[i].g;if(gruppe(g).some(j=>besitz(j)&&besitz(j).h))return false;return satz(p,g)&&(b.l===5?kneipe(g)===undefined:b.l===Math.min(...gruppe(g).map(j=>besitz(j).l)))},
  bauliste=p=>buden(p).filter(i=>satz(p,FELDER[i].g)&&kannBau(p,i)&&p.geld>=auskost(i));
 /* Handeln: nur unbebaute Straßen */
-const handelbar=(p,q)=>buden(q).filter(i=>!gruppe(FELDER[i].g).some(j=>besitz(j)&&besitz(j).l&&besitz(j).o===q.id)),anteil=(p,i)=>gruppe(FELDER[i].g).filter(j=>besitz(j)&&besitz(j).o===p.id).length,macht=(p,i)=>anteil(p,i)===gruppe(FELDER[i].g).length-1,
+const handelbar=(p,q)=>buden(q).filter(i=>!besitz(i).h&&!gruppe(FELDER[i].g).some(j=>besitz(j)&&besitz(j).l&&besitz(j).o===q.id)),anteil=(p,i)=>gruppe(FELDER[i].g).filter(j=>besitz(j)&&besitz(j).o===p.id).length,macht=(p,i)=>anteil(p,i)===gruppe(FELDER[i].g).length-1,
  schmerz=(q,p,i)=>FELDER[i].p*(1.15+(macht(p,i)?.9:0)+(anteil(q,i)>1?.45:0)+(satz(q,FELDER[i].g)?1.5:0));
 /* Was ist Straße i für q wert? Mehr, wenn sie zu seinen passt, am meisten, wenn sie das Viertel voll macht */
 const nutzen=(q,i)=>{const L=gruppe(FELDER[i].g),a=L.filter(j=>j!==i&&besitz(j)&&besitz(j).o===q.id).length;return FELDER[i].p*(1+.3*a+(a===L.length-1?1.3:0))},
@@ -55,7 +55,7 @@ async function menue(p){for(;;){const B=bauliste(p),H1=da().filter(q=>q!==p).fla
  if(c===1){for(let neu='';;){const L=buden(p).filter(i=>satz(p,FELDER[i].g)),geht=i=>kannBau(p,i)&&p.geld>=auskost(i);if(!L.some(geht)&&!neu)break;const k=await waehl('Was baust du?',(neu?`<b style="color:#23702c">Gebaut: ${neu}.</b> `:'Immer gleichmäßig, nur eine Kneipe pro Farbe. ')+`Du hast noch <b>${eu(p.geld)}</b>.`,L.map(i=>{const l=besitz(i).l,g=FELDER[i].g,kb=kannBau(p,i);return{t:`${FELDER[i].n}: ${AUSBAU[kb?l+1:l]}`,s:kb?`${eu(auskost(i))}, Miete danach ${eu(mieteMit(i))}`:l>5?'fertig ausgebaut':l>4&&kneipe(g)!==undefined?'fertig, die Kneipe steht schon nebenan':'gebaut, jetzt erst die anderen dieser Farbe',c:VIERTEL[g].c,x:!geht(i)}}),'Fertig');if(k<0)break;const i=L[k];geld(p,-auskost(i));besitz(i).l++;zaehl(p,'gebaut');klang('bau');neu=`${FELDER[i].n}, ${AUSBAU[besitz(i).l]}`}zeig()}
  else{const k=await waehl('Welche Straße willst du?','Oben stehen die, die am besten zu deinen passen.',H1.slice(0,12).map(({i,q})=>({t:FELDER[i].n,s:`gehört ${q.n}, Kaufpreis ${eu(FELDER[i].p)}${macht(p,i)?', macht dein Viertel komplett!':''}`,c:VIERTEL[FELDER[i].g].c})));if(k>=0){const{i,q}=H1[k];await handeln(p,q,{gib:[],krieg:[i],n:Math.min(p.geld,Math.round(FELDER[i].p*1.5/5)*5)})}}}}
 const mieteMit=i=>{besitz(i).l++;const m=miete(i);besitz(i).l--;return m};
-async function botPlan(p){const ge=new Set();for(let k=0;k<12;k++){const i=bauliste(p).filter(i=>p.geld-auskost(i)>=90).sort((a,b)=>FELDER[b].p-FELDER[a].p)[0];if(i===undefined)break;geld(p,-auskost(i));besitz(i).l++;ge.add(i)}
+async function botPlan(p){await botDennis(p);const ge=new Set();for(let k=0;k<12;k++){const i=bauliste(p).filter(i=>p.geld-auskost(i)>=90).sort((a,b)=>FELDER[b].p-FELDER[a].p)[0];if(i===undefined)break;geld(p,-auskost(i));besitz(i).l++;ge.add(i)}
  if(ge.size){klang('bau');await sag(p,HB(Math.max(...[...ge].map(i=>besitz(i).l))),`${p.n} baut`,[...ge].map(i=>`${FELDER[i].n}: ${AUSBAU[besitz(i).l]}, ${eu(miete(i))}`).join('. ')+'.')}
  await botHandel(p);await botKrumm(p)}
 /* Computer handelt: bester Tausch oder Kauf, bei dem beide etwas davon haben. Menschen werden nicht dauernd gefragt */

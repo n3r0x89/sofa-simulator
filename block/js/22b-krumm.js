@@ -29,7 +29,7 @@ const mackenBlatt=()=>`<h2 style="font-size:26px">Macken</h2><p>${freie().length
 /* ----- Sabotage: alle 3 Runden einmal, und kein Opfer zweimal kurz hintereinander ----- */
 const SABO={ratten:{n:'Ratten aussetzen',k:40,t:'Eine Straße bringt bis zum Ende der nächsten Runde keine Miete'},abf:{n:'Abführmittel ins Bier',b:1,t:'Das Opfer läuft im nächsten Zug nur den kleineren Würfel'},anz:{n:'Anonyme Anzeige',k:40,t:'Das Ordnungsamt kassiert 15 € für jede Bude, höchstens 120 €'}},PECH=.25;
 const ratten=i=>!!(G.sab&&G.rat&&G.rat[i]>G.r),saboGeht=p=>G.sab&&G.r>1&&!(p.sc>G.r),opfer=p=>da().filter(q=>q!==p&&!(q.sv>G.r)),saboKann=(p,a)=>SABO[a].b?p.bier>=SABO[a].b:p.geld>=SABO[a].k;
-const rattenZiele=p=>opfer(p).flatMap(q=>buden(q)).filter(i=>!ratten(i)).sort((a,b)=>miete(b)-miete(a));
+const rattenZiele=p=>opfer(p).flatMap(q=>buden(q)).filter(i=>!ratten(i)&&!besitz(i).h).sort((a,b)=>miete(b)-miete(a));
 async function sabotage(p,a,q,i){const S=SABO[a],ne=n=>n.du?'dir':n.n,wer=p.du?'Du':p.n;p.sc=G.r+3;q.sv=G.r+2;S.b?p.bier-=S.b:geld(p,-S.k);
  /* Trifft es einen Menschen, muss er es wegtippen */const an=p.bot&&!q.bot?q:p;
  if(glueck(PECH)){const n=Math.min(30,Math.max(0,p.geld));geld(p,-n);geld(q,n);klang('lachen');return sag(an,p.id,'Sabotage geht schief!',`${wer} ${p.du?'wolltest':'wollte'} ${ne(q)} eins auswischen (${S.n}) und ${p.du?'wurdest':'wurde'} erwischt. ${n} € Schmerzensgeld für ${q.du?'dich':q.n}.`)}
@@ -46,12 +46,14 @@ async function wetteAus(a,q){if(!G.wet)return;for(const w of da()){const t=w.wt;
   else if(ziel.raus){w.wt=null;geld(w,t.e)}}}
 const wettenZurueck=()=>{for(const p of da())if(p.wt){p.geld+=p.wt.e;p.wt=null}};
 /* ----- Fenster für Menschen ----- */
-const krummGeht=p=>(G.sab&&G.r>1)||G.wet;
+const krummGeht=p=>(G.sab&&G.r>1)||G.wet||(G.hyp&&buden(p).length>0);
 async function krumm(p){for(;;){const L=[];
   if(G.sab&&G.r>1)for(const a in SABO){const S=SABO[a],w=!saboGeht(p);L.push({a,t:S.n,s:w?`Erst wieder ab Runde ${p.sc}`:`${S.b?'Kostet 1 Bier':'Kostet '+eu(S.k)}. ${S.t}.`,c:'#a3262f',x:w||!saboKann(p,a)||!(a==='ratten'?rattenZiele(p).length:opfer(p).length)})}
   if(G.wet)L.push({a:'wette',t:'Wetten',s:p.wt?'Läuft: '+wettText(p.wt):'Pasch, Zelle oder Pleite: Wen erwischt es?',c:'#e08a1e',x:!!p.wt||p.geld<20});
+  if(G.hyp){const V=gebbar(p),H=verpf(p);if(V.length)L.push({a:'hyp',t:'Geld von Dennis leihen',s:`Halber Kaufpreis bar auf die Hand, dafür zieht er ${LEIH} Runden in eine deiner Straßen ein`,c:'#5a3fa3'});if(H.length)L.push({a:'los',t:'Dennis rausschmeißen',s:H.map(i=>`${FELDER[i].n}: ${eu(loesegeld(i))}, Frist bis Runde ${besitz(i).h-1}`).join('. '),c:'#5a3fa3',x:!H.some(i=>p.geld>=loesegeld(i))})}
   const c=await waehl('Krumme Dinger',G.sab&&G.r>1?'Sabotage klappt in drei von vier Fällen. Sonst zahlst du Schmerzensgeld.':'Alles nicht ganz legal.',L);if(c<0)return;const a=L[c].a;
   if(a==='wette'){if(await wetten(p))return;continue}
+  if(a==='hyp'){await leihen(p);continue}if(a==='los'){await rauswurf(p);continue}
   if(a==='ratten'){const Z=rattenZiele(p).slice(0,10),k=await waehl('Wo sollen die Ratten hin?','Oben stehen die teuersten Straßen.',Z.map(i=>({t:FELDER[i].n,s:`${G.sp.find(q=>q.id===besitz(i).o).n}, Miete ${eu(miete(i))}`,c:VIERTEL[FELDER[i].g].c})));if(k<0)continue;return sabotage(p,a,G.sp.find(q=>q.id===besitz(Z[k]).o),Z[k])}
   const Q=da().filter(q=>q!==p),k=await waehl(SABO[a].n,'Wen soll’s erwischen?',Q.map(q=>({t:q.n,s:q.sv>G.r?`passt gerade auf, erst ab Runde ${q.sv}`:`${eu(q.geld)} bar, ${buden(q).length} Buden`,c:q.c,x:q.sv>G.r})));if(k<0)continue;return sabotage(p,a,Q[k])}}
 async function wetten(p){const A1=['pasch','zelle'];if(da().length>2)A1.push('pleite');const k=await waehl('Worauf wettest du?','Der Einsatz ist erst mal weg. Liegst du richtig, kriegst du ihn mehrfach zurück.',A1.map(a=>({t:{pasch:'Pasch',zelle:'Zelle',pleite:'Pleite'}[a],s:`Wer ${WETTE[a]}?`})));if(k<0)return 0;
