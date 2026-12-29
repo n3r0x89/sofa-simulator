@@ -10,7 +10,7 @@ async function feld(p){const i=p.pos,f=FELDER[i];
  if(f.t==='b')return bude(p,i,f);
  if(f.t==='jc'){geld(p,stuetze(p)+REGEL.stuetzeVoll-REGEL.stuetze);zaehl(p,'amt');klang('muenzen');return sag(p,f.i,'Jobcenter',`Punktlandung! Volle Stütze: ${eu(stuetze(p)+REGEL.stuetzeVoll-REGEL.stuetze)}. Fürs Nichtstun, du Künstler.`)}
  if(f.t==='kl'){const k=ziehe('kl',KLINGEL);const c=await frage(p,k.w,'Es klingelt','„'+k.t+'“',k.a.map((a,j)=>({t:a[0],k:j?'d':'',b:Math.random()+(j?0:p.geld>60?.4:-.3)})),{karte:'kl',neu:1});const t=k.a[c][1](p,H);await sag(p,k.w,'Es klingelt',t,{karte:'kl'});return kasse(p)}
- if(f.t==='br'){const k=ziehe('br',BRIEF);await sag(p,'br_'+BRIEF.indexOf(k),'Briefkasten',k.t,{karte:'br',neu:1});const v=p.pos;await k.f(p,H);await kasse(p);if(k.z&&!p.raus&&p.pos!==v){await z(300);if(FELDER[p.pos].t!=='br')await feld(p)}return}
+ if(f.t==='br'){const k=ziehe('br',BRIEF);await sag(p,brBild(BRIEF.indexOf(k)),'Briefkasten',k.t,{karte:'br',neu:1});const v=p.pos;await k.f(p,H);await kasse(p);if(k.z&&!p.raus&&p.pos!==v){await z(300);if(FELDER[p.pos].t!=='br')await feld(p)}return}
  if(f.t==='bu'){const ziel=FELDER.findIndex((x,j)=>x.t==='bu'&&j!==i),c=await frage(p,'e_4','Linie 13',`Schwarzfahren bis zur anderen Haltestelle? Bei jeder dritten Fahrt wird kontrolliert, das kostet ${eu(40)}.${ziel<i?' Du kommst am Jobcenter vorbei.':''}`,[{t:'Einsteigen',b:ziel<i?.8:.3},{t:'Laufen ist gesund',k:'d',b:.5}]);if(c)return;klang('bus');if(ziel<i){geld(p,stuetze(p));zaehl(p,'amt')}await H.gehe(p,ziel);if(glueck(1/3)){klang('sirene');await sag(p,'g_polizei_0','Fahrkartenkontrolle!','Du behauptest, du bist ein Kind. Mit Vollbart. −40 €.');return zahl(p,40)}return sag(p,'e_4','Angekommen!','Keiner hat kontrolliert. Dafür saß jemand auf deinem Schoß.')}
  if(f.t==='sp'){klang('spaeti');if(p.bier>=bierMax(p))return sag(p,f.i,'Späti',`Du hast schon ${['','','zwei','drei','vier'][p.bier]} Bier. Mehr Arme hast du nicht.`);
   const m=Math.min(bierMax(p)-p.bier,2),o=[];for(let n=1;n<=m;n++)o.push({t:n+' Bier',s:eu(n*REGEL.bier),b:p.geld>120?n:0,x:p.geld<n*REGEL.bier});o.push({t:'Nix',k:'d',b:.5});
@@ -33,7 +33,7 @@ async function bude(p,i,f){const b=besitz(i);
  if(!p.bot)await tipp('flucht');
  /* Abhauen: 60 %, bei jedem weiteren Versuch beim selben Vermieter 15 % schlechter. Wer zahlt, beruhigt ihn. Ein Bier bringt 20 % */
  p.fl=p.fl||{};const oft=p.fl[o.id]||0,ch=fluchtChance(oft)+(mk(p,'sprint')?.1:0),cb=Math.min(.95,ch+REGEL.fluchtBier),pz=x=>Math.round(x*100)+' %',arm=m>p.geld;
- const op=[{t:'Zahlen',s:eu(m),b:.5},{t:'Abhauen',s:`${pz(ch)}, sonst ${eu(m*2)}`,k:'r',b:arm?(ch>=.4?.9:Math.random()):Math.random()*(ch>.5?.68:ch>.4?.54:.3)}];
+ const op=[{t:'Zahlen',s:eu(m)+(arm&&gebbar(p).length?', auch mit Straßen':''),b:.5},{t:'Abhauen',s:`${pz(ch)}, sonst ${eu(m*2)}`,k:'r',b:arm?(ch>=.4?.9:Math.random()):Math.random()*(ch>.5?.68:ch>.4?.54:.3)}];
  if(p.bier)op.push({t:'Bier + abhauen',s:`${pz(cb)}, sonst ${eu(m*2)}`,k:'r',b:arm?.95:m>=60&&cb>=.6?Math.random()*.72:0});
  const c=await frage(p,o.id,`Miete für ${f.n}`,`${name(o)}: „${pick(oft?SPRUCH.wach:SPRUCH.miete)}“`+(oft&&!p.bot?` ${oft>1?'Er lauert schon an der Tür.':'Er passt jetzt auf.'}`.replace('Er',FRAU.includes(o.id)?'Sie':'Er'):''),op);
  if(!c){p.fl[o.id]=0;zaehl(o,'kassiert');return zahl(p,m,o)}

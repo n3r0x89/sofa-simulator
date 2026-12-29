@@ -18,8 +18,8 @@ function geld(p,n){if(!n)return;p.geld+=n;flieg(p,n)}
 const H={glueck,geld,bier:(p,n)=>{p.bier=Math.min(bierMax(p),p.bier+n)},anderer:(p,n)=>{const o=pick(da().filter(x=>x!==p));if(o)geld(o,-Math.min(-n,Math.max(0,o.geld)))},klau:(p,n)=>{const o=da().filter(x=>x!==p).sort((a,b)=>b.geld-a.geld||Math.random()-.5)[0];if(o){n=Math.min(n,Math.max(0,o.geld));geld(o,-n);geld(p,n)}},
  alle(p,n){for(const o of da().filter(x=>x!==p)){const b=n>0?Math.min(n,Math.max(0,o.geld)):n;geld(o,-b);geld(p,b)}},
  async gehe(p,i,rueck){while(p.pos!==i){p.pos=(p.pos+(rueck?N-1:1))%N;if(!SIM){geh(schnell?40:110);await z(130)}}}};
-/* Schulden: erst Buden zum halben Preis verkaufen, sonst raus */
-async function kasse(p,an){if(p.geld>=0)return;const vk=[],an2=mk(p,'hehl')?.8:.5;
+/* Schulden: erst mit Straßen bezahlen oder selbst aussuchen (22c), dann Notverkauf zum halben Preis, sonst raus */
+async function kasse(p,an){if(p.geld>=0)return;const vk=[],an2=mk(p,'hehl')?.8:.5;if(buden(p).length)await begleichen(p,an,an2);if(p.geld>=0)return;
  for(const i of buden(p).sort((a,b)=>besitz(b).l-besitz(a).l))while(p.geld<0&&besitz(i).l>0){p.geld+=Math.round(aus0(i)*an2/5)*5;vk.push(AUSBAU[besitz(i).l]+' '+FELDER[i].n);besitz(i).l--}
  for(const i of buden(p).sort((a,b)=>wert(a)-wert(b))){if(p.geld>=0)break;const w=Math.round(wert(i)*an2/5)*5;p.geld+=w;delete G.bes[i];vk.push(FELDER[i].n)}
  if(p.geld<0){if(an)an.geld=Math.max(0,an.geld+p.geld);p.raus=true;p.ra=G.ra=(G.ra||0)+1;p.geld=0;klang('kaputt');klang('heulen',500);await sag(p,'e_0','Pleite!',(p.du?'Du bist':p.n+' ist')+' raus und schläft ab jetzt unter der Brücke.'.replace('schläft',p.du?'schläfst':'schläft'));if(an)zaehl(an,'pleite');await wetteAus('pleite',p);return}

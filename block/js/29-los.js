@@ -7,4 +7,4 @@ addEventListener('resize',()=>{if(scr==='brett')brett()});
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){M={...M,...d.M};G=d.G&&d.G.v===4?d.G:null;merk()}}catch(e){}
 zeig();
 /* Bilder im Hintergrund vorladen, damit Karten und Ereignisse sofort da sind */
-setTimeout(async()=>{const L=['k_kl','k_br','kf_kl','kf_br','kf_st','klammer','stempel','leder',...[0,1,2,3,4,5,6,7].map(n=>'v_'+n),...[0,1,2,3,4,5].map(n=>'e_'+n),...KLINGEL.map(k=>k.w),...BRIEF.map((_,n)=>'br_'+n),'g_moni_0','g_moni_1','g_moni_2','g_moni_3','g_gericht_3'];for(const n of L)await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/'+n+'.webp'})},1500);
+setTimeout(async()=>{const L=['k_kl','k_br','kf_kl','kf_br','kf_st','klammer','stempel','leder',...[0,1,2,3,4,5,6,7].map(n=>'v_'+n),...[0,1,2,3,4,5].map(n=>'e_'+n),...KLINGEL.map(k=>k.w),...BRIEF.map((_,n)=>brBild(n)),'g_moni_0','g_moni_1','g_moni_2','g_moni_3','g_gericht_3'];for(const n of L)await new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src='img/'+n+'.webp'})},1500);
