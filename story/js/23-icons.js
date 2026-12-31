@@ -1,0 +1,13 @@
+// ================= EIGENE ICONS STATT EMOJIS =================
+// Jedes Emoji aus der Liste wird in Menüs, Knöpfen, Karten und Hinweisen durch ein eigenes Bild ersetzt.
+// Neues Icon: Bild nach sprites/ legen und hier eintragen. Chat-Nachrichten behalten ihre Emojis, das gehört dort so.
+const EM={'🔥':'ico_fuggi','🏆':'ico_rank','💾':'ico_save','👫':'ico_sex','🍺':'ico_b','🐗':'ico_k','🍷':'ico_g','🥔':'ico_d','🎯':'ico_quest','😈':'ico_prank','🛒':'ico_shop','🛍':'ico_shop','🥨':'ico_snack','🛏':'ico_sleep','🚿':'ico_wash','📖':'ico_diary','☰':'ico_menu',
+ '🚔':'ic_e_knast','🚨':'ic_e_knast','👮':'ic_e_knast','💔':'ic_e_ex','👑':'ic_e_koenig','🧸':'ic_e_mutti','🌉':'ic_e_bruecke','🏠':'ic_e_gerettet','🏚':'ic_e_gerettet','⏰':'ic_kal','🔜':'ic_kal','✅':'ic_task','🧾':'ic_miete',
+ '🦝':'em_waschbaer','🎄':'em_baum','📺':'em_tv','📱':'em_handy','📲':'em_handy','🚬':'em_kippen','📬':'em_brief','🐱':'em_katze','🐾':'em_katze','🐦':'em_taube','💩':'em_kacke','🥇':'em_gold','🥈':'em_silber','🥉':'em_bronze','🏅':'em_gold','🧊':'em_kuehl','📕':'em_katalog','🧺':'em_korb','🎮':'em_zocken','🍾':'em_sekt','🥂':'em_sekt','💰':'em_geld','💸':'em_geld','💶':'em_geld','🖼':'em_poster','📒':'em_buch','🎟':'em_los','🍮':'em_schoko','👺':'em_kobold','🚚':'em_rudi','🔮':'em_astro','🛋':'em_kissen',
+ '♈':'em_z0','♉':'em_z1','♊':'em_z2','♋':'em_z3','♌':'em_z4','♍':'em_z5','♎':'em_z6','♏':'em_z7','♐':'em_z8','♑':'em_z9','♒':'em_z10','♓':'em_z11'};
+const EM_RE=new RegExp('('+Object.keys(EM).join('|')+')\\uFE0F?','gu'),EM_NICHT='script,style,textarea,input,select,#slr,[data-emoji],[style*="14px 14px"]';
+{const st=document.createElement('style');st.textContent='.em{width:1.6em;height:1.6em;object-fit:contain;vertical-align:-.36em;pointer-events:none;display:inline-block}h2 .em{width:1.3em;height:1.3em;vertical-align:-.28em}';document.head.appendChild(st)}
+function emTausch(n){if(n.nodeType===3){const t=n.data;EM_RE.lastIndex=0;if(!EM_RE.test(t)||!n.parentElement||n.parentElement.closest(EM_NICHT))return;
+  const f=document.createDocumentFragment();let i=0;t.replace(EM_RE,(m,e,p)=>{if(p>i)f.append(t.slice(i,p));const b=new Image();b.className='em';b.alt='';b.src='sprites/'+EM[e]+'.webp?v='+APPVER;b.onerror=()=>b.replaceWith(document.createTextNode(m));f.append(b);i=p+m.length});if(i<t.length)f.append(t.slice(i));n.replaceWith(f)}
+ else if(n.nodeType===1&&!n.matches(EM_NICHT)){const w=document.createTreeWalker(n,4),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(emTausch)}}
+try{emTausch(document.body);new MutationObserver(L=>{for(const m of L)for(const n of m.addedNodes)emTausch(n)}).observe(document.body,{childList:true,subtree:true})}catch(e){}

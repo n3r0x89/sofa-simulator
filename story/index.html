@@ -6,9 +6,9 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Assi Sim">
 <meta name="theme-color" content="#1c1410">
 <title>Assi Simulator STORY</title><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css?v=208">
+<link rel="stylesheet" href="style.css?v=209">
 </head>
-<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 208</div>
+<body><div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:99999;background:#d33;color:#fff;font:900 11px Nunito,sans-serif;padding:2px 10px;border-radius:0 0 8px 8px;pointer-events:none;letter-spacing:1px">STORY-TEST 209</div>
 <div id="app">
   <div class="hud" id="hud1">
     <div class="lvl" id="lvl">Lv 1</div>
@@ -45,7 +45,7 @@
 </div>
 <script>
 // Das Spiel steckt in den Dateien unter js/. Sie werden zusammen geladen und wie ein einziges Programm gestartet.
-(function(){const V=208,F=['01-kern.js', '02-grafik.js', '03-aktionen.js', '04-besucher.js', '05-menues.js', '06-minispiele.js', '07-erweiterungen.js', '08-gaeste.js', '09-tutorial.js', '10-frau.js', '11-fuggi.js', '12-getraenke-essen.js', '13-bude.js', '14-kneipe.js', '15-horoskop.js', '16-story.js', '17-extras.js', '18-waschbaer.js', '19-reparaturen.js', '21-stammtisch.js', '22-assiblock.js', '20-start.js'];
+(function(){const V=209,F=['01-kern.js', '02-grafik.js', '03-aktionen.js', '04-besucher.js', '05-menues.js', '06-minispiele.js', '07-erweiterungen.js', '08-gaeste.js', '09-tutorial.js', '10-frau.js', '11-fuggi.js', '12-getraenke-essen.js', '13-bude.js', '14-kneipe.js', '15-horoskop.js', '16-story.js', '17-extras.js', '18-waschbaer.js', '19-reparaturen.js', '21-stammtisch.js', '22-assiblock.js', '23-icons.js', '20-start.js'];
  const fail=()=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#1c1410;color:#f4e3c1;font:700 17px Nunito,sans-serif;text-align:center;padding:24px';d.innerHTML='Das Spiel konnte nicht geladen werden.<br>Hast du gerade kein Netz?<button style="font:900 17px Nunito,sans-serif;padding:10px 22px;border-radius:12px;border:0;background:#e0a526;color:#1c1410">Nochmal versuchen</button>';d.querySelector('button').onclick=()=>location.reload();document.body.appendChild(d)};
  Promise.all(F.map(f=>fetch('js/'+f+'?v='+V).then(r=>{if(!r.ok)throw new Error(f);return r.text()}))).then(t=>{const s=document.createElement('script');s.textContent='{\n'+t.join('\n')+'\n}\n//# sourceURL=assi-spiel.js';document.body.appendChild(s)}).catch(fail)})();
 </script>
