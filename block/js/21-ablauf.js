@@ -30,7 +30,8 @@ async function spiel(){const l=++lauf;try{
 async function zug(p){if(!SIM&&B3.ok)B3.nah(null);if(mk(p,'pfand'))geld(p,10);if(p.zelle){if(!await zelle(p))return}else if(p.bot)await botPlan(p);for(let n=1;;n++){
   if(!await wurfZug(p,n)||p.raus||p.zelle||G.w[0]!==G.w[1])return;if(da().length<2)return;
   if(!SIM&&B3.ok)B3.nah(null);await sag(p,p.id,'Pasch!',`Zweimal die ${G.w[0]}. ${p.du?'Du darfst':p.n+' darf'} nochmal ran${n===2?'. Noch ein Pasch, und die Polizei wird misstrauisch':''}.`)}}
-async function wuerfeln(p){G.w=[1+rnd(6),1+rnd(6)];if(!SIM)await roll();if(G.w[0]===G.w[1])await wetteAus('pasch',p)}
+/* Nie zweimal hintereinander dieselbe Summe bei einem Spieler, sonst wirkt es eintönig. In der Zelle zählt nur der Pasch, da bleibt es reiner Zufall */
+async function wuerfeln(p){do G.w=[1+rnd(6),1+rnd(6)];while(!p.zelle&&G.w[0]+G.w[1]===p.ls);p.ls=G.w[0]+G.w[1];if(!SIM)await roll();if(G.w[0]===G.w[1])await wetteAus('pasch',p)}
 async function wurfZug(p,n){
  for(let erst=1;;erst=0){G.zl=[];if(!SIM&&zuschau(p)){pan={bild:p.id,titel:p.n+' ist dran',text:'würfelt …',o:[]}}if(!p.bot&&erst&&n===1)await menue(p);else if(!p.bot&&erst)await frage(p,p.id,'Nochmal!','Pasch ist Pasch. Schüttel den Becher!',[{t:'Würfeln'}]);await wuerfeln(p);
   if(n===3&&erst&&G.w[0]===G.w[1]){klang('sirene');await sag(p,'g_polizei_0','Dritter Pasch!','Das glaubt dir keiner. Die Würfel sind gezinkt, ab in die Zelle.');await inZelle(p);return false}

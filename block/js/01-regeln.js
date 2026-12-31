@@ -8,7 +8,7 @@ const BAUTEXT=['','Runtergekommene Mietwohnung: Schimmel an drei von vier Wände
 const FELDER=[
  {t:'jc',n:'Jobcenter',i:'g_jobcenter_0',h:'amt'},
  {t:'b',g:0,n:'Kippenweg',p:50},
- {t:'br',n:'Briefkasten',i:'brief'},
+ {t:'wp',n:'Wildpinkeln',i:'f_pipi'},
  {t:'b',g:0,n:'Pfandgasse',p:50},
  {t:'kl',n:'Es klingelt',i:'klingel'},
  {t:'sp',n:'Späti',i:'ico_shop',h:'spaeti'},
@@ -23,13 +23,13 @@ const FELDER=[
  {t:'b',g:2,n:'Fusselgasse',p:120},
  {t:'kn',n:'Kneipe',i:'g_moni_0',h:'kneipe'},
  {t:'b',g:3,n:'Schimmelweg',p:140},
- {t:'kl',n:'Es klingelt',i:'klingel'},
+ {t:'dx',n:'Dixi-Klo',i:'f_dixi'},
  {t:'b',g:3,n:'Stinkgasse',p:140},
  {t:'b',g:3,n:'Muffplatz',p:150},
  {t:'fu',n:'Fuggi-Date',i:'ico_fuggi',h:'platteB'},
  {t:'b',g:4,n:'Promilleweg',p:170},
  {t:'b',g:4,n:'Korngasse',p:170},
- {t:'br',n:'Briefkasten',i:'brief'},
+ {t:'kl',n:'Es klingelt',i:'klingel'},
  {t:'b',g:4,n:'Kotzbogen',p:180},
  {t:'sp',n:'Späti',i:'ico_shop',h:'spaeti'},
  {t:'b',g:5,n:'Strapsgasse',p:200},
@@ -39,13 +39,13 @@ const FELDER=[
  {t:'po',n:'Polizei',i:'g_polizei_0',h:'wache'},
  {t:'b',g:6,n:'Würfelweg',p:240},
  {t:'b',g:6,n:'Pokerplatz',p:240},
- {t:'kl',n:'Es klingelt',i:'klingel'},
+ {t:'br',n:'Briefkasten',i:'brief'},
  {t:'b',g:6,n:'Jackpotring',p:260},
  {t:'sm',n:'Sperrmüll',i:'trash',h:'platteC'},
  {t:'b',g:7,n:'Solariumweg',p:300},
- {t:'br',n:'Briefkasten',i:'brief'},
+ {t:'gz',n:'GEZ',i:'f_gez'},
  {t:'b',g:7,n:'Schuldenberg',p:350},
- {t:'kl',n:'Es klingelt',i:'klingel'}];
+ {t:'sl',n:'Schlägerei',i:'f_faust'}];
 const LEUTE={guenther:'Günther',chantale:'Chantale',uwe:'Uwe',kevin:'Kevin',kowalski:'Kowalski',mandy:'Mandy',horst:'Horst',erwin:'Erwin',ruediger:'Rüdiger',cindy:'Cindy',toni:'Toni',jessica:'Jessica'};
 const FARBEN=['#ffc02e','#4fb3e8','#ff6f91','#7ddb6b'];
 /* Würfelaugen und der laufende Spielstand */
