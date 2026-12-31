@@ -1,7 +1,7 @@
 /* ===== Online mit Freunden: Räume mit Code =====
    Jedes Handy rechnet dieselbe Partie mit derselben Zufallsfolge. Über den Server laufen nur die Entscheidungen, eine nach der anderen.
    Wer rausfliegt, holt sie nach und ist wieder drin. Solange spielt der Computer für ihn */
-const ONV=4,ON_API=location.hostname==='localhost'?location.origin+'/block':'https://assi-rangliste.wtgames89.workers.dev/block',ON_ZEIT=90,AUTO=-2;
+const ONV=5,ON_API=location.hostname==='localhost'?location.origin+'/block':'https://assi-rangliste.wtgames89.workers.dev/block',ON_ZEIT=90,AUTO=-2;
 let ON=null,onCode='',onMeld='',onBusy=0;/* ON: {c Raumcode, ver, st, cfg, sp, ich, log, i nächste Entscheidung} */
 const onGeht=()=>/(^|\.)assi-simulator\.de$|^localhost$/.test(location.hostname),onSauber=n=>String(n||'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,12);
 const ON_FEHLER={'not found':'Der Online-Server ist noch nicht eingeschaltet.',raum:'Den Raum gibt’s nicht (mehr). Code nochmal prüfen.',figur:'Die Figur hat schon jemand. Nimm eine andere.',platz:'Der Raum ist voll.',laeuft:'Da läuft schon eine Partie ohne dich.',name:'Du brauchst einen Namen.',allein:'Allein macht’s keinen Spaß. Warte auf einen Freund.',voll:'Gerade sind zu viele Räume offen. Versuch’s später.',chef:'Das darf nur, wer den Raum aufgemacht hat.',fremd:'Du bist nicht mehr in diesem Raum.',netz:'Keine Verbindung zum Server. Hast du Internet?',alt:'Ihr habt verschiedene Fassungen vom Spiel. Ladet alle die Seite neu.'};
