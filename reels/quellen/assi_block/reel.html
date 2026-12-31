@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(AssiSchild.woff2)}@font-face{font-family:K;src:url(AssiSchildKaputt.woff2)}@font-face{font-family:N;src:url(nunito.woff);font-weight:200 1000}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#1f0a08;position:relative}
+#w,#w img{position:absolute;left:0;top:0;width:1080px;height:1920px}#w{transform-origin:50% 50%}
+#sh{position:absolute;inset:0;background:linear-gradient(#0008,#0000 32%,#0000 72%,#0007)}
+#l{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;z-index:5}
+#l b{font:400 88px/1.08 L;background:#ffc02e;color:#23130c;border:8px solid #23130c;border-radius:28px;padding:20px 40px;box-shadow:0 12px 0 #0007;text-align:center;max-width:960px}
+#l.rot b{background:#e8402c;color:#fff6e0;font-size:112px}
+#l i{font:900 50px/1.2 N;font-style:normal;background:#fff6e0;color:#23130c;border:7px solid #23130c;border-radius:22px;padding:12px 32px;margin-top:-10px}
+#t{position:absolute;left:0;right:0;top:250px;text-align:center;font:400 215px/.92 K;color:#ffc02e;-webkit-text-stroke:20px #23130c;paint-order:stroke fill;z-index:6;filter:drop-shadow(0 14px 0 #0007)}#t small{display:block;font:900 58px/1.2 N;color:#fff6e0;-webkit-text-stroke:12px #23130c;margin-top:20px}
+#p{position:absolute;left:0;right:0;top:1130px;text-align:center;font:400 210px/1 L;color:#7be05a;-webkit-text-stroke:18px #23130c;paint-order:stroke fill;z-index:6}
+#e{position:absolute;inset:0;z-index:7;text-align:center;color:#fff6e0;display:none;background:#1f0a08}#e .bg{position:absolute;inset:-20px;background:linear-gradient(#0009,#0003 45%,#000b),url(theke.webp) center/cover}
+#e h1{position:relative;font:400 225px/.9 K;color:#ffc02e;-webkit-text-stroke:20px #23130c;paint-order:stroke fill;margin-top:200px;filter:drop-shadow(0 14px 0 #0008)}#e p{position:relative;font:900 58px/1.2 N;margin-top:26px;text-shadow:0 4px 12px #000,0 0 8px #000}
+#e u{text-decoration:none;font:400 80px/1 L;background:#ffc02e;color:#23130c;border:8px solid #23130c;border-radius:30px;padding:26px 44px;position:absolute;left:50%;top:845px;white-space:nowrap;z-index:3}#e s{text-decoration:none;font:900 46px N;position:absolute;left:0;right:0;top:1005px;text-shadow:0 3px 9px #000,0 0 6px #000;z-index:3}
+#e img{position:absolute;bottom:0}
+</style><div id="w"></div><div id="sh"></div><div id="l"></div><div id="t">ASSI-<br>BLOCK<small>Das neue Brettspiel</small></div><div id="p"></div>
+<div id="e"><div class="bg"></div><h1>ASSI-<br>BLOCK</h1><p>Jetzt im Assi Simulator</p><u>assi-simulator.de</u><s>Kostenlos im Browser · ab 16</s><img src="p_chantale.webp" height="760" id="e1"><img src="p_ruediger.webp" height="760" id="e2"><img src="p_guenther.webp" height="930" id="e3"></div>
+<script>
+const Q=n=>document.getElementById(n),w=Q('w'),l=Q('l'),bo=x=>x<=0?0:x>=1?1:1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+const N={a:60,b:60,c:48,d:54,e:48,f:48},I={};for(const k in N)for(let i=0;i<N[k];i++){const n=k+String(i).padStart(3,'0');I[n]=new Image();I[n].src=n+'.jpg'}for(const n of['u1','u2','u3']){I[n]=new Image();I[n].src=n+'.png'}
+for(const n in I){I[n].style.display='none';w.append(I[n])}
+window.S=[[0,2,'a',0,230,'Miete: 3.500 €','Du hast noch 12 €.','rot'],[2,3.8,'u1',0,1245,'Zahlen oder abhauen?'],[3.8,5.8,'b',1],[5.8,7.4,'c',0,230,'Würfeln.'],[7.4,8.9,'u2',0,205,'Buden kaufen.'],[8.9,10.7,'d',2,230,'Miete kassieren.'],[10.7,12.3,'e',0,230,'Dem Nachbarn Ratten','ins Haus setzen'],[12.3,13.9,'f',0,230,'Pleite?','Dennis leiht dir was. Und zieht ein.'],[13.9,15.5,'u3',0,1370,'Online mit Freunden.'],[15.5,19.2,'end']];
+let ja='',la='';
+window.R=t=>{const s=S.find(x=>t>=x[0]&&t<x[1])||S.at(-1),q=t-s[0],k=s[2],n=N[k]?k+String(Math.min(N[k]-1,Math.floor(q*30))).padStart(3,'0'):k;
+ if(n!==ja){I[ja]&&(I[ja].style.display='none');I[n]&&(I[n].style.display='');ja=n}
+ Q('e').style.display=k==='end'?'block':'none';Q('t').style.display=s[3]===1?'':'none';Q('t').style.transform=`scale(${bo((q-.15)/.3)})`;
+ const h=s[5]?`<b>${s[5]}</b>${s[6]?`<i>${s[6]}</i>`:''}`:'';if(h!==la){l.innerHTML=h;la=h}l.className=s[7]||'';l.style.top=(s[4]||0)+'px';l.style.transform=`scale(${t<.2?.85+.15*bo(t/.2):bo(q/.2)})`;
+ let z=1,o='50% 50%',x=0;if(k==='u1'){z=1+.035*q;o='50% 90%'}if(k==='u2'||k==='u3')z=1+.02*q;if(k==='a'&&q<.35)x=Math.sin(t*95)*14*(1-q/.35);if((k==='e'||k==='f')&&q<.25)x=Math.sin(t*95)*12*(1-q/.25);
+ w.style.transformOrigin=o;w.style.transform=`translateX(${x}px) scale(${z+(x?.03:0)})`;Q('sh').style.display=N[k]?'':'none';
+ Q('p').textContent=s[3]===2&&q>.45?'+'+Math.round(400*Math.min(1,(q-.45)/.6))+' €':'';Q('p').style.transform=`scale(${bo((q-.45)/.25)})`;
+ if(k==='end'){Q('e').children[1].style.transform=`scale(${bo(q/.3)})`;Q('e').children[3].style.transform=`translateX(-50%) scale(${bo((q-.4)/.3)*(1+Math.sin(q*6)*.015)})`;[['e1',-20,.15,-1],['e2',600,.25,1],['e3',240,0,0]].forEach(([i,X,d,r])=>{const m=Q(i);m.style.left=X+'px';m.style.transform=`translateY(${(1-bo((q-d)/.35))*900+30}px) rotate(${r*3+Math.sin(q*5+r)*1.5}deg)`})}}
+</script>
