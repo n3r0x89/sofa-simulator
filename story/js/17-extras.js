@@ -64,7 +64,7 @@ EVENTS.unshift({id:'sil_party',prio:1,c:()=>S.started&&silIn(31,31)&&!sil().part
   {t:'Allein auf dem Sofa',f:()=>{s.party='sofa';save();return{say:'Du, das Sofa und „Dinner for One“. Same procedure as every year.',fx:fx({bo:-10})}}},
   {t:'Party bei Moni (10 €)',f:()=>{if(S.money<10){s.party='sofa';save();return{say:'Keine 10 € für den Eintritt. Moni winkt dir durchs Fenster zu. Mit dem Mittelfinger.'}}S.money-=10;s.party='kneipe';save();albAdd('k_moni');return{say:'Kneipenparty! Rüdiger tanzt auf dem Tresen, Erwin knutscht den Automaten, Moni schenkt Kurze aus.',fx:fx({bo:-30,xp:20,prom:.4})}}},
   {t:'Hausparty bei den Nachbarn',f:()=>{s.party='haus';save();return{say:'Bowle mit Dosenobst, Fondue und Bleigießen. Deins sieht aus wie ein Bierkasten. Sehr passend.',fx:fx({bo:-20,xp:15,hu:-20})}}}])}});
-EVENTS.unshift({id:'sil_mitternacht',prio:1,c:()=>S.started&&silIn(31,31)&&sil().party&&!sil().boom&&S.hour>=23,run:()=>{const s=sil();s.boom=1;save();
+EVENTS.unshift({id:'sil_mitternacht',prio:1,c:()=>false/* startet unten nach der echten Uhr, nicht nach der Spieluhr */,run:()=>{const s=sil();s.boom=1;save();
  const big=s.boller===1,ok=Math.random()<.75;showFireworks(big?1:.5);snd('ring');
  setTimeout(()=>{let txt,o={};
   if(big&&ok){txt='3 … 2 … 1 … FROHES NEUES! Deine Polenböller verwandeln die Straße in ein Kriegsgebiet. Das ganze Viertel jubelt. Brandts Pudel nicht.';o={xp:40,bo:-30};albAdd('s_silvester');if(s.prom||s.provo)s.broke=1}
@@ -72,7 +72,7 @@ EVENTS.unshift({id:'sil_mitternacht',prio:1,c:()=>S.started&&silIn(31,31)&&sil()
   else if(s.boller){txt='3 … 2 … 1 … Frohes Neues! Du schwenkst deine Wunderkerze und fühlst dich wie acht. Schön war’s.';o={xp:15,bo:-15}}
   else txt='3 … 2 … 1 … Frohes Neues! Du schaust das Feuerwerk der anderen durchs dreckige Fenster an. Prost, du Sparfuchs.',o={xp:10};
   CUR_EV='sil';showCard('🎆 Mitternacht!',txt,[{t:'Prost Neujahr! 🍾',f:()=>({fx:fx(o),say:'Willkommen in '+(s.y+1)+'. Gleiche Bude, gleiches Sofa, neuer Kater.'})}])},2600)}});
-EVENTS.unshift({id:'sil_neujahr',prio:1,c:()=>S.started&&silIn(32,33)&&!sil().nj&&S.hour>=8,run:()=>{const s=sil();s.nj=1;save();
+EVENTS.unshift({id:'sil_neujahr',prio:1,c:()=>S.started&&silIn(32,33)&&!sil().nj&&S.nyGreet===exDay().y&&S.hour>=8,run:()=>{const s=sil();s.nj=1;save();
  showCard('🥴 Neujahr','Dein Kopf brummt wie ein Kühlschrank aus den 80ern. Zeit für einen guten Vorsatz?',[
   {t:'Weniger saufen',f:()=>{s.vors='saufen';albAdd('s_neujahr');return{say:'Hält bis Mittag. Aber hey: Bis Ende Januar gibt’s 10 % mehr XP, solange du nüchtern bist.'}}},
   {t:'Mehr Kohle machen',f:()=>{s.vors='geld';albAdd('s_neujahr');return{say:'Der Plan steht! Bis Ende Januar bringen ehrliche Jobs 10 % mehr.'}}},
@@ -88,7 +88,8 @@ function showFireworks(power){try{const st=document.getElementById('stage');cons
  let next=0;const fr=now=>{const el=now-t0;if(el>next&&el<4500*power+1500){burst();next=el+(power>=1?220:600)}g.fillStyle='rgba(0,0,0,.18)';g.globalCompositeOperation='destination-out';g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='lighter';
   for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.98;p.l-=.012;if(p.l>0){g.fillStyle=p.c;g.globalAlpha=p.l;g.fillRect(p.x,p.y,2.5,2.5)}}g.globalAlpha=1;
   if(el<7000)requestAnimationFrame(fr);else c.remove()};requestAnimationFrame(fr)}catch(e){}}
-// ---------- Neujahrsgruß (1. bis 14. Januar, einmal pro Spieler) ----------
+// ---------- Neujahrsgruß (echte Uhr: ab 1. Januar 00:01 bis 14. Januar, einmal pro Spieler). Wer Silvester gefeiert hat, kriegt die Mitternachtsszene ----------
 const NY_LINES=['Gute Vorsätze sind sinnlos. Du bleibst genau so assi wie letztes Jahr.','Neues Jahr, gleiches Sofa, gleicher Gestank. Prost, du Versager!','365 neue Tage, um alles genauso zu versauen wie letztes Jahr. Du schaffst das!','Dein Vorsatz fürs neue Jahr: nix ändern. Wenigstens das kriegst du hin.','Das Fitnessstudio hat angerufen und gefragt, ob du dieses Jahr kommst. Dann haben sie gelacht.','Neues Jahr, neues Glück. Für alle anderen. Du kriegst den Rest.'];
-setInterval(()=>{try{const d=exDay();if(d.m!==0||d.d>14||!exIdle()||S.nyGreet===d.y)return;S.nyGreet=d.y;save();showFireworks(.6);snd('ring');
+setInterval(()=>{try{const d=exDay();if(d.m!==0||d.d>14||!exIdle()||S.nyGreet===d.y)return;const u=new Date();if(d.d===1&&!u.getHours()&&u.getMinutes()<1)return;S.nyGreet=d.y;save();
+ if(silIn(32,32)&&sil().party&&!sil().boom){CUR_EV='sil_mitternacht';EVENTS.find(e=>e.id==='sil_mitternacht').run();return}showFireworks(.6);snd('ring');
  setTimeout(()=>{CUR_EV='neujahr';showCard('🎆 Frohes neues Jahr '+d.y+'!',pick(NY_LINES),[{t:'Prost Neujahr! 🍾',f:()=>({say:'Auf ein neues Jahr voller Bier, Pfand und schlechter Entscheidungen.',fx:fx({xp:10})})},{t:'Danke für nix',f:()=>({say:'Gern geschehen. Wir sehen uns nächstes Silvester. Gleicher Platz, gleiches Elend.'})}])},1800)}catch(e){}},3000);

@@ -16,3 +16,4 @@ if __name__=='__main__':
         src=V+s+'.webp'
         if not os.path.exists(src):print('fehlt',s);continue
         icon(src,f'{R}/story/sprites/em_{k}.webp',{'waschbaer':.6,'kobold':.5,'paket':.5,'rudi':.45,'pizza':.5}.get(k,0))
+    for k,n in (('mann','guenther'),('frau','chantale')):icon(f'{R}/block/img/{n}.webp',f'{R}/story/sprites/em_{k}.webp')

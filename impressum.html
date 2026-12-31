@@ -43,7 +43,7 @@ p,li{margin:6px 0}
 <p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 
 <h1 id="datenschutz" style="margin-top:44px">Datenschutzerklärung</h1>
-<p>Kurz gesagt: Das Spiel setzt keine Cookies, hat keine Werbung und verfolgt dich nicht. Gezählt wird nur anonym, wie viele Leute spielen. Dein Spielstand bleibt auf deinem Gerät. Nur für die Rangliste und die Streiche werden ein paar Spielwerte über einen Nachrichtendienst ausgetauscht. Die Einzelheiten:</p>
+<p>Kurz gesagt: Das Spiel setzt keine Cookies, hat keine Werbung und verfolgt dich nicht. Gezählt wird nur anonym, wie viele Leute spielen. Dein Spielstand bleibt auf deinem Gerät. Nur für die Rangliste, die Streiche und die Online-Räume von Assi-Block werden ein paar Spielwerte über Server im Internet ausgetauscht. Die Einzelheiten:</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>Tim Wagner (WT Games89), Bergstraße 7, 89438 Holzheim, E-Mail: <a href="mailto:wtgames89@outlook.de">wtgames89@outlook.de</a></p>
@@ -56,10 +56,12 @@ p,li{margin:6px 0}
 <p>Dein Spielstand, dein Assi-Name, eine zufällige Spieler-ID, deine Ton-Einstellung und Entwürfe für Verbesserungsvorschläge werden im Speicher deines Browsers (localStorage) abgelegt. Außerdem speichert das Spiel Bilder und Töne im Browser-Zwischenspeicher, damit es schneller lädt und auch offline läuft. Diese Daten verlassen dein Gerät nicht, außer wie unter Punkt 4 beschrieben.</p>
 <p>Das ist für die Funktion des Spiels unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Löschen kannst du alles jederzeit über die Website-Daten in deinem Browser oder über „Neues Spiel“.</p>
 
-<h2>4. Rangliste und Streiche (ntfy.sh)</h2>
-<p>Sobald du spielst und einen Assi-Namen gewählt hast, sendet das Spiel regelmäßig folgende Werte an den Nachrichtendienst ntfy.sh: deinen Assi-Namen, eine zufällige Spieler-ID, Level, Erfahrungspunkte, Spieltag und einen Zeitstempel. Bei Streichen zusätzlich, wer wem welchen Streich gespielt hat. Außerdem fragt das Spiel regelmäßig die Rangliste und neue Streiche ab.</p>
-<p>Diese Angaben sind für alle Spieler sichtbar. Wähl deshalb bitte keinen echten Namen als Assi-Namen. ntfy.sh bewahrt die Nachrichten nur kurz auf (etwa 12 Stunden) und löscht sie danach. Bei jeder Verbindung erhält der Betreiber von ntfy.sh technisch auch deine IP-Adresse. Diese Daten werden möglicherweise außerhalb der EU verarbeitet.</p>
-<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil Rangliste und Streiche Teil des Spiels sind, das du nutzt, sowie Art. 6 Abs. 1 lit. f DSGVO. Mehr dazu: <a href="https://ntfy.sh/docs/privacy/" target="_blank" rel="noopener">Datenschutzhinweise von ntfy.sh</a>.</p>
+<h2>4. Rangliste, Assi-Block online und Streiche</h2>
+<p><b>Rangliste (Cloudflare):</b> Sobald du spielst und einen Assi-Namen gewählt hast, sendet das Spiel regelmäßig folgende Werte an einen Server bei Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, USA): deinen Assi-Namen, eine zufällige Spieler-ID, Level, Erfahrungspunkte, Spieltag und einen zufälligen Schlüssel deines Geräts. Gespeichert werden diese Werte und der Zeitpunkt, der Schlüssel nur als Prüfwert. Er verhindert, dass jemand anders deinen Eintrag überschreibt. Name, Spieler-ID und Spielwerte sind für alle Spieler sichtbar. Wähl deshalb bitte keinen echten Namen als Assi-Namen. Die Einträge bleiben gespeichert, bis ich sie lösche. Wenn deiner weg soll, schreib mir eine E-Mail.</p>
+<p><b>Assi-Block online (Cloudflare):</b> Nur wenn du einen Online-Raum aufmachst oder einem beitrittst, speichert derselbe Server deinen Spielernamen, deine Figur und Macke, die Einstellungen des Raums, deine Spielzüge, den Zeitpunkt und einen Prüfwert deines Geräteschlüssels. Sehen können das nur die Leute in deinem Raum. Räume, die zwei Tage lang nicht benutzt wurden, werden beim Öffnen des nächsten neuen Raums gelöscht.</p>
+<p>Bei jeder Verbindung erhält Cloudflare technisch auch deine IP-Adresse. Dabei können Daten in die USA übertragen werden. Mehr dazu: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
+<p><b>Streiche (ntfy.sh):</b> Spielst du jemandem einen Streich, geht über den Nachrichtendienst ntfy.sh, wer wem welchen Streich gespielt hat. Außerdem fragt das Spiel dort regelmäßig neue Streiche ab. ntfy.sh bewahrt die Nachrichten nur kurz auf (etwa 12 Stunden) und löscht sie danach. Bei jeder Verbindung erhält der Betreiber technisch auch deine IP-Adresse. Diese Daten werden möglicherweise außerhalb der EU verarbeitet. Mehr dazu: <a href="https://ntfy.sh/docs/privacy/" target="_blank" rel="noopener">Datenschutzhinweise von ntfy.sh</a>.</p>
+<p>Rechtsgrundlage ist jeweils Art. 6 Abs. 1 lit. b DSGVO, weil Rangliste, Online-Räume und Streiche Teil des Spiels sind, das du nutzt, sowie Art. 6 Abs. 1 lit. f DSGVO.</p>
 
 <h2>5. Verbesserungsvorschläge per E-Mail</h2>
 <p>Tippst du im Spiel bei „Verbesserungsvorschlag“ auf „Abschicken“, öffnet sich dein eigenes E-Mail-Programm mit einer fertigen Nachricht an mich. Darin stehen dein Text, die Spielversion, dein Level, dein Spieltag und die Kennung deines Browsers (hilft bei der Fehlersuche). Verschickt wird erst, wenn du selbst auf „Senden“ tippst. Für die Verarbeitung gilt Punkt 8.</p>
@@ -81,7 +83,7 @@ p,li{margin:6px 0}
 <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 15–21 DSGVO). Schreib dafür einfach an die oben genannte E-Mail-Adresse.</p>
 <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
 
-<p class="dim" style="margin-top:34px">Stand: November 2026</p>
+<p class="dim" style="margin-top:34px">Stand: Dezember 2026</p>
 <a class="back" href="/v2/">← Zurück zum Spiel</a>
 </main>
 </body>
