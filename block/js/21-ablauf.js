@@ -7,7 +7,7 @@ async function frage(p,bild,titel,text,o,mehr={}){
  if(ON)return onFrage(p,bild,titel,text,o,mehr);return frageZeig(p,bild,titel,text,o,mehr)}
 async function frageZeig(p,bild,titel,text,o,mehr){
  pan={bild,titel,text,o,...mehr};neuTon(mehr,bild);zeig();pan.neu=0;const l=lauf;const r=await new Promise(r=>warten=r);if(l!==lauf)throw'ende';pan={...pan,o:[],mk:0};return r}
-async function sag(p,bild,titel,text,mehr={}){if(SIM)return;if(zuschau(p)){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();pan.neu=0;await z(mehr.karte?2300:1500)}else await frageZeig(p,bild,titel,text,[{t:'Weiter'}],mehr)}
+async function sag(p,bild,titel,text,mehr={}){if(SIM)return;if(zuschau(p)){pan={bild,titel,text,o:[],...mehr};neuTon(mehr,bild);zeig();pan.neu=0;await z(mehr.karte||mehr.lang?2400:1500)}else await frageZeig(p,bild,titel,text,[{t:'Weiter'}],mehr)}
 async function tipp(k){if(SIM||ON||!M.tut||M.tipp[k])return;M.tipp[k]=1;await moni(TIPPS[k],k==='gv'?1:0)}
 async function moni(t,p,kn='Alles klar'){const l=lauf;sheet=`<div class="sh"><div role="dialog"><div class="mo"><img src="img/g_moni_${p}.webp" alt=""><p>${t}</p></div><div class="op" style="--n:1"><button class="btn" data-w="0">${kn}</button></div></div></div>`;zeig();await new Promise(r=>warten=r);sheet='';if(l!==lauf)throw'ende';zeig()}
 async function spiel(){const l=++lauf;try{

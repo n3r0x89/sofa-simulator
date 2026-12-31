@@ -23,6 +23,12 @@ async function feld(p){const i=p.pos,f=FELDER[i];
   const s=b.sort((a,c)=>FELDER[c].p-FELDER[a].p).slice(0,3),c=await frage(p,f.i,'Sperrmüll','Gratis-Baumaterial! Nur ein bisschen Asbest. Wo baust du aus?',s.map(i=>({t:FELDER[i].n,s:'wird '+AUSBAU[besitz(i).l+1],b:FELDER[i].p})));besitz(s[c]).l++;klang('bau');return}}
 const HAUS='ic_e_gerettet';/* Bild zur Ausbaustufe */
 const HB=l=>l>5?'t_kneipe':l>4?'t_platte':l?'t_miet':'t_bruch';
+/* Miete zahlen: Computer schimpfen, wenn sie an einen Menschen zahlen. Danach greift eine umgeleitete Post */
+async function kassiere(p,m,o){if(p.bot&&!o.bot)await motze(p,m,o);await zahl(p,m,o);
+ const d=o.um&&da().find(x=>x.id===o.um&&x!==p&&x!==o);if(!d||o.raus)return;o.um=null;const n=Math.min(200,m,Math.max(0,o.geld));if(!n)return;geld(o,-n);geld(d,n);klang('brief');
+ await sag(o.bot&&!d.bot?d:o,d.id,'Falscher Briefkasten!',`${eu(n)} Miete von ${name(p).replace('Du','dir')} landen bei ${d.du?'dir':d.n} statt bei ${o.du?'dir':o.n}. Post umgeleitet!`)}
+async function motze(p,m,o){p.wu=p.wu||{};const w=p.wu[o.id]=(p.wu[o.id]||0)+1,L=m>p.geld&&glueck(.5)?SCHIMPF.arm:glueck(.6)?SCHIMPF[p.id]:SCHIMPF['w'+Math.min(3,w)],K=L.filter(x=>x!==p.lz),t=p.lz=pick(K);
+ await sag(p,p.id,p.n+[' ist sauer',' flucht',' rastet aus'][Math.min(2,w-1)],`„${t}“`,{lang:1})}
 async function bude(p,i,f){const b=besitz(i);
  if(!b){const pr=preis(p,i);if(p.geld<pr){await sag(p,'v_'+f.g,f.n,`Kostet ${eu(pr)}. ${p.du?'Kannst du dir':'Kann sich '+p.n} nicht leisten.${G.verst===0?' Die Bude bleibt frei.':' Also wird versteigert.'}`);return versteigern(p,i)}if(!p.bot)await tipp('kauf');
   const c=await frage(p,'v_'+f.g,f.n+' ist frei',p.bot?`${VIERTEL[f.g].n}. ${pick(SPRUCH.kauf)}`:`${f.n} ist frei. ${pick(SPRUCH.kauf)}`,[{t:'Kaufen',s:eu(pr),b:p.geld-pr>=30?1:0},G.verst===0?{t:'Nicht kaufen',s:'bleibt frei',k:'d',b:.5}:{t:'Versteigern',s:'alle bieten mit',k:'d',b:.5}],p.bot?{}:{karte:'st',feld:i,neu:1});
@@ -37,8 +43,8 @@ async function bude(p,i,f){const b=besitz(i);
  const op=[{t:'Zahlen',s:eu(m)+(arm&&gebbar(p).length?', auch mit Straßen':''),b:.5},{t:'Abhauen',s:`${pz(ch)}, sonst ${eu(m*2)}`,k:'r',b:arm?(ch>=.4?.9:ZUF()):ZUF()*(ch>.5?.68:ch>.4?.54:.3)}];
  if(p.bier)op.push({t:'Bier + abhauen',s:`${pz(cb)}, sonst ${eu(m*2)}`,k:'r',b:arm?.95:m>=60&&cb>=.6?ZUF()*.72:0});
  const c=await frage(p,o.id,`Miete für ${f.n}`,`${name(o)}: „${pick(oft?SPRUCH.wach:SPRUCH.miete)}“`+(oft&&!p.bot?` ${oft>1?'Er lauert schon an der Tür.':'Er passt jetzt auf.'}`.replace('Er',FRAU.includes(o.id)?'Sie':'Er'):''),op);
- if(!c){p.fl[o.id]=0;zaehl(o,'kassiert');return zahl(p,m,o)}
+ if(!c){p.fl[o.id]=0;zaehl(o,'kassiert');return kassiere(p,m,o)}
  p.fl[o.id]=oft+1;if(c===2){p.bier--;prost()}
  if(glueck(c===2?cb:ch)){klang('flucht');zaehl(p,'flucht');return sag(p,p.id,'Entwischt!',pick(SPRUCH.flucht).replace('Weg bist du','Weg').replace('mit Hose','mit der Hose'))}
- klang('klatsch');klang('lachen',450);await sag(p,o.id,'Erwischt!',pick(SPRUCH.erwischt));zaehl(o,'kassiert');return zahl(p,m*2,o)}
+ klang('klatsch');klang('lachen',450);await sag(p,o.id,'Erwischt!',pick(SPRUCH.erwischt));zaehl(o,'kassiert');return kassiere(p,m*2,o)}
 const fluchtChance=n=>Math.max(REGEL.fluchtMin,REGEL.flucht-n*REGEL.wachsam),FRAU=['chantale','kowalski','mandy','cindy','jessica'];

@@ -16,3 +16,21 @@ const TIPPS={
  flucht:'Fremde Bude. Zahl die Miete oder <b>hau ab</b>. Beim ersten Mal klappt das zu 60 %, danach passt der Vermieter besser auf. Wenn du einmal brav zahlst, beruhigt er sich. Ein <b>Bier</b> macht dich mutiger: 20 % mehr Chance.',
  bier:'<b>Bier</b> ist dein Joker, beim Laufen und beim Abhauen. Mehr als drei kannst du nicht schleppen.',
  gv:'Der <b>Gerichtsvollzieher</b> wandert jede Runde weiter. Wo er steht, wird keine Miete kassiert. Wer dort landet, wird um 30 € ärmer.'};
+/* So schimpfen Computergegner, wenn sie an einen Menschen Miete zahlen: w1 bis w3 je nach Wut, arm = kein Geld mehr, dazu Sprüche je Figur */
+const SCHIMPF={
+ w1:['Hier. Und jetzt verpiss dich.','Für die Bruchbude? Im Ernst?','Nimm’s. Kauf dir davon Zahnpasta.','Das ist Wucher, und das weißt du auch.','Ich zahl das nur, weil’s hier so stinkt, dass ich weg will.'],
+ w2:['Schon wieder du, du Geldgeier!','Steck’s dir dahin, wo keine Sonne scheint. Da ist ja noch Platz.','Dir hat man als Kind auch zu oft die Tür zugehauen, oder?','Du Arschgeige! Das war für den Puff.','Hoffentlich schimmelt dir der Sack ab.'],
+ w3:['Du mieser, fetter Miethai! Ich scheiß dir auf die Fußmatte!','Ich kenn deine Adresse, du Wichser. Ich zahl sie ja ständig.','Leck mich! Und zwar da, wo ich seit Mai nicht gewaschen hab.','Noch einmal, und ich piss dir in die Regentonne!','Das merk ich mir, du Drecksack. Schlaf nicht zu tief.'],
+ arm:['Ich hab nix mehr, du Blutsauger! Willst du noch meine Unterhose?','Greif mir doch gleich in die Hose. Mehr ist da auch nicht.','Jetzt fress ich wieder Toast ohne Toast. Danke, du Arsch!'],
+ guenther:['Das war mein Biergeld, du Sau!','Dafür musste ich jetzt extra vom Sofa hoch.','Ich rülps dir ins Treppenhaus. Dauerhaft.'],
+ chantale:['Schätzchen, bei der Miete will ich hinterher wenigstens Frühstück.','Du geiziger Lappen! Mein Tanga hat mehr Stoff als deine Dämmung.','Von mir kriegst du sonst alles. Aber doch kein Geld!'],
+ uwe:['Das sind 400 Pfandflaschen, du Unmensch!','Ich hab schon unter Brücken gepennt, die waren gemütlicher.','Der Schein ist noch warm. Frag nicht, wo er war.'],
+ kevin:['Alter, das ist ja krimineller als ich!','Digga, ich klau dir heute Nacht die Klingel. Und das Klo.','Willst du die Kohle in echt oder in selbst gemacht?'],
+ kowalski:['Mein Mann hat auch immer genommen und nie was gegeben.','Sie Flegel! Bei Ihnen hängt ja auch sonst alles schief.','In meinem Alter zahlt man nicht mehr. Da wird man bezahlt.'],
+ mandy:['Boah, du Pisser! Das war für die Nägel!','Dich blockier ich. Überall. Auch untenrum.','So viel zahl ich nicht mal für ’nen Kerl.'],
+ horst:['Früher gab’s dafür aufs Maul, nicht aufs Konto.','Ich hab Hämorrhoiden, die sind mir lieber als du.','Dreißig Jahre malocht, und dann kommst du Zecke.'],
+ erwin:['Ich setz alles darauf, dass du ein Arschloch bist.','Das war mein Einsatz für das sechste Rennen, du Hund!','Die Bank gewinnt immer. Und die Bank ist ein Wichser.'],
+ ruediger:['Haha! Nee. Fick dich.','Ich lach nur, weil ich sonst heul.','Prost, du Halsabschneider. Du zahlst die nächste Runde!'],
+ cindy:['Ich hab Kerle gehabt, die waren billiger. Und größer.','Fass mich nicht an. Fass das Geld nicht an. Verdammt.','Karma ist ’ne Schlampe. Und eine gute Freundin von mir.'],
+ toni:['Wenn ich die Lederjacke nicht anhätte, hättest du jetzt keine Zähne.','Du kriegst Geld. Und irgendwann kriegst du eine rein.','Mein Mofa hat mehr Anstand als du. Und das tropft.'],
+ jessica:['Du bist ja schlimmer als mein Ex. Und der war schon ein Schlappschwanz.','Dennis! Hier will einer aufs Maul!','Klein, gierig und nie zufrieden. Typisch Vermieter.']};
