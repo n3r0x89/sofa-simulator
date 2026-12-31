@@ -22,6 +22,7 @@ async function spiel(){const l=++lauf;try{
    await dennisFrist();
    const n=1+rnd(6);for(let i=0;i<n;i++){G.gv=(G.gv+1)%N;if(!SIM){geh(schnell?50:170);await z(190)}}}}
  wettenZurueck();const w=[...G.sp].sort((a,b)=>(a.raus?1:0)-(b.raus?1:0)||(b.ra||0)-(a.ra||0)||reich(b)-reich(a));G.rang=w.map(x=>x.id);
+ if(!SIM||ON)melde('ende',{sieg:!!w[0].du&&G.mod!=='reihum'});
  if(ON){SIM=false;sheet='';onUhr();scr='ende';w[0].du?(klang('tusch'),klang('jubel',1200)):klang('pech');zeig();await frisch()}
  else if(!SIM){M.sp++;if(w[0].du){const v=freie();M.sieg++;freie().forEach(k=>v.includes(k)||FRISCH.push(k))}{const d=G.sp.find(p=>p.du);if(d&&!d.raus)M.best=Math.max(M.best||0,reich(d))}scr='ende';w[0].bot?klang('pech'):(klang('tusch'),klang('jubel',1200));merk();save();zeig();await frisch()}
  }catch(e){if(e!=='ende')throw e}}

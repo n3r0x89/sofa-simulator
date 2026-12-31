@@ -25,6 +25,7 @@ Deshalb können alle Dateien gegenseitig ihre Funktionen und Variablen benutzen,
 | 18-waschbaer.js | Waschbär |
 | 19-reparaturen.js | Nachträgliche Reparaturen, Blasen wegtippen, Adventskalender |
 | 21-stammtisch.js | Würfelspiel „Letzte Runde“ in der Kneipe (Spiel liegt in `/stammtisch/`), wird vor 20-start.js geladen |
+| 22-assiblock.js | Brettspiel „Assi-Block“ in der Kneipe (Spiel liegt in `/block/`), wird vor 20-start.js geladen |
 | 20-start.js | Anzeige, Spielschleife, Knöpfe, Start |
 
 Neue Version: `python3 tools/bump_story.py` · Live stellen: `python3 tools/release_story.py`

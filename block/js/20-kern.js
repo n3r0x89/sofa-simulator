@@ -3,6 +3,8 @@ const KEY='assi_block_p1',$=s=>document.querySelector(s),app=$('#app'),N=FELDER.
 let M={ton:1,musik:1,sp:0,sieg:0,tipp:{},intro:0,wahl:'guenther',geg:2,mod:'bot',dauer:1,karten:1,erh:1,verst:1,tut:1,mak:1,sab:1,wet:1,hyp:1,z:{},mk:''},SIM=false,scr='menu',warten=null,schnell=false,lauf=0,ac=null,pan={},sheet='';
 /* Gespeichert wird immer der Stand vom Zuganfang (GS), nie mitten im Zug */
 let GS='null';const merk=()=>{if(!SIM&&!ON)GS=JSON.stringify(G||null)},save=()=>{if(!SIM)try{localStorage.setItem(KEY,`{"M":${JSON.stringify(M)},"G":${GS}}`)}catch(e){}};
+/* In der Kneipe des Assi Simulators läuft das Spiel in einem Rahmen (Adresse endet auf #kneipe) und meldet sich dort */
+const EB=window.parent!==window&&location.hash==='#kneipe',melde=(ab,x)=>{if(EB)try{parent.postMessage({ab,...x},location.origin)}catch(e){}};
 /* Zufall der Spielregeln. Online rechnet jedes Handy mit derselben Zahlenfolge, deshalb hier nie Math.random nehmen */
 let ZUF=Math.random;const rnd=n=>Math.floor(ZUF()*n),misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a},pick=a=>a[rnd(a.length)],glueck=p=>ZUF()<p,eu=n=>n.toLocaleString('de-DE')+'\u00a0€',warte=ms=>new Promise(r=>setTimeout(r,ms));
 /* Pause zwischen Schritten. Hält an, solange ein Fenster offen ist, und bricht ab, wenn das Spiel verlassen wurde */
